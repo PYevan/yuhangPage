@@ -10,10 +10,19 @@ import { Nav } from "./components/Nav";
 import { Projects } from "./components/Projects";
 import { Stats } from "./components/Stats";
 import { Work } from "./components/Work";
+import { useContent } from "./content";
 
 export default function App() {
+  const content = useContent();
   const [paletteOpen, setPaletteOpen] = useState(false);
 
+  // Keep the tab title and description in the current language.
+  useEffect(() => {
+    document.title = content.meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", content.meta.description);
+  }, [content]);
+
+  // The browser tries to jump to #section before React has rendered it; do it once we have.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
     if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
@@ -36,7 +45,7 @@ export default function App() {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
       >
-        Skip to content
+        {content.nav.skip}
       </a>
       <div className="grain" aria-hidden="true" />
       <Nav onOpenPalette={() => setPaletteOpen(true)} />

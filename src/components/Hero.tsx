@@ -1,9 +1,8 @@
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
-import { profile } from "../data/profile";
+import { profile, useContent } from "../content";
 import { AgentTerminal } from "./AgentTerminal";
 import { DotGrid } from "./DotGrid";
-import { Em } from "./ui/Section";
 import { GitHubIcon, LinkedInIcon } from "./ui/BrandIcons";
 
 const fadeUp = {
@@ -11,7 +10,10 @@ const fadeUp = {
   show: { opacity: 1, y: 0, filter: "blur(0px)" },
 };
 
+const iconLink = "grid size-10 place-items-center rounded-full text-muted transition hover:bg-fg/5 hover:text-fg";
+
 export function Hero() {
+  const { hero, lang } = useContent();
   const reduce = useReducedMotion();
   const item = (delay: number) => ({
     variants: fadeUp,
@@ -46,22 +48,20 @@ export function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex size-2 rounded-full bg-accent" />
             </span>
-            Studying an MSc in AI · University of Galway
+            {hero.badge}
           </motion.p>
 
           <motion.h1
             {...item(0.08)}
-            className="mt-6 text-[2.6rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-[4.25rem]"
+            className={`mt-6 leading-[1.05] font-semibold tracking-tight text-balance ${
+              lang === "zh" ? "text-[2rem] sm:text-5xl lg:text-[3.1rem]" : "text-[2.6rem] sm:text-6xl lg:text-[4.25rem]"
+            }`}
           >
-            Hi, I'm Yuhang.
-            <br />
-            I build <Em>identity</Em> systems and the <span className="text-gradient">AI agents</span> that run on
-            them.
+            {hero.title}
           </motion.h1>
 
           <motion.p {...item(0.16)} className="mt-6 max-w-xl text-lg text-pretty text-muted">
-            Backend engineer at <span className="text-fg">Nitro</span>. I led SCIM provisioning to general availability,
-            finished the migration of 1.2M users to Auth0, and now put LLM agents to work on our engineering workflows.
+            {hero.lead}
           </motion.p>
 
           <motion.div {...item(0.24)} className="mt-9 flex flex-wrap items-center gap-3">
@@ -69,40 +69,28 @@ export function Hero() {
               href="#projects"
               className="group inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:opacity-90"
             >
-              See my work
+              {hero.ctaWork}
               <ArrowDown className="size-4 transition group-hover:translate-y-0.5" />
             </a>
             <a
               href={`mailto:${profile.email}`}
               className="group inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium backdrop-blur transition hover:border-fg/25"
             >
-              Get in touch
+              {hero.ctaContact}
               <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <div className="ml-1 flex items-center gap-1">
-              <a
-                href={profile.links.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-fg/5 hover:text-fg"
-              >
+              <a href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={iconLink}>
                 <GitHubIcon className="size-[18px]" />
               </a>
-              <a
-                href={profile.links.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-fg/5 hover:text-fg"
-              >
+              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={iconLink}>
                 <LinkedInIcon className="size-[18px]" />
               </a>
             </div>
           </motion.div>
 
           <motion.p {...item(0.3)} className="mt-8 flex items-center gap-1.5 font-mono text-xs text-subtle">
-            <MapPin className="size-3.5" /> {profile.location}
+            <MapPin className="size-3.5" /> {hero.location}
           </motion.p>
         </div>
 
@@ -116,10 +104,8 @@ export function Hero() {
             aria-hidden="true"
             className="absolute -inset-4 -z-10 rounded-[2rem] bg-linear-to-br from-accent/25 via-accent-2/10 to-accent-3/25 opacity-70 blur-2xl"
           />
-          <AgentTerminal />
-          <p className="mt-3 text-center font-mono text-[11px] text-subtle">
-            scimbot · a support agent I built · replayed demo
-          </p>
+          <AgentTerminal label={hero.terminalLabel} />
+          <p className="mt-3 text-center font-mono text-[11px] text-subtle">{hero.terminalCaption}</p>
         </motion.div>
       </div>
     </section>

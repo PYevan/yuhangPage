@@ -1,26 +1,17 @@
 import { motion, useReducedMotion, useScroll } from "motion/react";
 import { useRef } from "react";
-import { journey } from "../data/profile";
+import { useContent } from "../content";
 import { Reveal } from "./ui/Reveal";
-import { Em, Section } from "./ui/Section";
+import { Section } from "./ui/Section";
 
 export function Journey() {
+  const { journey } = useContent();
   const listRef = useRef<HTMLOListElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 60%"] });
 
   return (
-    <Section
-      id="journey"
-      index="04"
-      eyebrow="Journey"
-      title={
-        <>
-          Hubei → Shanghai → <Em>Dublin</Em>.
-        </>
-      }
-      intro="A marketing graduate who fell for computer science, moved to Ireland to study it, and stayed to build things."
-    >
+    <Section id="journey" index="04" eyebrow={journey.eyebrow} title={journey.title} intro={journey.intro}>
       <ol ref={listRef} className="relative ml-2 sm:ml-4">
         {/* Rail, filled in as you scroll */}
         <div aria-hidden="true" className="absolute top-2 bottom-2 left-0 w-px bg-line" />
@@ -30,8 +21,8 @@ export function Journey() {
           className="absolute top-2 bottom-2 left-0 w-px origin-top bg-linear-to-b from-accent via-accent-2 to-accent-3"
         />
 
-        {journey.map((step, i) => (
-          <li key={step.title} className="relative pb-12 pl-8 last:pb-0 sm:pl-12">
+        {journey.steps.map((step, i) => (
+          <li key={i} className="relative pb-12 pl-8 last:pb-0 sm:pl-12">
             <span
               aria-hidden="true"
               className={`absolute top-1.5 -left-[5px] size-[11px] rounded-full border-2 border-bg ${

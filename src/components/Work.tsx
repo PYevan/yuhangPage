@@ -1,23 +1,14 @@
 import { ArrowRight } from "lucide-react";
-import { experience } from "../data/profile";
+import { useContent } from "../content";
 import { Reveal } from "./ui/Reveal";
-import { Em, Section } from "./ui/Section";
+import { Section } from "./ui/Section";
 import { SpotlightCard } from "./ui/SpotlightCard";
 
 export function Work() {
+  const { work } = useContent();
   return (
-    <Section
-      id="work"
-      index="02"
-      eyebrow="Work"
-      title={
-        <>
-          The <Em>quiet</Em> infrastructure behind every sign-in.
-        </>
-      }
-      intro="Identity is the part of a product nobody notices until it breaks. My job is making sure it doesn't, for more than a million users and the companies that manage them."
-    >
-      {experience.map((job) => (
+    <Section id="work" index="02" eyebrow={work.eyebrow} title={work.title} intro={work.intro}>
+      {work.jobs.map((job) => (
         <Reveal key={job.company}>
           <SpotlightCard className="overflow-hidden">
             <div className="grid md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">

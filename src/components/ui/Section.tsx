@@ -26,8 +26,3 @@ export function Section({ id, index, eyebrow, title, intro, children }: Props) {
     </section>
   );
 }
-
-/** Serif italic accent word inside a heading. */
-export const Em = ({ children }: { children: ReactNode }) => (
-  <em className="font-serif font-normal tracking-normal italic">{children}</em>
-);

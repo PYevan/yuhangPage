@@ -11,6 +11,8 @@
     <meta name="author" content="Yuhang Lian" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://pyevan.github.io/yuhangPage/" />
+    <link rel="alternate" hreflang="en" href="https://pyevan.github.io/yuhangPage/?lang=en" />
+    <link rel="alternate" hreflang="zh-CN" href="https://pyevan.github.io/yuhangPage/?lang=zh" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Yuhang Lian — Software Engineer" />
@@ -25,14 +27,22 @@
     <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
 
     <script>
-      // Apply the saved or system theme before first paint to avoid a flash.
+      // Apply theme and language before first paint to avoid a flash.
+      // Language: ?lang=zh|en in the URL, else the saved choice, else the browser's language.
       (function () {
+        var root = document.documentElement;
         try {
           var saved = localStorage.getItem("theme");
           var dark = saved
             ? saved === "dark"
             : window.matchMedia("(prefers-color-scheme: dark)").matches;
-          document.documentElement.classList.toggle("dark", dark);
+          root.classList.toggle("dark", dark);
+        } catch (e) {}
+        try {
+          var param = new URLSearchParams(location.search).get("lang");
+          var lang = param === "zh" || param === "en" ? param : localStorage.getItem("lang");
+          if (!lang) lang = /^zh/i.test(navigator.language) ? "zh" : "en";
+          root.lang = lang === "zh" ? "zh-CN" : "en";
         } catch (e) {}
       })();
     </script>

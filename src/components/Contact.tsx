@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { useState } from "react";
-import { profile } from "../data/profile";
+import { profile, useContent } from "../content";
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from "./ui/BrandIcons";
 import { Reveal } from "./ui/Reveal";
 
@@ -20,11 +20,12 @@ export function useCopyEmail() {
 }
 
 const SOCIALS = [
-  { label: "GitHub", href: profile.links.github, handle: "@PYevan", Icon: GitHubIcon },
-  { label: "LinkedIn", href: profile.links.linkedin, handle: "in/yuhang-lian", Icon: LinkedInIcon },
+  { label: "GitHub", href: profile.links.github, handle: profile.handles.github, Icon: GitHubIcon },
+  { label: "LinkedIn", href: profile.links.linkedin, handle: profile.handles.linkedin, Icon: LinkedInIcon },
 ];
 
 export function Contact() {
+  const { contact } = useContent();
   const { copied, copy } = useCopyEmail();
 
   return (
@@ -36,14 +37,12 @@ export function Contact() {
       <div className="mx-auto max-w-6xl px-5 py-28 text-center sm:px-8 md:py-36">
         <Reveal>
           <p className="font-mono text-xs tracking-widest text-subtle uppercase">
-            <span className="text-accent">05</span> / Contact
+            <span className="text-accent">05</span> / {contact.eyebrow}
           </p>
           <h2 id="contact-title" className="mx-auto mt-6 max-w-3xl text-5xl font-semibold tracking-tight text-balance sm:text-7xl">
-            Let's build something <em className="font-serif font-normal italic">reliable</em>.
+            {contact.title}
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-pretty text-muted">
-            Happy to talk about identity, AI agents, or engineering in Dublin. My inbox is open.
-          </p>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-pretty text-muted">{contact.intro}</p>
         </Reveal>
 
         <Reveal delay={0.1} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -69,12 +68,12 @@ export function Contact() {
                 className="inline-flex items-center gap-2"
               >
                 {copied ? <Check className="size-4 text-accent" /> : <Copy className="size-4" />}
-                {copied ? "Copied" : "Copy email"}
+                {copied ? contact.copied : contact.copy}
               </motion.span>
             </AnimatePresence>
           </button>
           <span className="sr-only" aria-live="polite">
-            {copied ? "Email address copied" : ""}
+            {copied ? contact.copiedAnnounce : ""}
           </span>
         </Reveal>
 
@@ -104,11 +103,12 @@ export function Contact() {
 }
 
 export function Footer() {
+  const { footer } = useContent();
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-subtle sm:flex-row sm:px-8">
         <p>
-          © {new Date().getFullYear()} {profile.name} · Built with React, TypeScript &amp; Tailwind
+          © {new Date().getFullYear()} {profile.name} · {footer.builtWith}
         </p>
         <div className="flex items-center gap-1">
           {[

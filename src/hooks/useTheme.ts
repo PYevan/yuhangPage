@@ -38,10 +38,17 @@ export function toggleTheme(origin?: { x: number; y: number }) {
   const y = origin?.y ?? 0;
   const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
-  document.startViewTransition(apply).ready.then(() => {
-    root.animate(
-      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-      { duration: 550, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" },
-    );
-  });
+  root.classList.add("theme-vt");
+  const transition = document.startViewTransition(apply);
+  // The browser may skip the animation (e.g. hidden tab); the theme still changes, so just clean up.
+  const cleanup = () => root.classList.remove("theme-vt");
+  transition.finished.then(cleanup, cleanup);
+  transition.ready
+    .then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    })
+    .catch(() => {});
 }

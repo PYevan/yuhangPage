@@ -13,9 +13,9 @@
   --color-accent-2: var(--accent-2);
   --color-accent-3: var(--accent-3);
 
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, "PingFang SC", "Microsoft YaHei", monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
 }
 
 :root {
@@ -160,13 +160,36 @@
 }
 
 /* Circular reveal when switching theme (View Transitions API). */
-::view-transition-old(root),
-::view-transition-new(root) {
+.theme-vt::view-transition-old(root),
+.theme-vt::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+/* Quick cross-fade when switching language. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .aurora, .marquee, .caret { animation: none; }
+}
+
+/* Chinese typography (unlayered so it wins over utilities): no fake italics,
+   no tight tracking, roomier line height. */
+:lang(zh) em,
+:lang(zh) .italic {
+  font-style: normal;
+}
+:lang(zh) .tracking-tight,
+:lang(zh) .tracking-widest {
+  letter-spacing: 0.02em;
+}
+:lang(zh) h1,
+:lang(zh) h2 {
+  line-height: 1.25;
+}
+:lang(zh) .text-pretty {
+  line-height: 1.85;
 }

@@ -15,6 +15,7 @@ Live at **https://pyevan.github.io/yuhangPage/**
 
 - Interactive dot-field hero (canvas) that reacts to the cursor and pauses when off-screen
 - A replayed agent session showing how scimbot answers a support question
+- English and 中文: switch with the `中` / `EN` button or `⌘K`; the choice is remembered and shareable as `?lang=zh`
 - `⌘K` / `Ctrl+K` command menu for navigation and quick actions
 - Light and dark themes with a circular reveal (View Transitions API), saved per visitor
 - Respects `prefers-reduced-motion`; keyboard and screen-reader friendly
@@ -22,7 +23,7 @@ Live at **https://pyevan.github.io/yuhangPage/**
 
 ## Editing content
 
-Everything on the page comes from [`src/data/profile.ts`](src/data/profile.ts): bio, stats, experience, projects, skills, timeline and photos. Images live in `public/img/`.
+Page text lives in [`src/content/en.tsx`](src/content/en.tsx) and [`src/content/zh.tsx`](src/content/zh.tsx), one file per language with the same shape (checked by the `Content` type in [`types.ts`](src/content/types.ts), so a missing translation fails the build). Email, links and photos that don't change with language are in [`shared.ts`](src/content/shared.ts). Images live in `public/img/`.
 
 ## Develop
 

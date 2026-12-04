@@ -26,7 +26,7 @@ type State = { shown: number; chars: number; toolsDone: number };
 const FINAL: State = { shown: SCRIPT.length, chars: Infinity, toolsDone: SCRIPT.length };
 
 /** A looping, simulated agent run: a question, a few tool calls, a grounded answer. */
-export function AgentTerminal() {
+export function AgentTerminal({ label }: { label: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-10% 0px" });
   const reduce = useReducedMotion();
@@ -80,7 +80,7 @@ export function AgentTerminal() {
     <div
       ref={ref}
       role="img"
-      aria-label="Animated demo: scimbot, a Slack agent, answers a SCIM support question by searching docs and code with read-only tools."
+      aria-label={label}
       className="relative overflow-hidden rounded-2xl border border-line bg-white/70 shadow-2xl shadow-black/10 backdrop-blur-xl dark:bg-[#0c0c12]/80 dark:shadow-black/50"
     >
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">

@@ -1,40 +1,48 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
+import { toggleLang, useContent } from "../content";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { toggleTheme, useTheme } from "../hooks/useTheme";
 
-export const NAV_ITEMS = [
-  { id: "about", label: "About" },
-  { id: "work", label: "Work" },
-  { id: "projects", label: "Projects" },
-  { id: "journey", label: "Journey" },
-  { id: "contact", label: "Contact" },
-];
-const IDS = NAV_ITEMS.map((n) => n.id);
-
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
-export function ThemeButton({ className = "" }: { className?: string }) {
+const iconButton = "grid size-9 place-items-center rounded-full text-muted transition hover:bg-fg/5 hover:text-fg";
+
+function ThemeButton() {
   const theme = useTheme();
+  const { nav } = useContent();
   const onClick = (e: MouseEvent<HTMLButtonElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
   };
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      className={`grid size-9 place-items-center rounded-full text-muted transition hover:bg-fg/5 hover:text-fg ${className}`}
-    >
+    <button type="button" onClick={onClick} aria-label={theme === "dark" ? nav.toLight : nav.toDark} className={iconButton}>
       {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </button>
   );
 }
 
+/** Shows the language you'd switch *to*: "中" on the English page, "EN" on the Chinese one. */
+function LangButton() {
+  const { lang, nav } = useContent();
+  return (
+    <button
+      type="button"
+      onClick={toggleLang}
+      aria-label={nav.switchLang}
+      title={nav.switchLang}
+      className={`${iconButton} text-[13px] font-medium`}
+    >
+      <span lang={lang === "zh" ? "en" : "zh-CN"}>{lang === "zh" ? "EN" : "中"}</span>
+    </button>
+  );
+}
+
 export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
-  const active = useActiveSection(IDS);
+  const { nav } = useContent();
+  const ids = useMemo(() => nav.items.map((n) => n.id), [nav.items]);
+  const active = useActiveSection(ids);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -63,16 +71,13 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
               : "border-transparent bg-transparent"
           }`}
         >
-          <a
-            href="#top"
-            className="flex items-center gap-2 rounded-full py-1 pr-3 pl-2 font-mono text-sm font-semibold tracking-tight"
-          >
+          <a href="#top" className="flex items-center gap-2 rounded-full py-1 pr-3 pl-2 font-mono text-sm font-semibold tracking-tight">
             <span className="grid size-7 place-items-center rounded-full bg-fg text-[11px] text-bg">YL</span>
             <span className="hidden sm:inline">yuhang.lian</span>
           </a>
 
           <ul className="mx-auto hidden items-center md:flex">
-            {NAV_ITEMS.map((item) => (
+            {nav.items.map((item) => (
               <li key={item.id} className="relative">
                 <a
                   href={`#${item.id}`}
@@ -98,17 +103,18 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
             <button
               type="button"
               onClick={onOpenPalette}
-              className="hidden items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-muted transition hover:border-fg/20 hover:text-fg sm:flex"
-              aria-label="Open command menu"
+              className="mr-1 hidden items-center gap-1 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-muted transition hover:border-fg/20 hover:text-fg sm:flex"
+              aria-label={nav.commandMenu}
             >
               <kbd className="font-mono">{isMac ? "⌘" : "Ctrl"}</kbd>
               <kbd className="font-mono">K</kbd>
             </button>
+            <LangButton />
             <ThemeButton />
             <button
               type="button"
               className="grid size-9 place-items-center rounded-full text-muted hover:text-fg md:hidden"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? nav.closeMenu : nav.openMenu}
               aria-expanded={open}
               onClick={() => setOpen((o) => !o)}
             >
@@ -126,7 +132,7 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
               transition={{ duration: 0.18 }}
               className="mx-auto mt-2 max-w-5xl overflow-hidden rounded-2xl border border-line bg-bg/90 p-2 backdrop-blur-xl md:hidden"
             >
-              {NAV_ITEMS.map((item) => (
+              {nav.items.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
@@ -146,7 +152,7 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
                   }}
                   className="w-full rounded-xl px-4 py-3 text-left text-base text-muted hover:bg-fg/5 hover:text-fg"
                 >
-                  Quick actions…
+                  {nav.quickActions}
                 </button>
               </li>
             </motion.ul>
