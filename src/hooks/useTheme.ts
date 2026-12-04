@@ -1,0 +1,47 @@
+import { useSyncExternalStore } from "react";
+
+export type Theme = "dark" | "light";
+
+const root = document.documentElement;
+const read = (): Theme => (root.classList.contains("dark") ? "dark" : "light");
+
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+
+export function useTheme(): Theme {
+  return useSyncExternalStore(subscribe, read, () => "dark");
+}
+
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Switch theme; when supported, reveal the new theme as a circle growing from (x, y). */
+export function toggleTheme(origin?: { x: number; y: number }) {
+  const next: Theme = read() === "dark" ? "light" : "dark";
+  const apply = () => {
+    root.classList.toggle("dark", next === "dark");
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      /* private mode: theme still switches, just isn't remembered */
+    }
+  };
+
+  if (!document.startViewTransition || prefersReducedMotion()) {
+    apply();
+    return;
+  }
+
+  const x = origin?.x ?? window.innerWidth / 2;
+  const y = origin?.y ?? 0;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+  document.startViewTransition(apply).ready.then(() => {
+    root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 550, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" },
+    );
+  });
+}
