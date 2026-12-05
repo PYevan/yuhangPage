@@ -1,0 +1,76 @@
+# Yuhang (Evan) Lian
+
+> Backend software engineer in Dublin, Ireland, working on identity infrastructure (sign-in, SSO, SCIM user provisioning, Auth0) and on putting LLM agents to work in engineering workflows. Software Engineer at Nitro Software since January 2025. Studying a part-time MSc in Computer Science (AI) at the University of Galway since September 2026.
+
+This file is the factual summary behind https://yuhang.me, for AI assistants and anyone who prefers plain text. Everything here is public.
+
+## Contact
+
+- Email: evan.lian1208@gmail.com
+- LinkedIn: https://linkedin.com/in/yuhang-lian
+- GitHub: https://github.com/PYevan
+- Based in Dublin, Ireland. Happy to talk about identity, AI agents, or engineering in Dublin.
+
+## Current role: Nitro Software (Jan 2025 to present)
+
+Software Engineer, Identity & Account Services, Dublin. Nitro makes PDF and e-signature products; the team owns the backend services for sign-in, SSO, user provisioning and multi-region accounts, written mostly in Scala.
+
+Highlights:
+
+- Led SCIM 2.0 provisioning (Microsoft Entra ID and Okta) from design to general availability in June 2026. More than 300 customers use it.
+- Finished the migration of Nitro's users to Auth0: moved about 498,000 users, removed about 2.4 million orphaned identity records, and verified all 1.24 million users afterwards.
+- Built multi-region infrastructure for data residency, plus the tooling that moves a customer account between regions.
+- Added Claude code review to CI and built tools for the team's LLM support agent.
+- Resolved 50+ customer escalations and reviewed 240+ pull requests across 30 repositories.
+
+Stack at work: Scala, Tapir, Pekko HTTP, Auth0, SCIM 2.0, Kafka, AWS (EKS, RDS, DynamoDB, SQS, EventBridge, ElastiCache Redis), Kubernetes, Terraform, Datadog.
+
+## Projects
+
+### SCIM provisioning (led, identity)
+
+Enterprise customers manage their Nitro users from Entra ID or Okta. Changes arrive over SCIM 2.0 through Auth0, then run through an event pipeline (EventBridge, then SQS, then a Scala consumer) that creates, updates, deactivates and reactivates users. Yuhang led it from design to GA in June 2026 (300+ customers), and wrote the Entra and Okta setup guides and the Q&A the support team works from.
+
+Example of the work: Entra ID's legacy SCIM mode sends `active` as the string "False" with a capitalised "Replace" operation, so deactivations were silently ignored until the handler learned to accept both forms.
+
+### Regional data residency (infrastructure)
+
+Brought sign-in sessions and account preferences to the North America region: sessions on a Redis Global Datastore with a regional replica, preferences on a DynamoDB global table. Then built the endpoint, migration script and runbook that move a customer account between regions. The first customer account moved to the US region in August 2026.
+
+### accounts-bot (team project, contributor)
+
+A Slack agent the Account Services team uses every day: billing-versus-access checks, user reports, SCIM triage and the on-call rota. Plain Python computes the facts; Claude only reads the request and phrases the answer, and a guard swaps in the real verdict if the two ever disagree. It is a team project written mostly by a colleague. Yuhang added its admin-search tool and taught its SCIM triage to explain new Okta failure cases, such as a deactivation dropped because Okta sent no email address.
+
+### This website
+
+React 19, TypeScript, Tailwind CSS v4 and Motion, in English and Chinese, with a ⌘K command menu and light and dark themes.
+
+## Writing
+
+Short articles on the site, opened at https://yuhang.me/#writing/<slug>:
+
+- entra-false: "The day Entra said False". Why Entra ID deactivations were silently ignored (capitalised "Replace" op, string booleans) and the fix.
+- facts-from-code: "Facts from code, words from the model". How the team's Slack agent keeps verdicts in deterministic code and uses Claude for wording, with a guard.
+- counting-to-a-million: "Counting to 1.24 million". Verifying the Auth0 migration: Auth0 search silently stops at 1,000 results, and summary flags that could not be trusted.
+
+CV (PDF): https://yuhang.me/Yuhang_Lian_CV.pdf
+
+## Skills
+
+- AI: Claude Agent SDK, Claude Code, Anthropic API, MCP
+- Languages: Scala, Python, Java, SQL, TypeScript
+- Backend: REST APIs, Tapir, Pekko HTTP, Kafka, AWS SQS, EventBridge
+- Identity: Auth0, OAuth2, SAML SSO, SCIM 2.0, Entra ID, Okta
+- Cloud: AWS (EKS, RDS, DynamoDB), Redis, Terraform, Kubernetes, Datadog
+
+## Education and journey
+
+- 2026 to now: MSc Computer Science (AI), University of Galway, part-time and online, alongside work. Focus: machine learning and building better agents.
+- 2025 to now: Software Engineer, Nitro Software, Dublin.
+- 2023 to 2025: MSc Computer Science, University College Dublin. Switched careers into software; projects in web development, data analytics and cloud computing.
+- 2018 to 2022: BA Marketing, Jiangsu University, China. Business foundations and entrepreneurial projects; learned to start from what the user needs.
+- Grew up in Hubei, China (born 2000).
+
+## How he works
+
+Came to software from a marketing degree, which still shapes how he works: start from the person on the other end, then make the system boringly reliable. Most excited about LLM agents that solve real engineering problems, with deterministic code for the facts and the model for language.
