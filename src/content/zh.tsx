@@ -12,7 +12,6 @@ export const zh: Content = {
     items: [
       { id: "about", label: "关于" },
       { id: "work", label: "工作" },
-      { id: "approach", label: "方法" },
       { id: "projects", label: "项目" },
       { id: "writing", label: "文章" },
       { id: "journey", label: "经历" },
@@ -129,47 +128,6 @@ export const zh: Content = {
       },
     ],
   },
-  approach: {
-    eyebrow: "做事方式",
-    title: (
-      <>
-        <Nb>目标先定下来，</Nb>
-        <Nb>做没做完，用数据说话。</Nb>
-      </>
-    ),
-    intro: "这些数字背后的做事习惯，和每个项目里学到的东西。",
-    principles: [
-      {
-        title: "先定目标",
-        text: "我提出 2026 年内收尾 Auth0 迁移，并从每一个在用用户反查来证明做完了，而不是数迁了多少。",
-        proof: "2026 年 11 月 20 日完成",
-      },
-      {
-        title: "赶在工单之前",
-        text: "每周巡检赶在客户发现之前揪出配置错误和幽灵用户；IdP 选择器让我们不用再靠登录地址猜客户的配置。",
-        proof: "IdP 选择器 2026 年 11 月上线",
-      },
-      {
-        title: "先演练，再动手",
-        text: "批量脚本默认先演练、自动回滚，数量对不上就停，上生产前一定再请一位同事过一遍。",
-        proof: "最后一轮迁移，2026 年 11 月",
-      },
-      {
-        title: "把经验分享出去",
-        text: "做了 SCIM 技术分享，写了客户自己就能照着配的指南，还提议给支持团队做培训，常见问题他们自己就能解决。",
-        proof: "技术分享，2026 年 11 月 26 日",
-      },
-    ],
-    lessonsTitle: "踩坑换来的几条经验",
-    lessons: [
-      { text: "失败场景也要测；动手之前，拉上团队把边界情况想清楚。", source: "SCIM 上线" },
-      { text: "分批发布：先 20 家，再 50 家，观察一阵，再全量。", source: "SCIM 推广" },
-      { text: "AI 能很快给你一个答案，但真正的原因，还得自己去翻文档、看日志。", source: "一次连接池故障" },
-      { text: "标记会骗人，要拿真实数据源去对。", source: "Auth0 迁移" },
-      { text: "批量改数据之前，先查清楚还有谁在用同一个 key。", source: "一次批量导入" },
-      { text: "评审意见记下来，每轮评审之后接着补。", source: "代码评审" },
-    ],
-  },
   projects: {
     eyebrow: "项目",
     title: (
@@ -215,11 +173,11 @@ export const zh: Content = {
     eyebrow: "文章与分享",
     title: (
       <>
-        <Nb>踩过的坑，</Nb>
-        <Nb>都记在这儿。</Nb>
+        <Nb>做这些系统时，</Nb>
+        <Nb>我学到的东西。</Nb>
       </>
     ),
-    intro: "工作中遇到的几个问题：哪里出了错，为什么，以及如果你也在做类似的事，我会给你什么建议。",
+    intro: "四篇短文和一次技术分享，都来自我在 Nitro 的工作。",
     read: "阅读",
     back: "返回",
     minutes: (n) => `约 ${n} 分钟`,
@@ -229,13 +187,22 @@ export const zh: Content = {
     },
     talksTitle: "技术分享",
     talkNotes: "经验那一页",
+    closeSlide: "关闭幻灯片",
     talks: [
       {
         date: "2026-11-26",
-        title: "SCIM 技术分享",
+        title: "SCIM at Nitro",
         venue: "Nitro 全体工程师（内部）",
         summary: "SCIM 用户同步的完整流程、上线后出过的问题，以及下次会怎么做。",
         notes: "release-in-batches",
+        slides: [
+          { file: "scim-title", label: "封面", alt: "封面页：SCIM at Nitro，2026 年 11 月 26 日，Evan Lian，Accounts 团队。" },
+          {
+            file: "scim-architecture",
+            label: "架构",
+            alt: "架构页：Entra ID 和 Okta 把 SCIM 请求发给 Auth0，由 Auth0 托管 SCIM 接口。EventBridge 把 SCIM 日志投进 SQS 队列，失败会重试，最后进死信队列。Nitro 的 provisioning 服务从队列拉取事件，再调用 identity adaptor、license 服务和 Kafka user-events。管理员在 Admin Portal 里通过 account 服务开启 SCIM。",
+          },
+        ],
       },
     ],
     posts: [

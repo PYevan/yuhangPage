@@ -3,7 +3,7 @@ import type { PostSlug } from "./posts";
 
 export type Lang = "en" | "zh";
 
-export type SectionId = "about" | "work" | "approach" | "projects" | "writing" | "journey" | "contact";
+export type SectionId = "about" | "work" | "projects" | "writing" | "journey" | "contact";
 
 export type Stat = { value: number; decimals?: number; prefix?: string; suffix: string; label: string };
 
@@ -34,8 +34,11 @@ export type Block = { p: string } | { h: string } | { code: string } | { list: s
 
 export type Post = { slug: PostSlug; tag: string; title: string; summary: string; minutes: number; body: Block[] };
 
+/** A slide from a talk: `file` is its image in public/talks/ (`<file>.webp`, plus `<file>-640.webp` for the thumbnail). */
+export type Slide = { file: string; label: string; alt: string };
+
 /** A talk; `notes` points to the article written from it, if there is one. */
-export type Talk = { date: string; title: string; venue: string; summary: string; notes?: PostSlug };
+export type Talk = { date: string; title: string; venue: string; summary: string; notes?: PostSlug; slides?: Slide[] };
 
 export type JourneyStep = { period: string; title: string; place: string; text: string };
 
@@ -76,11 +79,6 @@ export type Content = {
   };
   skills: { group: string; items: string[] }[];
   work: SectionHead & { jobs: Experience[] };
-  approach: SectionHead & {
-    principles: { title: string; text: string; proof: string }[];
-    lessonsTitle: string;
-    lessons: { text: string; source: string }[];
-  };
   projects: SectionHead & { kinds: Record<ProjectId, string>; items: Project[] };
   writing: SectionHead & {
     read: string;
@@ -92,6 +90,8 @@ export type Content = {
     talksTitle: string;
     /** Label of the link from a talk to the article written from it. */
     talkNotes: string;
+    /** Label of the button that closes an enlarged slide. */
+    closeSlide: string;
     talks: Talk[];
   };
   journey: SectionHead & { steps: JourneyStep[] };

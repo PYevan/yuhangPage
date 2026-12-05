@@ -13,7 +13,7 @@ const LAYOUT: Record<ProjectId, { span: string; tall: boolean }> = {
 export function Projects() {
   const { projects } = useContent();
   return (
-    <Section id="projects" index="04" eyebrow={projects.eyebrow} title={projects.title} intro={projects.intro}>
+    <Section id="projects" index="03" eyebrow={projects.eyebrow} title={projects.title} intro={projects.intro}>
       <div className="grid gap-4 md:grid-cols-6">
         {projects.items.map((p, i) => (
           <Reveal key={p.id} delay={(i % 3) * 0.06} className={LAYOUT[p.id].span}>

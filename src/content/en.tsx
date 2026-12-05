@@ -13,7 +13,6 @@ export const en: Content = {
     items: [
       { id: "about", label: "About" },
       { id: "work", label: "Work" },
-      { id: "approach", label: "Approach" },
       { id: "projects", label: "Projects" },
       { id: "writing", label: "Writing" },
       { id: "journey", label: "Journey" },
@@ -117,45 +116,6 @@ export const en: Content = {
       },
     ],
   },
-  approach: {
-    eyebrow: "How I work",
-    title: "I set the finish line, then prove we crossed it.",
-    intro: "The habits behind the numbers, and what each project taught me.",
-    principles: [
-      {
-        title: "Set the finish line",
-        text: "I proposed finishing the Auth0 migration in 2026, then proved it by checking every live user, not by counting the ones we moved.",
-        proof: "Done 20 Nov 2026",
-      },
-      {
-        title: "Fix it before the ticket",
-        text: "Weekly audits catch setup mistakes and ghost users before customers notice, and the IdP picker stopped us guessing a customer's setup from their login URL.",
-        proof: "IdP picker shipped Nov 2026",
-      },
-      {
-        title: "Dry run first",
-        text: "My bulk scripts roll back by default, stop if the counts don't match, and get a second reviewer before production.",
-        proof: "Final migration, Nov 2026",
-      },
-      {
-        title: "Share what I learn",
-        text: "I gave the SCIM tech talk, wrote guides customers follow without us, and proposed training so Support can solve common issues themselves.",
-        proof: "Tech talk, 26 Nov 2026",
-      },
-    ],
-    lessonsTitle: "What work taught me",
-    lessons: [
-      { text: "Test the failure cases, and brainstorm edge cases with the team before building.", source: "SCIM launch" },
-      { text: "Release in batches: 20, then 50, pause, then everyone.", source: "SCIM rollout" },
-      {
-        text: "AI gives a fast first answer. The real cause shows when I read the docs and the logs myself.",
-        source: "A connection-pool bug",
-      },
-      { text: "Flags can lie. Count against the source of truth.", source: "Auth0 migration" },
-      { text: "Before a bulk change, check what else shares the same key.", source: "A bulk import" },
-      { text: "Write feedback down, and add to it after every review.", source: "Code review" },
-    ],
-  },
   projects: {
     eyebrow: "Projects",
     title: "Things I've built, from protocols to agents.",
@@ -194,21 +154,30 @@ export const en: Content = {
   },
   writing: {
     eyebrow: "Writing & talks",
-    title: "Notes from the sharp edges.",
-    intro: "Short write-ups of problems I worked on: what broke, why, and what I'd tell someone building the same thing.",
+    title: "What I learned building these systems.",
+    intro: "Four short articles and one tech talk, all from my work at Nitro.",
     read: "Read",
     back: "Back",
     minutes: (n) => `${n} min read`,
     date: (iso) => new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso)),
     talksTitle: "Talks",
     talkNotes: "Lessons slide",
+    closeSlide: "Close slide",
     talks: [
       {
         date: "2026-11-26",
-        title: "SCIM tech talk",
+        title: "SCIM at Nitro",
         venue: "Nitro Engineering, all engineers (internal)",
         summary: "How SCIM provisioning works end to end, what broke after launch, and what we'd do differently.",
         notes: "release-in-batches",
+        slides: [
+          { file: "scim-title", label: "Title", alt: "Title slide: SCIM at Nitro, 26 November 2026, Evan Lian, Accounts team." },
+          {
+            file: "scim-architecture",
+            label: "Architecture",
+            alt: "Architecture slide: Entra ID and Okta send SCIM calls to Auth0, which hosts the SCIM API. EventBridge picks up the SCIM logs into an SQS queue with retries and a dead-letter queue. Nitro's provisioning service polls it and calls the identity adaptor, the license service and Kafka user-events. Admins turn SCIM on in the Admin Portal through the account service.",
+          },
+        ],
       },
     ],
     posts: [
