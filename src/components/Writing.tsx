@@ -16,8 +16,8 @@ const slugFromHash = () => {
 export function Writing() {
   const { writing } = useContent();
   return (
-    <Section id="writing" index="04" eyebrow={writing.eyebrow} title={writing.title} intro={writing.intro}>
-      <div className="grid gap-4 md:grid-cols-3">
+    <Section id="writing" index="05" eyebrow={writing.eyebrow} title={writing.title} intro={writing.intro}>
+      <div className="grid gap-4 md:grid-cols-2">
         {writing.posts.map((post, i) => (
           <Reveal key={post.slug} delay={i * 0.06}>
             <SpotlightCard className="group h-full">

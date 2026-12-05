@@ -6,14 +6,14 @@ import { SpotlightCard } from "./ui/SpotlightCard";
 /** Bento layout: SCIM is the full-width feature card with a taller illustration; the other two share the row below. */
 const LAYOUT: Record<ProjectId, { span: string; tall: boolean }> = {
   scim: { span: "md:col-span-6", tall: true },
+  agents: { span: "md:col-span-3", tall: false },
   regions: { span: "md:col-span-3", tall: false },
-  accountsbot: { span: "md:col-span-3", tall: false },
 };
 
 export function Projects() {
   const { projects } = useContent();
   return (
-    <Section id="projects" index="03" eyebrow={projects.eyebrow} title={projects.title} intro={projects.intro}>
+    <Section id="projects" index="04" eyebrow={projects.eyebrow} title={projects.title} intro={projects.intro}>
       <div className="grid gap-4 md:grid-cols-6">
         {projects.items.map((p, i) => (
           <Reveal key={p.id} delay={(i % 3) * 0.06} className={LAYOUT[p.id].span}>
@@ -59,8 +59,8 @@ function Visual({ id }: { id: ProjectId }) {
       return <ScimFlow />;
     case "regions":
       return <Regions />;
-    case "accountsbot":
-      return <AccountsBot />;
+    case "agents":
+      return <Agents />;
   }
 }
 
@@ -168,24 +168,29 @@ function Regions() {
   );
 }
 
-function AccountsBot() {
+const SCHEDULE = [
+  { when: "*/15", name: "support watcher", out: "draft reply" },
+  { when: "Mon 09", name: "ghost-user audit", out: "diff vs last week" },
+  { when: "Mon 10", name: "SCIM setup check", out: "who skipped a step" },
+];
+
+/** The three scheduled agents, as a small run table. */
+function Agents() {
   return (
     <div className="relative size-full px-5 pt-11 font-mono text-[11px]">
-      <p className="truncate text-muted">
-        <span className="text-accent-2">@accounts-bot</span> is account 7212… in sync?
-      </p>
-      <div className="mt-2 rounded-lg border border-line bg-bg/60 px-3 py-2">
-        <p className="text-fg">
-          <span className="text-accent">✓</span> In sync — billing matches access
-        </p>
-        <dl className="mt-1.5 grid grid-cols-[4.5rem_1fr] gap-y-0.5 text-subtle">
-          <dt>billing</dt>
-          <dd className="text-muted">Business · 25 seats</dd>
-          <dt>access</dt>
-          <dd className="text-muted">Business · 25 seats</dd>
-        </dl>
+      <div className="rounded-lg border border-line bg-bg/60 px-3 py-2">
+        {SCHEDULE.map((s, i) => (
+          <p key={s.name} className="flex items-center gap-2 py-0.5">
+            <span
+              className={`size-1.5 shrink-0 rounded-full bg-accent ${i === 0 ? "animate-pulse motion-reduce:animate-none" : "opacity-60"}`}
+            />
+            <span className="w-11 shrink-0 text-subtle">{s.when}</span>
+            <span className="truncate text-fg">{s.name}</span>
+            <span className="ml-auto hidden truncate text-subtle sm:inline">→ {s.out}</span>
+          </p>
+        ))}
       </div>
-      <p className="mt-2 text-[10px] text-subtle">verdict: Python · wording: Claude</p>
+      <p className="mt-2 text-[10px] text-subtle">read-only · a human sends every answer</p>
     </div>
   );
 }

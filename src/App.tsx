@@ -1,6 +1,7 @@
 import { MotionConfig } from "motion/react";
 import { useEffect, useState } from "react";
 import { About } from "./components/About";
+import { Approach } from "./components/Approach";
 import { CommandPalette } from "./components/CommandPalette";
 import { Contact, Footer } from "./components/Contact";
 import { Hero } from "./components/Hero";
@@ -54,6 +55,7 @@ export default function App() {
         <Stats />
         <About />
         <Work />
+        <Approach />
         <Projects />
         <Writing />
         <Journey />

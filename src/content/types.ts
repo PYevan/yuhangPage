@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export type Lang = "en" | "zh";
 
-export type SectionId = "about" | "work" | "projects" | "writing" | "journey" | "contact";
+export type SectionId = "about" | "work" | "approach" | "projects" | "writing" | "journey" | "contact";
 
 export type Stat = { value: number; decimals?: number; prefix?: string; suffix: string; label: string };
 
@@ -17,7 +17,7 @@ export type Experience = {
 };
 
 /** `id` also picks the card's illustration and its size in the grid. */
-export type ProjectId = "scim" | "regions" | "accountsbot";
+export type ProjectId = "scim" | "agents" | "regions";
 
 export type Project = {
   id: ProjectId;
@@ -71,6 +71,11 @@ export type Content = {
   };
   skills: { group: string; items: string[] }[];
   work: SectionHead & { jobs: Experience[] };
+  approach: SectionHead & {
+    principles: { title: string; text: string; proof: string }[];
+    lessonsTitle: string;
+    lessons: { text: string; source: string }[];
+  };
   projects: SectionHead & { kinds: Record<ProjectId, string>; items: Project[] };
   writing: SectionHead & {
     read: string;
