@@ -33,7 +33,7 @@ export const en: Content = {
     title: (
       <>
         Hi, I'm Yuhang.
-        <br />I build <Em>identity</Em> systems and the <Glow>AI agents</Glow> that run on them.
+        <br />I build identity systems and the <Glow>AI agents</Glow> that run on them.
       </>
     ),
     lead: (

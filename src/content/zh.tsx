@@ -33,9 +33,7 @@ export const zh: Content = {
       <>
         <Nb>你好，我是 Yuhang。</Nb>
         <br />
-        <Nb>
-          我做<Em>身份认证</Em>系统，
-        </Nb>
+        <Nb>我做身份认证系统，</Nb>
         <Nb>
           也让 <Glow>AI Agent</Glow>
         </Nb>{" "}
