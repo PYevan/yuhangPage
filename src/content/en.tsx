@@ -420,7 +420,7 @@ never migrated                    0`,
     copied: "Copied",
     copiedAnnounce: "Email address copied",
   },
-  footer: { builtWith: "Built with React, TypeScript & Tailwind" },
+  footer: { builtWith: "Built with React, TypeScript & Tailwind", privacy: "Cookie-free visit counts by Cloudflare Web Analytics" },
   palette: {
     placeholder: "Type a command or search…",
     searchLabel: "Search commands",

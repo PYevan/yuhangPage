@@ -428,7 +428,7 @@ export const zh: Content = {
     copied: "已复制",
     copiedAnnounce: "邮箱地址已复制",
   },
-  footer: { builtWith: "使用 React、TypeScript 和 Tailwind 构建" },
+  footer: { builtWith: "使用 React、TypeScript 和 Tailwind 构建", privacy: "访问统计由 Cloudflare Web Analytics 提供，不使用 Cookie" },
   palette: {
     placeholder: "输入命令或搜索…",
     searchLabel: "搜索命令",

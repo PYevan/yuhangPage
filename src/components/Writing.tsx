@@ -1,17 +1,44 @@
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { useContent, type Block, type Post } from "../content";
 import { Reveal } from "./ui/Reveal";
 import { Section } from "./ui/Section";
 import { SpotlightCard } from "./ui/SpotlightCard";
 
-/** Articles open at #writing/<slug>, so each one has a link that can be shared. */
-const PREFIX = "writing/";
-const slugFromHash = () => {
-  const h = decodeURIComponent(window.location.hash.slice(1));
-  return h.startsWith(PREFIX) ? h.slice(PREFIX.length) : null;
-};
+/**
+ * Articles live at /writing/<slug>/, a real page on the server (see vite.config.ts), so a link can be
+ * shared and analytics counts each read. Inside the site they open in place via the History API.
+ */
+const ROUTE = /^\/writing\/([^/]+)\/?$/;
+const NAV_EVENT = "articlechange";
+const articleHref = (slug: string) => `/writing/${slug}/`;
+const slugFromUrl = () => window.location.pathname.match(ROUTE)?.[1] ?? null;
+
+/** Earlier links used #writing/<slug>; move them to the new address. */
+function upgradeOldLink() {
+  const { hash, search } = window.location;
+  if (hash.startsWith("#writing/")) window.history.replaceState(null, "", articleHref(hash.slice("#writing/".length)) + search);
+}
+
+function navigate(url: string, state: unknown = null) {
+  window.history.pushState(state, "", url);
+  window.dispatchEvent(new Event(NAV_EVENT));
+}
+
+/** A plain click opens the article in place; a modified click (new tab, new window) keeps the browser default. */
+function openArticle(e: MouseEvent<HTMLAnchorElement>, slug: string) {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const url = articleHref(slug) + window.location.search;
+  // From one article to another: replace, so "Back" still returns to the page in one step.
+  if (slugFromUrl()) {
+    window.history.replaceState(window.history.state, "", url);
+    window.dispatchEvent(new Event(NAV_EVENT));
+  } else {
+    navigate(url, { openedInSite: true });
+  }
+}
 
 export function Writing() {
   const { writing } = useContent();
@@ -21,7 +48,7 @@ export function Writing() {
         {writing.posts.map((post, i) => (
           <Reveal key={post.slug} delay={i * 0.06}>
             <SpotlightCard className="group h-full">
-              <a href={`#${PREFIX}${post.slug}`} className="flex h-full flex-col p-6">
+              <a href={articleHref(post.slug)} onClick={(e) => openArticle(e, post.slug)} className="flex h-full flex-col p-6">
                 <p className="font-mono text-[11px] tracking-wide text-accent uppercase">{post.tag}</p>
                 <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance">{post.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-pretty text-muted">{post.summary}</p>
@@ -42,28 +69,45 @@ export function Writing() {
   );
 }
 
-/** Full-screen reading view for the article named in the URL hash. */
+/** Full-screen reading view for the article named in the URL path. */
 function Reader() {
   const { writing } = useContent();
-  const [slug, setSlug] = useState(slugFromHash);
+  const [slug, setSlug] = useState(() => {
+    upgradeOldLink();
+    return slugFromUrl();
+  });
   const post = writing.posts.find((p) => p.slug === slug);
 
   useEffect(() => {
-    const onHash = () => setSlug(slugFromHash());
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    const sync = () => setSlug(slugFromUrl());
+    window.addEventListener("popstate", sync);
+    window.addEventListener(NAV_EVENT, sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener(NAV_EVENT, sync);
+    };
   }, []);
 
   useEffect(() => {
     if (!post) return;
-    document.documentElement.style.overflow = "hidden";
+    const root = document.documentElement;
+    const title = document.title;
+    root.style.overflow = "hidden";
+    document.title = `${post.title} · Yuhang Lian`;
     return () => {
-      document.documentElement.style.overflow = "";
+      root.style.overflow = "";
+      document.title = title;
     };
   }, [post]);
 
+  // Opened from the page: step back in history. Opened from a shared link: go to the Writing section.
   const close = () => {
-    window.location.hash = "writing";
+    if ((window.history.state as { openedInSite?: boolean } | null)?.openedInSite) {
+      window.history.back();
+      return;
+    }
+    navigate(`/${window.location.search}#writing`);
+    requestAnimationFrame(() => document.getElementById("writing")?.scrollIntoView());
   };
 
   useEffect(() => {
@@ -151,7 +195,8 @@ function Footer({ post }: { post: Post }) {
       {others.map((p) => (
         <a
           key={p.slug}
-          href={`#${PREFIX}${p.slug}`}
+          href={articleHref(p.slug)}
+          onClick={(e) => openArticle(e, p.slug)}
           className="rounded-xl border border-line p-4 transition hover:border-fg/25"
         >
           <p className="font-mono text-[10px] tracking-wide text-subtle uppercase">{p.tag}</p>

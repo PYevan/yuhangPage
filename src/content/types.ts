@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { PostSlug } from "./posts";
 
 export type Lang = "en" | "zh";
 
@@ -30,7 +31,7 @@ export type Project = {
 /** One block of an article: a paragraph, a subheading, a code sample or a bullet list. */
 export type Block = { p: string } | { h: string } | { code: string } | { list: string[] };
 
-export type Post = { slug: string; tag: string; title: string; summary: string; minutes: number; body: Block[] };
+export type Post = { slug: PostSlug; tag: string; title: string; summary: string; minutes: number; body: Block[] };
 
 export type JourneyStep = { period: string; title: string; place: string; text: string };
 
@@ -85,7 +86,7 @@ export type Content = {
   };
   journey: SectionHead & { steps: JourneyStep[] };
   contact: SectionHead & { copy: string; copied: string; copiedAnnounce: string };
-  footer: { builtWith: string };
+  footer: { builtWith: string; privacy: string };
   palette: {
     placeholder: string;
     searchLabel: string;
