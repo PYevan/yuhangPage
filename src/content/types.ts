@@ -13,7 +13,8 @@ export type Experience = {
   period: string;
   location: string;
   summary: string;
-  highlights: string[];
+  /** A short bold lead that can be skimmed on its own, then the detail. */
+  highlights: { lead: string; text: string }[];
   stack: string[];
 };
 

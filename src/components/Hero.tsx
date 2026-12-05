@@ -111,7 +111,7 @@ export function Hero() {
             className="absolute -inset-4 -z-10 rounded-[2rem] bg-linear-to-br from-accent/25 via-accent-2/10 to-accent-3/25 opacity-70 blur-2xl"
           />
           <AgentTerminal label={hero.terminalLabel} />
-          <p className="mt-3 text-center font-mono text-[11px] text-subtle">{hero.terminalCaption}</p>
+          <p className="mt-3 text-center font-mono text-xs text-subtle">{hero.terminalCaption}</p>
         </motion.div>
       </div>
     </section>

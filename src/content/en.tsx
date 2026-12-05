@@ -92,11 +92,26 @@ export const en: Content = {
         summary:
           "Backend services for sign-in, SSO, user provisioning and multi-region accounts behind Nitro's PDF and e-signature products.",
         highlights: [
-          "Led SCIM 2.0 provisioning (Entra ID, Okta) from design to general availability in June 2026. More than 300 customers use it now, and I gave the tech talk on it to all of Engineering.",
-          "Set the goal of finishing the Auth0 migration in 2026, and finished it in November: moved ~498K users, removed ~2.4M orphaned records, and proved with a reverse check that none of the 1.24M live users was left behind.",
-          "Built multi-region infrastructure for data residency, plus a tool that moves an account between regions.",
-          "Built read-only AI agents with Claude Code and MCP: a support-rota assistant that drafts answers, weekly audits for ghost users and SCIM setup errors, and new SCIM triage rules for the team's Slack agent.",
-          "Resolved 50+ customer escalations, reviewed 240+ pull requests across 30 repositories, and wrote the setup guides and Q&A that support and customers work from.",
+          {
+            lead: "SCIM provisioning to GA · 300+ customers",
+            text: "Led it from design to general availability (Entra ID, Okta) in June 2026, then gave the tech talk to all of Engineering.",
+          },
+          {
+            lead: "Finished the Auth0 migration · 1.24M users checked",
+            text: "Set the 2026 deadline and met it in November: ~498K users moved, ~2.4M orphaned records removed, none left behind.",
+          },
+          {
+            lead: "Multi-region data residency",
+            text: "Brought sign-in to the North America region, plus a tool that moves a customer account between regions.",
+          },
+          {
+            lead: "Read-only AI agents",
+            text: "Built with Claude Code and MCP: a support-rota assistant that drafts answers, and weekly audits for ghost users and SCIM setup errors.",
+          },
+          {
+            lead: "50+ escalations · 240+ code reviews",
+            text: "Across 30 repositories, plus the setup guides and Q&A that support and customers work from.",
+          },
         ],
         stack: ["Scala", "Tapir", "Pekko HTTP", "Auth0", "SCIM 2.0", "Kafka", "AWS", "Kubernetes", "Terraform", "Datadog"],
       },
@@ -109,22 +124,22 @@ export const en: Content = {
     principles: [
       {
         title: "Set the finish line",
-        text: "I proposed finishing the Auth0 migration within 2026, then found the 4,164 users the earlier sweeps had missed. To prove everyone had moved, I built a reverse check against all 1,235,873 live users: none were left behind.",
+        text: "I proposed finishing the Auth0 migration in 2026, then proved it by checking every live user, not by counting the ones we moved.",
         proof: "Done 20 Nov 2026",
       },
       {
         title: "Fix it before the ticket",
-        text: "A Monday check finds Entra customers who skipped a SCIM setup step, and another flags new ghost users, so problems reach us before customers do. In the product, I added an IdP picker, so we stop guessing a customer's settings from their login URL.",
+        text: "Weekly audits catch setup mistakes and ghost users before customers notice, and the IdP picker stopped us guessing a customer's setup from their login URL.",
         proof: "IdP picker shipped Nov 2026",
       },
       {
         title: "Dry run first",
-        text: "My bulk scripts now start as a dry run that rolls back, refuse to continue if the row count doesn't match the list, and get a second pair of eyes before they touch production.",
+        text: "My bulk scripts roll back by default, stop if the counts don't match, and get a second reviewer before production.",
         proof: "Final migration, Nov 2026",
       },
       {
         title: "Share what I learn",
-        text: "I gave the SCIM tech talk to all of Engineering, wrote the Entra and Okta guides customers now follow without us, and proposed SCIM training for CX and Support so they can solve common issues themselves.",
+        text: "I gave the SCIM tech talk, wrote guides customers follow without us, and proposed training so Support can solve common issues themselves.",
         proof: "Tech talk, 26 Nov 2026",
       },
     ],
@@ -156,7 +171,7 @@ export const en: Content = {
         title: "SCIM provisioning",
         tagline: "Led from design to GA · 300+ customers",
         description:
-          "Enterprise customers manage their Nitro users from Entra ID or Okta. Changes arrive over SCIM 2.0 through Auth0, then run through an event pipeline (EventBridge → SQS → a Scala consumer) that creates, updates, deactivates and reactivates users. I also wrote the Entra and Okta setup guides and the Q&A the support team works from.",
+          "Enterprise customers manage their Nitro users from Entra ID or Okta: changes arrive over SCIM 2.0 through Auth0, and an event pipeline (EventBridge → SQS → Scala) creates, updates, deactivates and reactivates them. I also wrote the setup guides and the Q&A Support works from.",
         stack: ["Scala", "Pekko", "Auth0", "EventBridge", "SQS", "Entra ID", "Okta"],
       },
       {
@@ -164,7 +179,7 @@ export const en: Content = {
         title: "Agents that watch production",
         tagline: "Scheduled, read-only, a human sends every answer",
         description:
-          "Three agents I run with Claude Code and MCP. A support-rota assistant checks the help channel every 15 minutes, searches past threads, docs, code and Auth0, and drafts a reply for me to check. A Monday audit finds new ghost users in Auth0 and compares them with last week. Another finds Entra customers who skipped a SCIM setup step, so they get fixed before they escalate. I also added an admin-search tool and new SCIM triage rules to accounts-bot, the team's Slack agent.",
+          "Three scheduled agents on Claude Code and MCP: a support-rota assistant that drafts replies every 15 minutes, and Monday audits for new ghost users and skipped SCIM setup steps. I also added an admin-search tool and SCIM triage rules to accounts-bot, the team's Slack agent.",
         stack: ["Claude Code", "MCP", "Slack", "Datadog", "Auth0", "Python"],
       },
       {
@@ -172,7 +187,7 @@ export const en: Content = {
         title: "Regional data residency",
         tagline: "Sessions, preferences and account moves",
         description:
-          "Brought sign-in sessions and account preferences to the North America region: sessions on a Redis Global Datastore with a regional replica, preferences on a DynamoDB global table. Then built the endpoint, migration script and runbook that move a customer account between regions. The first customer moved to the US in August 2026.",
+          "Brought sign-in to the North America region, with sessions on a Redis Global Datastore and preferences on a DynamoDB global table. Then built the endpoint, script and runbook that move a customer account between regions; the first moved in August 2026.",
         stack: ["Scala", "ElastiCache Redis", "DynamoDB", "Kubernetes"],
       },
     ],

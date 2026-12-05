@@ -31,7 +31,7 @@ function ProjectCard({ project: p, kind, tall }: { project: Project; kind: strin
       <div className={`relative overflow-hidden border-b border-line ${tall ? "h-56" : "h-44"}`}>
         <div className="absolute inset-0 bg-linear-to-br from-accent/10 via-transparent to-accent-3/10" />
         <Visual id={p.id} />
-        <span className="absolute top-3 left-3 rounded-full border border-line bg-bg/80 px-2.5 py-0.5 font-mono text-[10px] tracking-wide text-muted uppercase backdrop-blur">
+        <span className="absolute top-3 left-3 rounded-full border border-line bg-bg/80 px-2.5 py-0.5 font-mono text-xs tracking-wide text-muted uppercase backdrop-blur">
           {kind}
         </span>
       </div>
@@ -41,7 +41,7 @@ function ProjectCard({ project: p, kind, tall }: { project: Project; kind: strin
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-pretty text-muted">{p.description}</p>
         <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
           {p.stack.map((s) => (
-            <li key={s} className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-muted">
+            <li key={s} className="rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted">
               {s}
             </li>
           ))}
@@ -190,7 +190,7 @@ function Agents() {
           </p>
         ))}
       </div>
-      <p className="mt-2 text-[10px] text-subtle">read-only · a human sends every answer</p>
+      <p className="mt-2 text-xs text-subtle">read-only · a human sends every answer</p>
     </div>
   );
 }

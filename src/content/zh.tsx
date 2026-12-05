@@ -104,11 +104,26 @@ export const zh: Content = {
         location: "爱尔兰都柏林",
         summary: "负责 Nitro PDF 和电子签名产品背后的登录、SSO、用户同步和多区域账号服务。",
         highlights: [
-          "主导 SCIM 2.0 用户同步（Entra ID、Okta），从方案设计到 2026 年 6 月正式上线，现有 300 多家企业客户在用；并面向全体工程师做了技术分享。",
-          "主动提出在 2026 年内收尾 Auth0 迁移，11 月如期完成：迁移约 49.8 万用户，清理约 240 万条孤儿记录，并对 124 万在用用户做了反向核对，确认一个不漏。",
-          "搭建多区域基础设施，满足数据驻留要求，并开发了把客户账号迁到其他区域的工具。",
-          "用 Claude Code + MCP 写了几个只读的 AI Agent：值班时帮我起草回复，每周巡检幽灵用户和 SCIM 配置错误；还给团队的 Slack Agent 补充了 SCIM 排查规则。",
-          "处理过 50 多个客户升级工单，在 30 个仓库里做了 240 多次 Code Review，并编写了支持团队和客户都在用的配置指南和 FAQ。",
+          {
+            lead: "SCIM 用户同步上线 · 300+ 家企业客户",
+            text: "从方案设计到 2026 年 6 月正式上线（Entra ID、Okta），并给全体工程师做了技术分享。",
+          },
+          {
+            lead: "收尾 Auth0 迁移 · 核对 124 万用户",
+            text: "定下 2026 年内完成的目标，11 月如期做完：迁移约 49.8 万用户，清理约 240 万条孤儿记录，一个不漏。",
+          },
+          {
+            lead: "多区域数据驻留",
+            text: "把登录扩展到北美区域，并开发了在区域之间迁移客户账号的工具。",
+          },
+          {
+            lead: "只读 AI Agent",
+            text: "用 Claude Code + MCP 搭建：值班时帮我起草回复的助手，以及每周巡检幽灵用户和 SCIM 配置错误。",
+          },
+          {
+            lead: "50+ 升级工单 · 240+ 次 Code Review",
+            text: "横跨 30 个仓库，还写了支持团队和客户都在用的配置指南和 FAQ。",
+          },
         ],
         stack: ["Scala", "Tapir", "Pekko HTTP", "Auth0", "SCIM 2.0", "Kafka", "AWS", "Kubernetes", "Terraform", "Datadog"],
       },
@@ -126,22 +141,22 @@ export const zh: Content = {
     principles: [
       {
         title: "先定目标",
-        text: "我提出 2026 年内必须收尾 Auth0 迁移，随后找出了前几轮清理漏掉的 4,164 个用户。为了证明真的全迁完了，我把 1,235,873 个在用用户逐一反查了一遍：一个不漏。",
+        text: "我提出 2026 年内收尾 Auth0 迁移，并从每一个在用用户反查来证明做完了，而不是数迁了多少。",
         proof: "2026 年 11 月 20 日完成",
       },
       {
         title: "赶在工单之前",
-        text: "每周一的巡检会揪出跳过 SCIM 配置步骤的 Entra 客户，另一个巡检盯着新出现的幽灵用户，让问题先到我们手上，而不是先找上客户。产品上，我加了 IdP 选择器，不用再靠登录地址去猜客户用的是哪家。",
+        text: "每周巡检赶在客户发现之前揪出配置错误和幽灵用户；IdP 选择器让我们不用再靠登录地址猜客户的配置。",
         proof: "IdP 选择器 2026 年 11 月上线",
       },
       {
         title: "先演练，再动手",
-        text: "我的批量脚本现在默认先演练，跑完自动回滚；数量或名单对不上就直接停下；动生产之前，一定再拉一位同事过一遍。",
+        text: "批量脚本默认先演练、自动回滚，数量对不上就停，上生产前一定再请一位同事过一遍。",
         proof: "最后一轮迁移，2026 年 11 月",
       },
       {
         title: "把经验分享出去",
-        text: "给全体工程师做了 SCIM 技术分享；写了 Entra 和 Okta 的配置指南，客户现在自己就能配完；还主动给客服和支持团队做 SCIM 培训，常见问题他们自己就能解决。",
+        text: "做了 SCIM 技术分享，写了客户自己就能照着配的指南，还提议给支持团队做培训，常见问题他们自己就能解决。",
         proof: "技术分享，2026 年 11 月 26 日",
       },
     ],
@@ -175,7 +190,7 @@ export const zh: Content = {
         title: "SCIM 用户同步",
         tagline: "从设计到上线 · 300+ 家企业客户",
         description:
-          "企业客户在 Entra ID 或 Okta 里管理自己的 Nitro 用户。变更通过 SCIM 2.0 经 Auth0 进来，再走一条事件管道（EventBridge → SQS → Scala 消费者），完成用户的创建、更新、停用和恢复。Entra 和 Okta 的配置指南，以及支持团队日常用的 FAQ，也是我写的。",
+          "企业客户在 Entra ID 或 Okta 里管理自己的 Nitro 用户：变更通过 SCIM 2.0 经 Auth0 进来，再由事件管道（EventBridge → SQS → Scala）完成创建、更新、停用和恢复。配置指南和支持团队用的 FAQ 也是我写的。",
         stack: ["Scala", "Pekko", "Auth0", "EventBridge", "SQS", "Entra ID", "Okta"],
       },
       {
@@ -183,7 +198,7 @@ export const zh: Content = {
         title: "替我盯生产的 Agent",
         tagline: "定时运行 · 只读 · 回复都由人来发",
         description:
-          "三个用 Claude Code 和 MCP 跑的 Agent。值班助手每 15 分钟看一次支持频道，先翻历史讨论，再查文档、代码和 Auth0，然后起草回复给我审。每周一的巡检找出 Auth0 里新冒出来的幽灵用户，和上周对比。另一个巡检找出跳过 SCIM 配置步骤的 Entra 客户，赶在他们提工单之前把问题解决。我还给团队的 Slack Agent（accounts-bot）加了 admin-search 工具和新的 SCIM 排查规则。",
+          "三个用 Claude Code 和 MCP 定时运行的 Agent：每 15 分钟起草一次回复的值班助手，以及每周一巡检新增幽灵用户和跳过 SCIM 配置步骤的客户。我还给团队的 Slack Agent（accounts-bot）加了 admin-search 工具和 SCIM 排查规则。",
         stack: ["Claude Code", "MCP", "Slack", "Datadog", "Auth0", "Python"],
       },
       {
@@ -191,7 +206,7 @@ export const zh: Content = {
         title: "区域数据驻留",
         tagline: "会话、偏好设置、账号迁移",
         description:
-          "把登录会话和账号偏好设置扩展到北美区域：会话放在带区域副本的 Redis Global Datastore 上，偏好设置用 DynamoDB 全局表。之后又做了跨区域迁移客户账号的接口、脚本和操作手册。2026 年 8 月，第一个客户账号迁到了美国区域。",
+          "把登录扩展到北美区域：会话放在 Redis Global Datastore 上，偏好设置用 DynamoDB 全局表。之后又做了跨区域迁移客户账号的接口、脚本和操作手册，第一个客户账号 2026 年 8 月迁了过去。",
         stack: ["Scala", "ElastiCache Redis", "DynamoDB", "Kubernetes"],
       },
     ],

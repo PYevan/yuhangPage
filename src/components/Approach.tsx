@@ -21,7 +21,7 @@ export function Approach() {
                   <span className="grid size-10 place-items-center rounded-xl border border-line bg-accent/10 text-accent">
                     <Icon className="size-[18px]" />
                   </span>
-                  <span className="rounded-full border border-line px-2.5 py-0.5 text-right font-mono text-[10px] tracking-wide text-subtle uppercase">
+                  <span className="rounded-full border border-line px-2.5 py-0.5 text-right font-mono text-xs tracking-wide text-subtle uppercase">
                     {p.proof}
                   </span>
                 </div>

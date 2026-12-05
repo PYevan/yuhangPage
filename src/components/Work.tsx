@@ -20,7 +20,7 @@ export function Work() {
                 <p className="mt-6 text-sm leading-relaxed text-pretty text-muted">{job.summary}</p>
                 <ul className="mt-6 flex flex-wrap gap-1.5">
                   {job.stack.map((s) => (
-                    <li key={s} className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-muted">
+                    <li key={s} className="rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted">
                       {s}
                     </li>
                   ))}
@@ -30,7 +30,10 @@ export function Work() {
                 {job.highlights.map((h, i) => (
                   <li key={i} className="group flex gap-4 p-6 transition-colors hover:bg-fg/[0.02] md:px-9">
                     <span className="mt-0.5 font-mono text-xs text-subtle tabular-nums">0{i + 1}</span>
-                    <p className="flex-1 leading-relaxed text-pretty">{h}</p>
+                    <div className="flex-1">
+                      <p className="font-medium text-balance">{h.lead}</p>
+                      <p className="mt-1 text-[15px] leading-relaxed text-pretty text-muted">{h.text}</p>
+                    </div>
                     <ArrowRight className="mt-1 size-4 shrink-0 -translate-x-2 text-accent opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
                   </li>
                 ))}

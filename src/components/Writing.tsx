@@ -66,7 +66,7 @@ export function Writing() {
           <Reveal key={post.slug} delay={i * 0.06}>
             <SpotlightCard data-post-card={post.slug} className="group h-full">
               <a href={articleHref(post.slug)} onClick={(e) => openArticle(e, post.slug)} className="flex h-full flex-col p-6">
-                <p className="font-mono text-[11px] tracking-wide text-accent uppercase">{post.tag}</p>
+                <p className="font-mono text-xs tracking-wide text-accent uppercase">{post.tag}</p>
                 <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance">{post.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-pretty text-muted">{post.summary}</p>
                 <p className="mt-auto flex items-center justify-between pt-6 font-mono text-xs text-subtle">
@@ -252,7 +252,7 @@ function Footer({ post }: { post: Post }) {
           onClick={(e) => openArticle(e, p.slug)}
           className="rounded-xl border border-line p-4 transition hover:border-fg/25"
         >
-          <p className="font-mono text-[10px] tracking-wide text-subtle uppercase">{p.tag}</p>
+          <p className="font-mono text-xs tracking-wide text-subtle uppercase">{p.tag}</p>
           <p className="mt-1.5 font-medium text-balance">{p.title}</p>
         </a>
       ))}
