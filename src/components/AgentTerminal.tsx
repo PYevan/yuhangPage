@@ -9,15 +9,15 @@ type Line =
   | { kind: "meta"; text: string };
 
 const SCRIPT: Line[] = [
-  { kind: "cmd", text: 'scimbot ask "Why is Entra not deactivating our users?"' },
-  { kind: "tool", name: "confluence.search", arg: '"entra deactivate"', result: "3 pages" },
-  { kind: "tool", name: "Skill", arg: "scim-context", result: "loaded" },
-  { kind: "tool", name: "Grep", arg: '"active" scim/**', result: "2 files" },
+  { kind: "cmd", text: 'accounts-bot "Why didn\'t Okta deactivate jane@example.com?"' },
+  { kind: "tool", name: "admin_search", arg: '"jane@example.com"', result: "1 user" },
+  { kind: "tool", name: "scim_events", arg: "acct 7212…, 7d", result: "3 events" },
+  { kind: "tool", name: "scim_triage", arg: "okta · deactivate", result: "verdict" },
   {
     kind: "answer",
-    text: 'Entra\'s legacy SCIM mode sends active as the string "False", not a boolean. Add ?aadOptscim062020 to the tenant URL and it sends a real false.',
+    text: "Okta sent the deactivation without an email address, so it was dropped as scim_email_missing. Map the email attribute in the Okta app, then push the user again.",
   },
-  { kind: "meta", text: "3 sources · read-only tools · 4.1s" },
+  { kind: "meta", text: "verdict from Python · wording from Claude · 2.6s" },
 ];
 
 const typedLength = (line: Line) => (line.kind === "cmd" || line.kind === "answer" ? line.text.length : 0);
@@ -87,9 +87,9 @@ export function AgentTerminal({ label }: { label: string }) {
         <span className="size-3 rounded-full bg-[#ff5f57]" />
         <span className="size-3 rounded-full bg-[#febc2e]" />
         <span className="size-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 truncate font-mono text-xs text-subtle">scimbot — agent session</span>
+        <span className="ml-3 truncate font-mono text-xs text-subtle">accounts-bot — agent session</span>
         <span className="ml-auto hidden rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-muted sm:inline">
-          Claude Agent SDK
+          Anthropic API
         </span>
       </div>
 

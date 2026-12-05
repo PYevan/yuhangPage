@@ -2,7 +2,7 @@
 
 Personal site of **Yuhang (Evan) Lian**, a software engineer in Dublin working on identity infrastructure and AI agents.
 
-Live at **https://pyevan.github.io/yuhangPage/**
+Live at **https://yuhang.me**
 
 ## Stack
 
@@ -14,7 +14,7 @@ Live at **https://pyevan.github.io/yuhangPage/**
 ## Features
 
 - Interactive dot-field hero (canvas) that reacts to the cursor and pauses when off-screen
-- A replayed agent session showing how scimbot answers a support question
+- A replayed agent session: accounts-bot explaining why an Okta SCIM deactivation was dropped
 - English and 中文: switch with the `中` / `EN` button or `⌘K`; the choice is remembered and shareable as `?lang=zh`
 - `⌘K` / `Ctrl+K` command menu for navigation and quick actions
 - Light and dark themes with a circular reveal (View Transitions API), saved per visitor
@@ -29,14 +29,14 @@ Page text lives in [`src/content/en.tsx`](src/content/en.tsx) and [`src/content/
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/yuhangPage/
+npm run dev        # http://localhost:5173/
 npm run build      # type-check and build to dist/
 npm run preview    # serve the production build
 ```
 
 ## Deploy
 
-GitHub Pages serves the `gh-pages` branch. To publish:
+GitHub Pages serves the `gh-pages` branch at the custom domain in [`public/CNAME`](public/CNAME) (DNS is at Namecheap). To publish:
 
 ```bash
 npm run deploy

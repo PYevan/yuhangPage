@@ -17,7 +17,7 @@ export type Experience = {
 };
 
 /** `id` also picks the card's illustration and its size in the grid. */
-export type ProjectId = "scim" | "scimbot" | "regions" | "accountsbot" | "skills";
+export type ProjectId = "scim" | "regions" | "accountsbot";
 
 export type Project = {
   id: ProjectId;

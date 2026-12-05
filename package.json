@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Personal site of Yuhang Lian, software engineer in Dublin.",
-  "homepage": "https://pyevan.github.io/yuhangPage/",
+  "homepage": "https://yuhang.me/",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

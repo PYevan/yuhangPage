@@ -3,13 +3,11 @@ import { Reveal } from "./ui/Reveal";
 import { Section } from "./ui/Section";
 import { SpotlightCard } from "./ui/SpotlightCard";
 
-/** Bento layout: SCIM is the wide feature card; the first row gets taller illustrations. */
+/** Bento layout: SCIM is the full-width feature card with a taller illustration; the other two share the row below. */
 const LAYOUT: Record<ProjectId, { span: string; tall: boolean }> = {
-  scim: { span: "md:col-span-4", tall: true },
-  scimbot: { span: "md:col-span-2", tall: true },
-  regions: { span: "md:col-span-2", tall: false },
-  accountsbot: { span: "md:col-span-2", tall: false },
-  skills: { span: "md:col-span-2", tall: false },
+  scim: { span: "md:col-span-6", tall: true },
+  regions: { span: "md:col-span-3", tall: false },
+  accountsbot: { span: "md:col-span-3", tall: false },
 };
 
 export function Projects() {
@@ -40,7 +38,7 @@ function ProjectCard({ project: p, kind, tall }: { project: Project; kind: strin
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-xl font-semibold tracking-tight">{p.title}</h3>
         <p className="mt-0.5 text-sm text-accent">{p.tagline}</p>
-        <p className="mt-4 text-sm leading-relaxed text-pretty text-muted">{p.description}</p>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-pretty text-muted">{p.description}</p>
         <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
           {p.stack.map((s) => (
             <li key={s} className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-muted">
@@ -59,14 +57,10 @@ function Visual({ id }: { id: ProjectId }) {
   switch (id) {
     case "scim":
       return <ScimFlow />;
-    case "scimbot":
-      return <ScimbotChat />;
     case "regions":
       return <Regions />;
     case "accountsbot":
       return <AccountsBot />;
-    case "skills":
-      return <SkillFile />;
   }
 }
 
@@ -144,28 +138,6 @@ function ScimFlow() {
   );
 }
 
-function ScimbotChat() {
-  return (
-    <div className="relative size-full px-5 pt-12 font-mono text-[11.5px]">
-      <div className="space-y-2.5">
-        <div className="flex items-start gap-2.5">
-          <span className="grid size-6 shrink-0 place-items-center rounded-md bg-accent-2/20 text-[10px] text-accent-2">CX</span>
-          <p className="rounded-lg rounded-tl-sm border border-line bg-bg/60 px-3 py-1.5">
-            <span className="text-accent-2">@scimbot</span> Users show up via SCIM but can't sign in. Where do I start?
-          </p>
-        </div>
-        <div className="flex items-start gap-2.5">
-          <span className="grid size-6 shrink-0 place-items-center rounded-md bg-accent/20 text-[10px] text-accent">⏺</span>
-          <div className="rounded-lg rounded-tl-sm border border-line bg-bg/60 px-3 py-1.5">
-            <p>SCIM creates the users; SSO signs them in. Check the SSO connection first, then the domain.</p>
-            <p className="mt-1 text-subtle">↳ Q&amp;A page · troubleshooting tree · 1 code ref</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function Regions() {
   return (
     <svg viewBox="0 0 300 176" className="absolute inset-0 size-full" aria-hidden="true">
@@ -214,23 +186,6 @@ function AccountsBot() {
         </dl>
       </div>
       <p className="mt-2 text-[10px] text-subtle">verdict: Python · wording: Claude</p>
-    </div>
-  );
-}
-
-function SkillFile() {
-  return (
-    <div className="relative size-full p-5 pt-12 font-mono text-[11.5px] leading-relaxed">
-      <pre className="text-muted">
-        <span className="text-subtle">---</span>
-        {"\n"}
-        <span className="text-accent-3">name</span>: backend-style{"\n"}
-        <span className="text-accent-3">description</span>: Use when changing{"\n"}
-        {"  "}Scala services, DAOs or tests{"\n"}
-        <span className="text-subtle">---</span>
-        {"\n"}
-        <span className="text-accent"># Typed errors, thin routes…</span>
-      </pre>
     </div>
   );
 }

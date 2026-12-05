@@ -2,8 +2,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// Served from https://pyevan.github.io/yuhangPage/
+// Served from https://yuhang.me (GitHub Pages, custom domain set by public/CNAME)
 export default defineConfig({
-  base: "/yuhangPage/",
+  base: "/",
   plugins: [react(), tailwindcss()],
 });

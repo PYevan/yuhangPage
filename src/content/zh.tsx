@@ -48,12 +48,12 @@ export const zh: Content = {
     ),
     ctaWork: "查看项目",
     ctaContact: "联系我",
-    terminalCaption: "scimbot · 我开发的支持 Agent · 演示回放",
-    terminalLabel: "动画演示：Slack Agent scimbot 用只读工具检索文档和代码，回答一个 SCIM 支持问题。",
+    terminalCaption: "accounts-bot · 团队的 Slack Agent · 演示回放",
+    terminalLabel: "动画演示：团队的 Slack Agent accounts-bot 查询用户及其 SCIM 事件，解释一次 Okta 停用请求为什么被丢弃。",
     location: "爱尔兰 · 都柏林",
   },
   stats: [
-    { value: 264, suffix: "", label: "家客户在使用我主导上线的 SCIM 用户预配" },
+    { value: 300, suffix: "+", label: "家客户在使用我主导上线的 SCIM 用户预配" },
     { value: 124, suffix: "万", label: "个用户账号在 Auth0 迁移后完成核验" },
     { value: 240, prefix: "~", suffix: "万", label: "条孤立的身份记录被清理" },
     { value: 240, suffix: "+", label: "个 Pull Request 评审，覆盖 30 个代码仓库" },
@@ -109,7 +109,7 @@ export const zh: Content = {
         location: "爱尔兰都柏林",
         summary: "为 Nitro 的 PDF 和电子签名产品提供登录、SSO、用户预配和多区域账号相关的后端服务。",
         highlights: [
-          "主导 SCIM 2.0 用户预配（Entra ID、Okta）从设计到 2026 年 6 月正式上线，目前有 264 家客户在使用。",
+          "主导 SCIM 2.0 用户预配（Entra ID、Okta）从设计到 2026 年 6 月正式上线，目前有 300 多家客户在使用。",
           "完成 Auth0 迁移：迁移约 49.8 万用户，清理约 240 万条孤立记录，并核验了全部 124 万用户。",
           "搭建支持数据驻留的多区域基础设施，并开发了在区域之间迁移账号的工具。",
           "在 CI 中加入 Claude 代码评审，并为团队的 LLM 支持 Agent 开发工具。",
@@ -132,27 +132,17 @@ export const zh: Content = {
     intro: "都是我在 Nitro 主导或参与的工作，从身份认证基础设施，到支撑它的 AI Agent。",
     kinds: {
       scim: "身份认证 · 主导",
-      scimbot: "AI Agent",
       regions: "基础设施",
       accountsbot: "AI Agent · 团队项目",
-      skills: "开发工具",
     },
     items: [
       {
         id: "scim",
         title: "SCIM 用户预配",
-        tagline: "从设计到正式上线 · 264 家客户",
+        tagline: "从设计到正式上线 · 300+ 家客户",
         description:
           "企业客户在 Entra ID 或 Okta 中管理他们的 Nitro 用户。变更通过 SCIM 2.0 经由 Auth0 进入，再经过一条事件管道（EventBridge → SQS → Scala 消费者），完成用户的创建、更新、停用和恢复。我还编写了 Entra 和 Okta 的配置指南，以及支持团队日常使用的问答文档。",
         stack: ["Scala", "Pekko", "Auth0", "EventBridge", "SQS", "Entra ID", "Okta"],
-      },
-      {
-        id: "scimbot",
-        title: "scimbot",
-        tagline: "回答 SCIM 支持问题的 Slack Agent",
-        description:
-          "帮支持和解决方案工程师回答“这个客户的 SCIM 配置为什么看起来有问题？”。基于 Claude Agent SDK，通过 MCP 连接文档。没有向量数据库：Agent 通过只读的工具白名单直接读取文档、团队 skill 和源代码，所以答案永远基于最新内容。",
-        stack: ["Claude Agent SDK", "MCP", "Python", "Slack"],
       },
       {
         id: "regions",
@@ -170,21 +160,13 @@ export const zh: Content = {
           "Account Services 团队每天都在用的 Slack Agent：核对账单与权限是否一致、生成用户报告、排查 SCIM 问题、查询值班表。事实由普通 Python 代码计算，Claude 只负责理解请求和组织回答；如果两者不一致，校验逻辑会换回真实结论。我为它加入了 admin-search 工具，并让 SCIM 排查能解释新的 Okta 失败场景。",
         stack: ["Python", "Anthropic API", "Slack", "Kubernetes"],
       },
-      {
-        id: "skills",
-        title: "团队的 Claude Code",
-        tagline: "Skills、评审机器人和工作规范",
-        description:
-          "把团队的后端规范和 SCIM 领域知识封装成 Claude Code skills，在 CI 中加入 Claude 代码评审，并编写了团队每天使用的提交与评审工作流。",
-        stack: ["Claude Code", "Skills", "GitHub Actions"],
-      },
     ],
   },
   journey: {
     eyebrow: "经历",
     title: (
       <>
-        湖北 → 上海 → <Em>都柏林</Em>。
+        湖北 → 江苏 → <Em>都柏林</Em>。
       </>
     ),
     intro: "一个爱上计算机的市场营销毕业生，来爱尔兰读计算机，然后留下来做产品。",
@@ -206,12 +188,6 @@ export const zh: Content = {
         title: "计算机科学硕士",
         place: "都柏林大学（UCD）",
         text: "转行进入软件开发，做过 Web 开发、数据分析和云计算方向的项目。",
-      },
-      {
-        period: "2022 — 2023",
-        title: "咨询项目助理",
-        place: "Pamirs Consulting · 上海",
-        text: "为客户对接行业专家，帮助他们做出更好的战略决策。",
       },
       {
         period: "2018 — 2022",
