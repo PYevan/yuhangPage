@@ -11,6 +11,7 @@ const architectureSlide: Slide = {
 
 export const en: Content = {
   lang: "en",
+  name: "Yuhang Lian",
   meta: {
     title: "Yuhang Lian — Software Engineer",
     description:

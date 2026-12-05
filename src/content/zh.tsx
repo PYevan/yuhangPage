@@ -11,10 +11,11 @@ const architectureSlide: Slide = {
 
 export const zh: Content = {
   lang: "zh",
+  name: "廉宇航",
   meta: {
-    title: "Yuhang Lian — 软件工程师",
+    title: "廉宇航（Yuhang Lian）— 软件工程师",
     description:
-      "Yuhang（Evan）Lian，在都柏林做后端，专注身份认证基础设施和 AI Agent。Scala、AWS、Auth0、SCIM、Claude Agent SDK。",
+      "廉宇航（Yuhang Lian，英文名 Evan），在都柏林做后端，专注身份认证基础设施和 AI Agent。Scala、AWS、Auth0、SCIM、Claude Agent SDK。",
   },
   nav: {
     items: [
@@ -38,7 +39,7 @@ export const zh: Content = {
     badge: "戈尔韦大学 AI 硕士在读",
     title: (
       <>
-        <Nb>你好，我是 Yuhang。</Nb>
+        <Nb>你好，我是廉宇航。</Nb>
         <br />
         <Nb>我做身份认证系统，</Nb>
         <Nb>

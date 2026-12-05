@@ -102,13 +102,13 @@ export function Contact() {
 }
 
 export function Footer() {
-  const { footer } = useContent();
+  const { footer, name } = useContent();
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-subtle sm:flex-row sm:px-8">
         <div className="text-center sm:text-left">
           <p>
-            © {new Date().getFullYear()} {profile.name} · {footer.builtWith}
+            © {new Date().getFullYear()} {name} · {footer.builtWith}
           </p>
           <p className="mt-1 text-xs">{footer.privacy}</p>
         </div>

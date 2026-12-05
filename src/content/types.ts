@@ -49,6 +49,8 @@ type SectionHead = { eyebrow: string; title: ReactNode; intro?: string };
 /** Everything on the page that changes with the language. */
 export type Content = {
   lang: Lang;
+  /** The name as written in this language (footer, article tab titles). */
+  name: string;
   meta: { title: string; description: string };
   nav: {
     items: { id: SectionId; label: string }[];
