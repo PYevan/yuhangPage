@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { useContent, type Block, type Post } from "../content";
 import { Reveal } from "./ui/Reveal";
 import { Section } from "./ui/Section";
@@ -26,6 +27,22 @@ function navigate(url: string, state: unknown = null) {
   window.dispatchEvent(new Event(NAV_EVENT));
 }
 
+/**
+ * View-transition name shared by an article's card and its open page, so one grows into the other.
+ * It sits on one element at a time: the card, or the open page.
+ */
+const MORPH = "article";
+const canMorph = () => !!document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cardFor = (slug: string | null) => (slug ? document.querySelector<HTMLElement>(`[data-post-card="${slug}"]`) : null);
+
+/** Bring the article's card on screen if it is out of sight, so closing lands on it (a shared link starts at the top). */
+function revealCard(slug: string) {
+  const card = cardFor(slug);
+  if (!card) return;
+  const { top, bottom } = card.getBoundingClientRect();
+  if (bottom < 0 || top > window.innerHeight) card.scrollIntoView({ block: "center" });
+}
+
 /** A plain click opens the article in place; a modified click (new tab, new window) keeps the browser default. */
 function openArticle(e: MouseEvent<HTMLAnchorElement>, slug: string) {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -47,7 +64,7 @@ export function Writing() {
       <div className="grid gap-4 md:grid-cols-2">
         {writing.posts.map((post, i) => (
           <Reveal key={post.slug} delay={i * 0.06}>
-            <SpotlightCard className="group h-full">
+            <SpotlightCard data-post-card={post.slug} className="group h-full">
               <a href={articleHref(post.slug)} onClick={(e) => openArticle(e, post.slug)} className="flex h-full flex-col p-6">
                 <p className="font-mono text-[11px] tracking-wide text-accent uppercase">{post.tag}</p>
                 <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance">{post.title}</h3>
@@ -72,21 +89,58 @@ export function Writing() {
 /** Full-screen reading view for the article named in the URL path. */
 function Reader() {
   const { writing } = useContent();
+  const [morph] = useState(canMorph);
   const [slug, setSlug] = useState(() => {
     upgradeOldLink();
     return slugFromUrl();
   });
+  const shown = useRef(slug);
+  const page = useRef<HTMLDivElement>(null);
   const post = writing.posts.find((p) => p.slug === slug);
 
   useEffect(() => {
-    const sync = () => setSlug(slugFromUrl());
+    let named: HTMLElement | null = null;
+    let active: ViewTransition | null = null;
+    const name = (el: HTMLElement | null) => {
+      if (named) named.style.viewTransitionName = "";
+      named = el;
+      if (el) el.style.viewTransitionName = MORPH;
+    };
+
+    const sync = () => {
+      const prev = shown.current;
+      const next = slugFromUrl();
+      if (next === prev) return;
+      shown.current = next;
+      const render = () => {
+        flushSync(() => setSlug(next));
+        if (prev && !next) revealCard(prev);
+      };
+      if (!morph) return render();
+
+      // Opening: card, then page. Closing: page, then card. Article to article: page to page.
+      name(prev ? page.current : cardFor(next));
+      const transition = document.startViewTransition(() => {
+        name(null);
+        render();
+        name(next ? page.current : cardFor(prev));
+      });
+      active = transition;
+      const done = () => {
+        if (active === transition) name(null);
+      };
+      // A skipped animation (e.g. hidden tab) still changes the article; just clean up.
+      transition.finished.then(done, done);
+      transition.ready.catch(() => {});
+    };
+
     window.addEventListener("popstate", sync);
     window.addEventListener(NAV_EVENT, sync);
     return () => {
       window.removeEventListener("popstate", sync);
       window.removeEventListener(NAV_EVENT, sync);
     };
-  }, []);
+  }, [morph]);
 
   useEffect(() => {
     if (!post) return;
@@ -107,7 +161,6 @@ function Reader() {
       return;
     }
     navigate(`/${window.location.search}#writing`);
-    requestAnimationFrame(() => document.getElementById("writing")?.scrollIntoView());
   };
 
   useEffect(() => {
@@ -117,51 +170,51 @@ function Reader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [post]);
 
-  return (
-    <AnimatePresence>
-      {post && (
-        <motion.div
-          key={post.slug}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="article-title"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 16 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[65] overflow-y-auto bg-bg"
+  const view = post ? (
+    <motion.div
+      key={post.slug}
+      ref={page}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="article-title"
+      initial={morph ? false : { opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 16 }}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-[65] overflow-y-auto bg-bg"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 overflow-hidden">
+        <div className="absolute -top-48 left-1/2 size-[40rem] -translate-x-1/2 rounded-full bg-accent/15 blur-[120px]" />
+      </div>
+      <article className="relative mx-auto max-w-2xl px-5 pt-8 pb-24 sm:px-8 sm:pt-12">
+        <button
+          type="button"
+          onClick={close}
+          autoFocus
+          className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm text-muted backdrop-blur transition hover:border-fg/25 hover:text-fg"
         >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 overflow-hidden">
-            <div className="absolute -top-48 left-1/2 size-[40rem] -translate-x-1/2 rounded-full bg-accent/15 blur-[120px]" />
-          </div>
-          <article className="relative mx-auto max-w-2xl px-5 pt-8 pb-24 sm:px-8 sm:pt-12">
-            <button
-              type="button"
-              onClick={close}
-              autoFocus
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm text-muted backdrop-blur transition hover:border-fg/25 hover:text-fg"
-            >
-              <ArrowLeft className="size-4" />
-              {writing.back}
-            </button>
-            <p className="mt-12 font-mono text-xs tracking-wide text-accent uppercase">
-              {post.tag} · {writing.minutes(post.minutes)}
-            </p>
-            <h1 id="article-title" className="mt-4 text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
-              {post.title}
-            </h1>
-            <p className="mt-5 text-lg text-pretty text-muted">{post.summary}</p>
-            <div className="mt-10 border-t border-line pt-8">
-              {post.body.map((b, i) => (
-                <BlockView key={i} block={b} />
-              ))}
-            </div>
-            <Footer post={post} />
-          </article>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+          <ArrowLeft className="size-4" />
+          {writing.back}
+        </button>
+        <p className="mt-12 font-mono text-xs tracking-wide text-accent uppercase">
+          {post.tag} · {writing.minutes(post.minutes)}
+        </p>
+        <h1 id="article-title" className="mt-4 text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
+          {post.title}
+        </h1>
+        <p className="mt-5 text-lg text-pretty text-muted">{post.summary}</p>
+        <div className="mt-10 border-t border-line pt-8">
+          {post.body.map((b, i) => (
+            <BlockView key={i} block={b} />
+          ))}
+        </div>
+        <Footer post={post} />
+      </article>
+    </motion.div>
+  ) : null;
+
+  // With View Transitions the browser animates the change; otherwise fade the page in and out.
+  return morph ? view : <AnimatePresence>{view}</AnimatePresence>;
 }
 
 function BlockView({ block }: { block: Block }) {

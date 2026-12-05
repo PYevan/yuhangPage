@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, Download, MapPin } from "lucide-react";
 import { profile, useContent } from "../content";
 import { AgentTerminal } from "./AgentTerminal";
 import { DotGrid } from "./DotGrid";
-import { GitHubIcon, LinkedInIcon } from "./ui/BrandIcons";
+import { LinkedInIcon } from "./ui/BrandIcons";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
@@ -89,9 +89,6 @@ export function Hero() {
               {hero.ctaCv}
             </a>
             <div className="flex items-center gap-1">
-              <a href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={iconLink}>
-                <GitHubIcon className="size-[18px]" />
-              </a>
               <a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={iconLink}>
                 <LinkedInIcon className="size-[18px]" />
               </a>

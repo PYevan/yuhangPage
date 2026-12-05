@@ -85,7 +85,7 @@ export type Content = {
     posts: Post[];
   };
   journey: SectionHead & { steps: JourneyStep[] };
-  contact: SectionHead & { copy: string; copied: string; copiedAnnounce: string };
+  contact: SectionHead & { copy: string; copied: string; copiedAnnounce: string; cv: { label: string; note: string } };
   footer: { builtWith: string; privacy: string };
   palette: {
     placeholder: string;

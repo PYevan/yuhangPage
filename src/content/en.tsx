@@ -1,4 +1,5 @@
 import { Em, Glow } from "../components/ui/Em";
+import { POST_META } from "./posts";
 import type { Content } from "./types";
 
 export const en: Content = {
@@ -44,9 +45,9 @@ export const en: Content = {
     ctaWork: "See my work",
     ctaContact: "Get in touch",
     ctaCv: "CV",
-    terminalCaption: "accounts-bot · our team's Slack agent · replayed demo",
+    terminalCaption: "my support-rota agent · every 15 min, read-only · replayed demo",
     terminalLabel:
-      "Animated demo: accounts-bot, the team's Slack agent, looks up a user and their SCIM events and explains why an Okta deactivation was dropped.",
+      "Animated demo: my support-rota agent picks up a new question, checks the rota, past threads, Datadog logs and the setup guide, and drafts a reply for me to send.",
     location: "Dublin, Ireland",
   },
   stats: [
@@ -206,11 +207,7 @@ export const en: Content = {
     posts: [
       {
         slug: "three-agents",
-        tag: "AI agents · Built",
-        title: "Three agents that watch production",
-        summary:
-          "I handed my most repetitive checks to scheduled Claude agents. They can read almost everything and change nothing, and I send every answer myself.",
-        minutes: 4,
+        ...POST_META["three-agents"],
         body: [
           {
             p: "On my support week I answer the team's help channel while still working my own tickets. Some checks I used to run by hand every Monday. So I gave both jobs to agents. Each one runs on a schedule in Claude Code, reads through MCP connectors (Slack, Confluence, Datadog) and a few read-only scripts, and reports only to me.",
@@ -252,11 +249,7 @@ export const en: Content = {
       },
       {
         slug: "counting-to-a-million",
-        tag: "Migration · Data",
-        title: "Counting to 1.24 million",
-        summary:
-          "I proposed finishing our Auth0 migration within 2026. Finishing meant proving it: two traps nearly made the numbers lie, and one question changed how we checked.",
-        minutes: 4,
+        ...POST_META["counting-to-a-million"],
         body: [
           {
             p: "I proposed that we finish the Auth0 migration within 2026. The last stretch was not moving users. It was proving that all 1.24 million of them were in the right state, and cleaning up about 2.4 million identity records that no longer belonged to anyone. A final sweep found 4,164 users that had fallen between the earlier sweeps.",
@@ -296,11 +289,7 @@ never migrated                    0`,
       },
       {
         slug: "entra-false",
-        tag: "SCIM · Debugging",
-        title: "The day Entra said “False”",
-        summary:
-          "Deactivations from Microsoft Entra ID were silently ignored. Two small assumptions in our code, and a third layer we didn't control.",
-        minutes: 3,
+        ...POST_META["entra-false"],
         body: [
           {
             p: "SCIM is how an enterprise tells our product who works there. When someone leaves, their identity provider sends a PATCH that sets active to false, and we deactivate the user. After we launched SCIM provisioning, deactivations from some Entra ID tenants never took effect.",
@@ -335,11 +324,7 @@ never migrated                    0`,
       },
       {
         slug: "release-in-batches",
-        tag: "Tech talk · Lessons",
-        title: "Test more, think wider, release in batches",
-        summary:
-          "The one slide I'd keep from my SCIM tech talk: four things that went wrong after launch, and what I now do before any release.",
-        minutes: 3,
+        ...POST_META["release-in-batches"],
         body: [
           {
             p: "In November I gave a tech talk on SCIM to Nitro's engineers: how it works, what broke after launch, and what we'd do differently. If people remember one slide, I hope it's this one.",
@@ -419,6 +404,7 @@ never migrated                    0`,
     copy: "Copy email",
     copied: "Copied",
     copiedAnnounce: "Email address copied",
+    cv: { label: "CV", note: "PDF · one page" },
   },
   footer: { builtWith: "Built with React, TypeScript & Tailwind", privacy: "Cookie-free visit counts by Cloudflare Web Analytics" },
   palette: {

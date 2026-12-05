@@ -8,16 +8,18 @@ type Line =
   | { kind: "answer"; text: string }
   | { kind: "meta"; text: string };
 
+/** A replay of the support-rota agent: a scheduled, read-only run that drafts a reply for a human to send. */
 const SCRIPT: Line[] = [
-  { kind: "cmd", text: 'accounts-bot "Why didn\'t Okta deactivate jane@example.com?"' },
-  { kind: "tool", name: "admin_search", arg: '"jane@example.com"', result: "1 user" },
-  { kind: "tool", name: "scim_events", arg: "acct 7212…, 7d", result: "3 events" },
-  { kind: "tool", name: "scim_triage", arg: "okta · deactivate", result: "verdict" },
+  { kind: "cmd", text: 'new question: "Entra users at acme.example aren\'t being deactivated"' },
+  { kind: "tool", name: "rota", arg: "this week", result: "on duty" },
+  { kind: "tool", name: "search_history", arg: '"entra" "deactivat"', result: "2 threads" },
+  { kind: "tool", name: "datadog_logs", arg: "scim · acct 4821…, 7d", result: "38 × 409" },
+  { kind: "tool", name: "confluence", arg: "Entra setup guide", result: "step 3" },
   {
     kind: "answer",
-    text: "Okta sent the deactivation without an email address, so it was dropped as scim_email_missing. Map the email attribute in the Okta app, then push the user again.",
+    text: "Draft: Entra keeps creating users who already exist (409), so it can't match them and never sends the deactivation. They skipped attribute mapping: point them to step 3 of the setup guide.",
   },
-  { kind: "meta", text: "verdict from Python · wording from Claude · 2.6s" },
+  { kind: "meta", text: "read-only · draft sent to my private channel · I send the reply" },
 ];
 
 const typedLength = (line: Line) => (line.kind === "cmd" || line.kind === "answer" ? line.text.length : 0);
@@ -87,9 +89,9 @@ export function AgentTerminal({ label }: { label: string }) {
         <span className="size-3 rounded-full bg-[#ff5f57]" />
         <span className="size-3 rounded-full bg-[#febc2e]" />
         <span className="size-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 truncate font-mono text-xs text-subtle">accounts-bot — agent session</span>
+        <span className="ml-3 truncate font-mono text-xs text-subtle">support-watcher — scheduled run</span>
         <span className="ml-auto hidden rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-muted sm:inline">
-          Anthropic API
+          Claude Code · MCP
         </span>
       </div>
 

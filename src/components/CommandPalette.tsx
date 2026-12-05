@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentType, type Keyboard
 import { profile, toggleLang, useContent } from "../content";
 import { toggleTheme } from "../hooks/useTheme";
 import { useCopyEmail } from "./Contact";
-import { GitHubIcon, LinkedInIcon } from "./ui/BrandIcons";
+import { LinkedInIcon } from "./ui/BrandIcons";
 
 type Group = "goto" | "actions" | "links";
 
@@ -44,7 +44,6 @@ export function CommandPalette({ open, onClose }: Props) {
       { id: "cv", group: "actions", label: palette.downloadCv, hint: "PDF", Icon: Download, run: openTab(profile.cv) },
       { id: "lang", group: "actions", label: nav.switchLang, hint: "EN / 中文", Icon: Languages, run: toggleLang },
       { id: "theme", group: "actions", label: palette.toggleTheme, Icon: Moon, run: () => toggleTheme() },
-      { id: "gh", group: "links", label: "GitHub", hint: profile.handles.github, Icon: GitHubIcon, run: openTab(profile.links.github) },
       { id: "li", group: "links", label: "LinkedIn", hint: profile.handles.linkedin, Icon: LinkedInIcon, run: openTab(profile.links.linkedin) },
     ];
   }, [copy, nav, palette]);

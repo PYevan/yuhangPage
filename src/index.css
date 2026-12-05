@@ -170,6 +170,23 @@
 ::view-transition-new(root) {
   animation-duration: 0.25s;
 }
+/* An article's card grows into its page and shrinks back (see Writing.tsx). Neither snapshot is
+   scaled: the moving box reveals each from the top, and the cross-fade ends before the box settles. */
+::view-transition-group(article) {
+  overflow: clip;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(article),
+::view-transition-new(article) {
+  height: 100%;
+  object-fit: none;
+  object-position: top;
+  animation-duration: 0.3s;
+}
+::view-transition-old(article) {
+  animation-duration: 0.2s;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, FileText, Mail } from "lucide-react";
 import { useState } from "react";
 import { profile, useContent } from "../content";
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from "./ui/BrandIcons";
+import { InstagramIcon, LinkedInIcon } from "./ui/BrandIcons";
 import { Reveal } from "./ui/Reveal";
 
 export function useCopyEmail() {
@@ -19,14 +19,13 @@ export function useCopyEmail() {
   return { copied, copy };
 }
 
-const SOCIALS = [
-  { label: "GitHub", href: profile.links.github, handle: profile.handles.github, Icon: GitHubIcon },
-  { label: "LinkedIn", href: profile.links.linkedin, handle: profile.handles.linkedin, Icon: LinkedInIcon },
-];
-
 export function Contact() {
   const { contact } = useContent();
   const { copied, copy } = useCopyEmail();
+  const links = [
+    { label: "LinkedIn", href: profile.links.linkedin, handle: profile.handles.linkedin, Icon: LinkedInIcon },
+    { label: contact.cv.label, href: profile.cv, handle: contact.cv.note, Icon: FileText },
+  ];
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden border-t border-line">
@@ -78,7 +77,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.15} className="mx-auto mt-14 grid max-w-xl gap-3 sm:grid-cols-2">
-          {SOCIALS.map(({ label, href, handle, Icon }) => (
+          {links.map(({ label, href, handle, Icon }) => (
             <a
               key={label}
               href={href}
@@ -89,9 +88,9 @@ export function Contact() {
               <span className="grid size-10 place-items-center rounded-xl bg-fg/5">
                 <Icon className="size-5" />
               </span>
-              <span className="flex-1">
+              <span className="min-w-0 flex-1">
                 <span className="block text-sm font-medium">{label}</span>
-                <span className="block font-mono text-xs text-subtle">{handle}</span>
+                <span className="block truncate font-mono text-xs text-subtle">{handle}</span>
               </span>
               <ArrowUpRight className="size-4 text-subtle transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg" />
             </a>
@@ -115,7 +114,6 @@ export function Footer() {
         </div>
         <div className="flex items-center gap-1">
           {[
-            { label: "GitHub", href: profile.links.github, Icon: GitHubIcon },
             { label: "LinkedIn", href: profile.links.linkedin, Icon: LinkedInIcon },
             { label: "Instagram", href: profile.links.instagram, Icon: InstagramIcon },
           ].map(({ label, href, Icon }) => (

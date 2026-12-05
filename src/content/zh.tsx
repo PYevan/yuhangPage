@@ -51,8 +51,8 @@ export const zh: Content = {
     ctaWork: "查看项目",
     ctaContact: "联系我",
     ctaCv: "简历",
-    terminalCaption: "accounts-bot · 团队的 Slack Agent · 演示回放",
-    terminalLabel: "动画演示：团队的 Slack Agent accounts-bot 查询用户及其 SCIM 事件，解释一次 Okta 停用请求为什么被丢弃。",
+    terminalCaption: "我的值班 Agent · 每 15 分钟 · 只读 · 演示回放",
+    terminalLabel: "动画演示：我的值班 Agent 收到一个新问题，查看值班表、历史讨论、Datadog 日志和配置指南，然后起草一条回复，由我来发送。",
     location: "爱尔兰 · 都柏林",
   },
   stats: [
@@ -427,6 +427,7 @@ export const zh: Content = {
     copy: "复制邮箱",
     copied: "已复制",
     copiedAnnounce: "邮箱地址已复制",
+    cv: { label: "简历", note: "PDF · 英文 · 一页" },
   },
   footer: { builtWith: "使用 React、TypeScript 和 Tailwind 构建", privacy: "访问统计由 Cloudflare Web Analytics 提供，不使用 Cookie" },
   palette: {
