@@ -17,10 +17,10 @@ Software Engineer, Identity & Account Services, Dublin. Nitro makes PDF and e-si
 
 Highlights:
 
-- Led SCIM 2.0 provisioning (Microsoft Entra ID and Okta) from design to general availability in June 2026. More than 300 customers use it.
-- Finished the migration of Nitro's users to Auth0: moved about 498,000 users, removed about 2.4 million orphaned identity records, and verified all 1.24 million users afterwards.
+- Led SCIM 2.0 provisioning (Microsoft Entra ID and Okta) from design to general availability in June 2026. More than 300 customers use it. Gave the tech talk on it to all of Engineering (26 Nov 2026).
+- Proposed finishing the migration of Nitro's users to Auth0 within 2026, and finished it in November: moved about 498,000 users, removed about 2.4 million orphaned identity records, and proved with a reverse check against all 1,235,873 live users that none was left behind.
 - Built multi-region infrastructure for data residency, plus the tooling that moves a customer account between regions.
-- Added Claude code review to CI and built tools for the team's LLM support agent.
+- Built read-only AI agents with Claude Code and MCP: a support-rota assistant that drafts answers, weekly audits for ghost users and SCIM setup errors, and new SCIM triage rules for the team's Slack agent.
 - Resolved 50+ customer escalations and reviewed 240+ pull requests across 30 repositories.
 
 Stack at work: Scala, Tapir, Pekko HTTP, Auth0, SCIM 2.0, Kafka, AWS (EKS, RDS, DynamoDB, SQS, EventBridge, ElastiCache Redis), Kubernetes, Terraform, Datadog.
@@ -37,9 +37,15 @@ Example of the work: Entra ID's legacy SCIM mode sends `active` as the string "F
 
 Brought sign-in sessions and account preferences to the North America region: sessions on a Redis Global Datastore with a regional replica, preferences on a DynamoDB global table. Then built the endpoint, migration script and runbook that move a customer account between regions. The first customer account moved to the US region in August 2026.
 
-### accounts-bot (team project, contributor)
+### Agents that watch production (built)
 
-A Slack agent the Account Services team uses every day: billing-versus-access checks, user reports, SCIM triage and the on-call rota. Plain Python computes the facts; Claude only reads the request and phrases the answer, and a guard swaps in the real verdict if the two ever disagree. It is a team project written mostly by a colleague. Yuhang added its admin-search tool and taught its SCIM triage to explain new Okta failure cases, such as a deactivation dropped because Okta sent no email address.
+Three scheduled agents Yuhang runs with Claude Code and MCP (Slack, Confluence, Datadog). All are read-only and report only to him; a human sends every answer.
+
+- Support-rota assistant: every 15 minutes during his support week, reads new questions in the team's help channel, searches channel history first, then Confluence, code and read-only Auth0 lookups, and drafts a reply in a private channel.
+- Ghost-user audit (Mondays): finds production Auth0 users with no Nitro account and compares them with last week.
+- SCIM setup check (Mondays): finds Entra customers who skipped the attribute-mapping step (SCIM creates rejected as duplicates), so they can be helped before they escalate.
+
+He also contributed to accounts-bot, the team's Slack agent (written mostly by a colleague): an admin-search tool and new SCIM triage rules for Okta failure cases.
 
 ### This website
 
@@ -49,9 +55,19 @@ React 19, TypeScript, Tailwind CSS v4 and Motion, in English and Chinese, with a
 
 Short articles on the site, opened at https://yuhang.me/#writing/<slug>:
 
-- entra-false: "The day Entra said False". Why Entra ID deactivations were silently ignored (capitalised "Replace" op, string booleans) and the fix.
-- facts-from-code: "Facts from code, words from the model". How the team's Slack agent keeps verdicts in deterministic code and uses Claude for wording, with a guard.
-- counting-to-a-million: "Counting to 1.24 million". Verifying the Auth0 migration: Auth0 search silently stops at 1,000 results, and summary flags that could not be trusted.
+- three-agents: "Three agents that watch production". The scheduled read-only agents and their guardrails.
+- counting-to-a-million: "Counting to 1.24 million". Finishing the Auth0 migration: Auth0 search silently stops at 1,000 results, flags that could not be trusted, and a reverse check from every live user.
+- entra-false: "The day Entra said False". Why Entra ID deactivations were ignored, and why the lasting fix was one layer up.
+- release-in-batches: "Test more, think wider, release in batches". The lessons slide from his SCIM tech talk.
+
+## Approach
+
+- Sets the finish line, then proves it was crossed (the Auth0 migration).
+- Fixes problems before the ticket arrives (weekly audits, the IdP picker).
+- Dry run first: bulk scripts roll back by default, check counts, and get a second reviewer before production.
+- Shares what he learns: the SCIM tech talk, setup guides, Q&A, and training for CX and Support.
+
+Lessons he names: test failure cases and brainstorm edge cases before building; release in batches; AI gives a fast first answer, but the real cause shows in the docs and logs; flags can lie, so count against the source of truth; check what shares the same key before a bulk change; write feedback down and add to it after every review.
 
 CV (PDF): https://yuhang.me/Yuhang_Lian_CV.pdf
 
@@ -71,6 +87,6 @@ CV (PDF): https://yuhang.me/Yuhang_Lian_CV.pdf
 - 2018 to 2022: BA Marketing, Jiangsu University, China. Business foundations and entrepreneurial projects; learned to start from what the user needs.
 - Grew up in Hubei, China (born 2000).
 
-## How he works
+## Background
 
 Came to software from a marketing degree, which still shapes how he works: start from the person on the other end, then make the system boringly reliable. Most excited about LLM agents that solve real engineering problems, with deterministic code for the facts and the model for language.
