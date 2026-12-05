@@ -15,7 +15,6 @@
 
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, "PingFang SC", "Microsoft YaHei", monospace;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
 }
 
 :root {
@@ -193,12 +192,8 @@
   .aurora, .marquee, .caret { animation: none; }
 }
 
-/* Chinese typography (unlayered so it wins over utilities): no fake italics,
-   no tight tracking, roomier line height. */
-:lang(zh) em,
-:lang(zh) .italic {
-  font-style: normal;
-}
+/* Chinese typography (unlayered so it wins over utilities): no tight tracking,
+   roomier line height. */
 :lang(zh) .tracking-tight,
 :lang(zh) .tracking-widest {
   letter-spacing: 0.02em;

@@ -1,4 +1,4 @@
-import { Em, Glow } from "../components/ui/Em";
+import { Glow } from "../components/ui/Em";
 import { POST_META } from "./posts";
 import type { Content } from "./types";
 
@@ -59,11 +59,7 @@ export const en: Content = {
   skillsTicker: "Technologies I work with",
   about: {
     eyebrow: "About",
-    title: (
-      <>
-        From marketing to <Em>machines</Em>: I like systems that people can trust.
-      </>
-    ),
+    title: "From marketing to machines: I like systems that people can trust.",
     paragraphs: [
       "I'm a backend engineer on Nitro's identity platform in Dublin. My day job is the plumbing that decides who can sign in, which account they belong to, and what happens when an enterprise IdP says a user has left: SSO, SCIM provisioning, Auth0, and the Scala services around them.",
       "I came to software from a marketing degree, which still shapes how I work: start from the person on the other end, then make the system boringly reliable. These days I'm most excited about putting LLM agents to work on real engineering problems, so I'm also studying for an MSc in AI.",
@@ -84,11 +80,7 @@ export const en: Content = {
   ],
   work: {
     eyebrow: "Work",
-    title: (
-      <>
-        The <Em>quiet</Em> infrastructure behind every sign-in.
-      </>
-    ),
+    title: "The quiet infrastructure behind every sign-in.",
     intro:
       "Identity is the part of a product nobody notices until it breaks. My job is making sure it doesn't, for more than a million users and the companies that manage them.",
     jobs: [
@@ -112,11 +104,7 @@ export const en: Content = {
   },
   approach: {
     eyebrow: "How I work",
-    title: (
-      <>
-        I set the <Em>finish line</Em>, then prove we crossed it.
-      </>
-    ),
+    title: "I set the finish line, then prove we crossed it.",
     intro: "The habits behind the numbers, and what each project taught me.",
     principles: [
       {
@@ -155,11 +143,7 @@ export const en: Content = {
   },
   projects: {
     eyebrow: "Projects",
-    title: (
-      <>
-        Things I've built, from <Em>protocols</Em> to agents.
-      </>
-    ),
+    title: "Things I've built, from protocols to agents.",
     intro: "Work I led or built at Nitro, from identity infrastructure to the AI agents that keep an eye on it.",
     kinds: {
       scim: "Identity · Led",
@@ -195,11 +179,7 @@ export const en: Content = {
   },
   writing: {
     eyebrow: "Writing",
-    title: (
-      <>
-        Notes from the <Em>sharp</Em> edges.
-      </>
-    ),
+    title: "Notes from the sharp edges.",
     intro: "Short write-ups of problems I worked on: what broke, why, and what I'd tell someone building the same thing.",
     read: "Read",
     back: "Back",
@@ -354,11 +334,7 @@ never migrated                    0`,
   },
   journey: {
     eyebrow: "Journey",
-    title: (
-      <>
-        Hubei{"\u00a0"}→ Jiangsu{"\u00a0"}→ <Em>Dublin</Em>.
-      </>
-    ),
+    title: "Hubei\u00a0→ Jiangsu\u00a0→ Dublin.",
     intro: "A marketing graduate who fell for computer science, moved to Ireland to study it, and stayed to build things.",
     steps: [
       {
@@ -395,11 +371,7 @@ never migrated                    0`,
   },
   contact: {
     eyebrow: "Contact",
-    title: (
-      <>
-        Let's build something <Em>reliable</Em>.
-      </>
-    ),
+    title: "Let's build something reliable.",
     intro: "Happy to talk about identity, AI agents, or engineering in Dublin. My inbox is open.",
     copy: "Copy email",
     copied: "Copied",

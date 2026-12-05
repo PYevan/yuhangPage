@@ -1,4 +1,4 @@
-import { Em, Glow, Nb } from "../components/ui/Em";
+import { Glow, Nb } from "../components/ui/Em";
 import type { Content } from "./types";
 
 export const zh: Content = {
@@ -64,9 +64,7 @@ export const zh: Content = {
     eyebrow: "关于",
     title: (
       <>
-        <Nb>
-          营销出身的<Em>工程师</Em>，
-        </Nb>
+        <Nb>营销出身的工程师，</Nb>
         <Nb>偏爱靠谱的系统。</Nb>
       </>
     ),
@@ -93,9 +91,7 @@ export const zh: Content = {
     title: (
       <>
         <Nb>每次顺利登录的背后，</Nb>
-        <Nb>
-          都有<Em>看不见</Em>的基础设施。
-        </Nb>
+        <Nb>都有看不见的基础设施。</Nb>
       </>
     ),
     intro:
@@ -123,9 +119,7 @@ export const zh: Content = {
     title: (
       <>
         <Nb>目标先定下来，</Nb>
-        <Nb>
-          做没做完，用<Em>数据</Em>说话。
-        </Nb>
+        <Nb>做没做完，用数据说话。</Nb>
       </>
     ),
     intro: "这些数字背后的做事习惯，和每个项目里学到的东西。",
@@ -165,9 +159,7 @@ export const zh: Content = {
     eyebrow: "项目",
     title: (
       <>
-        <Nb>
-          从<Em>协议</Em>到 Agent，
-        </Nb>
+        <Nb>从协议到 Agent，</Nb>
         <Nb>我做过的几件事。</Nb>
       </>
     ),
@@ -209,9 +201,7 @@ export const zh: Content = {
     title: (
       <>
         <Nb>踩过的坑，</Nb>
-        <Nb>
-          都<Em>记</Em>在这儿。
-        </Nb>
+        <Nb>都记在这儿。</Nb>
       </>
     ),
     intro: "工作中遇到的几个问题：哪里出了错，为什么，以及如果你也在做类似的事，我会给你什么建议。",
@@ -374,11 +364,7 @@ export const zh: Content = {
   },
   journey: {
     eyebrow: "经历",
-    title: (
-      <>
-        湖北 → 江苏 → <Em>都柏林</Em>。
-      </>
-    ),
+    title: "湖北 → 江苏 → 都柏林。",
     intro: "市场营销出身，后来迷上了计算机，来爱尔兰读了计算机硕士，毕业后留下来写代码。",
     steps: [
       {
@@ -418,9 +404,7 @@ export const zh: Content = {
     title: (
       <>
         <Nb>一起做点</Nb>
-        <Nb>
-          <Em>靠谱</Em>的东西。
-        </Nb>
+        <Nb>靠谱的东西。</Nb>
       </>
     ),
     intro: "欢迎聊身份认证、AI Agent，或者在都柏林当工程师的日常。发邮件给我就好。",
