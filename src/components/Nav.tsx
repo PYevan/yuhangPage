@@ -55,6 +55,19 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // The phone menu closes on its own: a tap outside it, a scroll, or Escape.
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", close, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", close);
+    };
+  }, [open]);
+
   return (
     <>
       <motion.div
@@ -62,11 +75,25 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
         style={{ scaleX: progress }}
         className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-linear-to-r from-accent via-accent-2 to-accent-3"
       />
-      <header className="fixed inset-x-0 top-3 z-40 px-3 sm:top-4">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-30 bg-bg/40 backdrop-blur-[2px] md:hidden"
+          />
+        )}
+      </AnimatePresence>
+      {/* A tap in the header's side gutters also counts as outside the menu. */}
+      <header className="fixed inset-x-0 top-3 z-40 px-3 sm:top-4" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
         <nav
           aria-label="Main"
           className={`mx-auto flex max-w-5xl items-center gap-1 rounded-full border px-2 py-1.5 transition-all duration-300 ${
-            scrolled
+            scrolled || open
               ? "border-line bg-bg/70 shadow-lg shadow-black/5 backdrop-blur-xl dark:shadow-black/30"
               : "border-transparent bg-transparent"
           }`}
@@ -130,14 +157,17 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.18 }}
-              className="mx-auto mt-2 max-w-5xl overflow-hidden rounded-2xl border border-line bg-bg/90 p-2 backdrop-blur-xl md:hidden"
+              className="mx-auto mt-2 grid max-w-5xl grid-cols-2 gap-1 overflow-hidden rounded-2xl border border-line bg-bg/95 p-2 shadow-xl shadow-black/10 backdrop-blur-xl md:hidden dark:shadow-black/40"
             >
               {nav.items.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
+                    aria-current={active === item.id ? "true" : undefined}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-4 py-3 text-base text-muted hover:bg-fg/5 hover:text-fg"
+                    className={`block rounded-xl px-4 py-2.5 text-[15px] transition-colors ${
+                      active === item.id ? "bg-fg/[0.07] text-fg" : "text-muted hover:bg-fg/5 hover:text-fg"
+                    }`}
                   >
                     {item.label}
                   </a>
@@ -150,7 +180,7 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
                     setOpen(false);
                     onOpenPalette();
                   }}
-                  className="w-full rounded-xl px-4 py-3 text-left text-base text-muted hover:bg-fg/5 hover:text-fg"
+                  className="w-full rounded-xl px-4 py-2.5 text-left text-[15px] text-muted transition-colors hover:bg-fg/5 hover:text-fg"
                 >
                   {nav.quickActions}
                 </button>
