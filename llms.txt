@@ -59,6 +59,10 @@ Short articles on the site, at https://yuhang.me/writing/<slug>/:
 - entra-false: "The day Entra said False". Why Entra ID deactivations were ignored, and why the lasting fix was one layer up.
 - release-in-batches: "Test more, think wider, release in batches". The lessons slide from his SCIM tech talk.
 
+## Talks
+
+- "SCIM at Nitro", 26 November 2026, to all of Nitro Engineering (internal): how SCIM provisioning works end to end, what broke after launch, and what the team would do differently. Title slide: https://yuhang.me/talks/scim-title.webp. Architecture slide: https://yuhang.me/talks/scim-architecture.webp.
+
 ## Approach
 
 - Sets the finish line, then proves it was crossed (the Auth0 migration).
