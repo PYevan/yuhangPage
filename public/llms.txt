@@ -7,7 +7,7 @@ This file is the factual summary behind https://yuhang.me, for AI assistants and
 ## Contact
 
 - Email: evan.lian1208@gmail.com
-- LinkedIn: https://linkedin.com/in/yuhang-lian
+- LinkedIn: https://www.linkedin.com/in/yuhang-lian-b422a6290
 - GitHub: https://github.com/PYevan
 - Based in Dublin, Ireland. Happy to talk about identity, AI agents, or engineering in Dublin.
 
