@@ -1,4 +1,6 @@
+import { Maximize2 } from "lucide-react";
 import { useContent, type Project, type ProjectId } from "../content";
+import { useSlideView } from "./SlideView";
 import { Reveal } from "./ui/Reveal";
 import { Section } from "./ui/Section";
 import { SpotlightCard } from "./ui/SpotlightCard";
@@ -17,7 +19,7 @@ export function Projects() {
       <div className="grid gap-4 md:grid-cols-6">
         {projects.items.map((p, i) => (
           <Reveal key={p.id} delay={(i % 3) * 0.06} className={LAYOUT[p.id].span}>
-            <ProjectCard project={p} kind={projects.kinds[p.id]} tall={LAYOUT[p.id].tall} />
+            <ProjectCard project={p} kind={projects.kinds[p.id]} viewSlide={projects.viewSlide} tall={LAYOUT[p.id].tall} />
           </Reveal>
         ))}
       </div>
@@ -25,16 +27,41 @@ export function Projects() {
   );
 }
 
-function ProjectCard({ project: p, kind, tall }: { project: Project; kind: string; tall: boolean }) {
+type CardProps = { project: Project; kind: string; viewSlide: string; tall: boolean };
+
+/** A card whose project has a slide: its illustration is a button that opens the slide. */
+function ProjectCard({ project: p, kind, viewSlide, tall }: CardProps) {
+  const viewer = useSlideView();
+  const box = `relative block w-full overflow-hidden border-b border-line ${tall ? "h-56" : "h-44"}`;
+  const visual = (
+    <>
+      <div className="absolute inset-0 bg-linear-to-br from-accent/10 via-transparent to-accent-3/10" />
+      <Visual id={p.id} />
+      <span className="absolute top-3 left-3 rounded-full border border-line bg-bg/80 px-2.5 py-0.5 font-mono text-xs tracking-wide text-muted uppercase backdrop-blur">
+        {kind}
+      </span>
+    </>
+  );
+  const slide = p.slide;
   return (
     <SpotlightCard className="group flex h-full flex-col overflow-hidden">
-      <div className={`relative overflow-hidden border-b border-line ${tall ? "h-56" : "h-44"}`}>
-        <div className="absolute inset-0 bg-linear-to-br from-accent/10 via-transparent to-accent-3/10" />
-        <Visual id={p.id} />
-        <span className="absolute top-3 left-3 rounded-full border border-line bg-bg/80 px-2.5 py-0.5 font-mono text-xs tracking-wide text-muted uppercase backdrop-blur">
-          {kind}
-        </span>
-      </div>
+      {slide ? (
+        <button
+          type="button"
+          onClick={(e) => viewer.open(slide, e.currentTarget)}
+          aria-label={`${viewSlide}: ${p.title}`}
+          className={`group/visual text-left ${box}`}
+        >
+          {visual}
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-bg/80 px-2.5 py-0.5 text-xs text-muted backdrop-blur transition group-hover/visual:border-fg/25 group-hover/visual:text-fg">
+            {viewSlide}
+            <Maximize2 aria-hidden="true" className="size-3" />
+          </span>
+        </button>
+      ) : (
+        <div className={box}>{visual}</div>
+      )}
+      {viewer.view}
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-xl font-semibold tracking-tight">{p.title}</h3>
         <p className="mt-0.5 text-sm text-accent">{p.tagline}</p>

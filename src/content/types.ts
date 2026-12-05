@@ -27,6 +27,8 @@ export type Project = {
   tagline: string;
   description: string;
   stack: string[];
+  /** A slide that opens from the card's illustration. */
+  slide?: Slide;
 };
 
 /** One block of an article: a paragraph, a subheading, a code sample or a bullet list. */
@@ -74,12 +76,15 @@ export type Content = {
   skillsTicker: string;
   about: SectionHead & {
     paragraphs: string[];
-    nowTitle: string;
-    now: { label: string; value: string }[];
   };
   skills: { group: string; items: string[] }[];
   work: SectionHead & { jobs: Experience[] };
-  projects: SectionHead & { kinds: Record<ProjectId, string>; items: Project[] };
+  projects: SectionHead & {
+    kinds: Record<ProjectId, string>;
+    /** Label of the button on a card's illustration that opens its slide. */
+    viewSlide: string;
+    items: Project[];
+  };
   writing: SectionHead & {
     read: string;
     back: string;

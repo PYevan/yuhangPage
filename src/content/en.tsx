@@ -1,6 +1,13 @@
 import { Glow } from "../components/ui/Em";
 import { POST_META } from "./posts";
-import type { Content } from "./types";
+import type { Content, Slide } from "./types";
+
+/** Shown with the SCIM talk and on the SCIM project card. */
+const architectureSlide: Slide = {
+  file: "scim-architecture",
+  label: "Architecture",
+  alt: "Architecture slide: Entra ID and Okta send SCIM calls to Auth0, which hosts the SCIM API. EventBridge picks up the SCIM logs into an SQS queue with retries and a dead-letter queue. Nitro's provisioning service polls it and calls the identity adaptor, the license service and Kafka user-events. Admins turn SCIM on in the Admin Portal through the account service.",
+};
 
 export const en: Content = {
   lang: "en",
@@ -38,7 +45,7 @@ export const en: Content = {
     lead: (
       <>
         Backend engineer at <span className="text-fg">Nitro</span>. I led SCIM provisioning to general availability,
-        finished the migration of 1.2M users to Auth0, and build read-only AI agents that watch production for me.
+        finished our migration to Auth0, and build read-only AI agents that watch production for me.
       </>
     ),
     ctaWork: "See my work",
@@ -58,16 +65,10 @@ export const en: Content = {
   skillsTicker: "Technologies I work with",
   about: {
     eyebrow: "About",
-    title: "From marketing to machines: I like systems that people can trust.",
+    title: "A backend engineer who started in marketing.",
     paragraphs: [
       "I'm a backend engineer on Nitro's identity platform in Dublin. My day job is the plumbing that decides who can sign in, which account they belong to, and what happens when an enterprise IdP says a user has left: SSO, SCIM provisioning, Auth0, and the Scala services around them.",
       "I came to software from a marketing degree, which still shapes how I work: start from the person on the other end, then make the system boringly reliable. These days I'm most excited about putting LLM agents to work on real engineering problems, so I'm also studying for an MSc in AI.",
-    ],
-    nowTitle: "Right now",
-    now: [
-      { label: "Building", value: "Identity & account services at Nitro" },
-      { label: "Studying", value: "MSc in AI, University of Galway" },
-      { label: "Exploring", value: "Agents with the Claude Agent SDK + MCP" },
     ],
   },
   skills: [
@@ -79,9 +80,7 @@ export const en: Content = {
   ],
   work: {
     eyebrow: "Work",
-    title: "The quiet infrastructure behind every sign-in.",
-    intro:
-      "Identity is the part of a product nobody notices until it breaks. My job is making sure it doesn't, for more than a million users and the companies that manage them.",
+    title: "I keep sign-in and user accounts working at Nitro.",
     jobs: [
       {
         company: "Nitro Software",
@@ -125,14 +124,16 @@ export const en: Content = {
       agents: "AI agents · Built",
       regions: "Infrastructure",
     },
+    viewSlide: "Architecture slide",
     items: [
       {
         id: "scim",
         title: "SCIM provisioning",
-        tagline: "Led from design to GA · 300+ customers",
+        tagline: "From design to general availability, June 2026",
         description:
           "Enterprise customers manage their Nitro users from Entra ID or Okta: changes arrive over SCIM 2.0 through Auth0, and an event pipeline (EventBridge → SQS → Scala) creates, updates, deactivates and reactivates them. I also wrote the setup guides and the Q&A Support works from.",
         stack: ["Scala", "Pekko", "Auth0", "EventBridge", "SQS", "Entra ID", "Okta"],
+        slide: architectureSlide,
       },
       {
         id: "agents",
@@ -172,11 +173,7 @@ export const en: Content = {
         notes: "release-in-batches",
         slides: [
           { file: "scim-title", label: "Title", alt: "Title slide: SCIM at Nitro, 26 November 2026, Evan Lian, Accounts team." },
-          {
-            file: "scim-architecture",
-            label: "Architecture",
-            alt: "Architecture slide: Entra ID and Okta send SCIM calls to Auth0, which hosts the SCIM API. EventBridge picks up the SCIM logs into an SQS queue with retries and a dead-letter queue. Nitro's provisioning service polls it and calls the identity adaptor, the license service and Kafka user-events. Admins turn SCIM on in the Admin Portal through the account service.",
-          },
+          architectureSlide,
         ],
       },
     ],

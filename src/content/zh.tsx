@@ -1,5 +1,12 @@
 import { Glow, Nb } from "../components/ui/Em";
-import type { Content } from "./types";
+import type { Content, Slide } from "./types";
+
+/** Shown with the SCIM talk and on the SCIM project card. */
+const architectureSlide: Slide = {
+  file: "scim-architecture",
+  label: "架构",
+  alt: "架构页：Entra ID 和 Okta 把 SCIM 请求发给 Auth0，由 Auth0 托管 SCIM 接口。EventBridge 把 SCIM 日志投进 SQS 队列，失败会重试，最后进死信队列。Nitro 的 provisioning 服务从队列拉取事件，再调用 identity adaptor、license 服务和 Kafka user-events。管理员在 Admin Portal 里通过 account 服务开启 SCIM。",
+};
 
 export const zh: Content = {
   lang: "zh",
@@ -41,8 +48,8 @@ export const zh: Content = {
     ),
     lead: (
       <>
-        <span className="text-fg">Nitro</span> 后端工程师。主导了 SCIM 用户同步从设计到上线，把 120 万用户迁到了
-        Auth0，还写了几个只读的 AI Agent 帮我盯生产环境。
+        <span className="text-fg">Nitro</span> 后端工程师。主导了 SCIM 用户同步从设计到上线，收尾了向 Auth0
+        的用户迁移，还写了几个只读的 AI Agent 帮我盯生产环境。
       </>
     ),
     ctaWork: "我的工作",
@@ -63,19 +70,13 @@ export const zh: Content = {
     eyebrow: "关于",
     title: (
       <>
-        <Nb>营销出身的工程师，</Nb>
-        <Nb>偏爱靠谱的系统。</Nb>
+        <Nb>营销出身的</Nb>
+        <Nb>后端工程师。</Nb>
       </>
     ),
     paragraphs: [
       "我在都柏林的 Nitro 做后端，负责身份平台。每天打交道的是这些问题：谁能登录，用户归属哪个账号，企业的 IdP 说某人离职了，系统该怎么处理。具体来说，就是 SSO、SCIM、Auth0，以及背后的一堆 Scala 服务。",
       "本科学的是市场营销，这段经历到现在还影响着我做事的方式：先想清楚用的人需要什么，再把系统做稳。现在最让我兴奋的，是让 LLM Agent 去解决真实的工程问题，所以我一边上班，一边读 AI 硕士。",
-    ],
-    nowTitle: "最近",
-    now: [
-      { label: "在做", value: "Nitro 的身份和账号服务" },
-      { label: "在读", value: "戈尔韦大学 AI 硕士" },
-      { label: "在研究", value: "用 Claude Agent SDK 和 MCP 搭 Agent" },
     ],
   },
   skills: [
@@ -89,12 +90,10 @@ export const zh: Content = {
     eyebrow: "工作",
     title: (
       <>
-        <Nb>每次顺利登录的背后，</Nb>
-        <Nb>都有看不见的基础设施。</Nb>
+        <Nb>在 Nitro，</Nb>
+        <Nb>我负责登录和用户账号这一块。</Nb>
       </>
     ),
-    intro:
-      "身份认证平时没人注意，一出问题就是大问题。我的工作就是让它别出问题：一百多万用户，还有管理这些用户的企业客户，都靠它。",
     jobs: [
       {
         company: "Nitro Software",
@@ -142,14 +141,16 @@ export const zh: Content = {
       agents: "AI Agent · 自建",
       regions: "基础设施",
     },
+    viewSlide: "架构图",
     items: [
       {
         id: "scim",
         title: "SCIM 用户同步",
-        tagline: "从设计到上线 · 300+ 家企业客户",
+        tagline: "从设计到全面上线，2026 年 6 月",
         description:
           "企业客户在 Entra ID 或 Okta 里管理自己的 Nitro 用户：变更通过 SCIM 2.0 经 Auth0 进来，再由事件管道（EventBridge → SQS → Scala）完成创建、更新、停用和恢复。配置指南和支持团队用的 FAQ 也是我写的。",
         stack: ["Scala", "Pekko", "Auth0", "EventBridge", "SQS", "Entra ID", "Okta"],
+        slide: architectureSlide,
       },
       {
         id: "agents",
@@ -197,11 +198,7 @@ export const zh: Content = {
         notes: "release-in-batches",
         slides: [
           { file: "scim-title", label: "封面", alt: "封面页：SCIM at Nitro，2026 年 11 月 26 日，Evan Lian，Accounts 团队。" },
-          {
-            file: "scim-architecture",
-            label: "架构",
-            alt: "架构页：Entra ID 和 Okta 把 SCIM 请求发给 Auth0，由 Auth0 托管 SCIM 接口。EventBridge 把 SCIM 日志投进 SQS 队列，失败会重试，最后进死信队列。Nitro 的 provisioning 服务从队列拉取事件，再调用 identity adaptor、license 服务和 Kafka user-events。管理员在 Admin Portal 里通过 account 服务开启 SCIM。",
-          },
+          architectureSlide,
         ],
       },
     ],

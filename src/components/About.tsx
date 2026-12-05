@@ -1,7 +1,6 @@
 import { useContent } from "../content";
 import { Reveal } from "./ui/Reveal";
 import { Section } from "./ui/Section";
-import { SpotlightCard } from "./ui/SpotlightCard";
 
 export function About() {
   const { about, skills } = useContent();
@@ -15,20 +14,6 @@ export function About() {
               <p className="text-lg leading-relaxed text-pretty text-muted first-letter:text-fg">{p}</p>
             </Reveal>
           ))}
-
-          <Reveal delay={0.1}>
-            <SpotlightCard className="p-6">
-              <p className="font-mono text-xs tracking-widest text-subtle uppercase">{about.nowTitle}</p>
-              <ul className="mt-4 space-y-3">
-                {about.now.map((n) => (
-                  <li key={n.label} className="flex gap-4 text-sm">
-                    <span className="w-20 shrink-0 font-mono text-accent">{n.label}</span>
-                    <span>{n.value}</span>
-                  </li>
-                ))}
-              </ul>
-            </SpotlightCard>
-          </Reveal>
         </div>
 
         <Reveal delay={0.15}>

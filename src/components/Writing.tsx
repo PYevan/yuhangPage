@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
-import { useContent, type Block, type Post, type Slide } from "../content";
+import { useContent, type Block, type Post } from "../content";
 import { POST_META } from "../content/posts";
+import { useSlideView } from "./SlideView";
 import { Reveal } from "./ui/Reveal";
 import { Section } from "./ui/Section";
 import { SpotlightCard } from "./ui/SpotlightCard";
@@ -93,12 +94,7 @@ export function Writing() {
 /** Talks, newest first, as a plain list under the articles. A slide opens larger on click. */
 function Talks() {
   const { writing } = useContent();
-  const [slide, setSlide] = useState<Slide | null>(null);
-  const opener = useRef<HTMLButtonElement | null>(null);
-  const close = () => {
-    setSlide(null);
-    opener.current?.focus();
-  };
+  const viewer = useSlideView();
   return (
     <>
       <Reveal className="mt-16">
@@ -119,10 +115,7 @@ function Talks() {
                       <button
                         key={s.file}
                         type="button"
-                        onClick={(e) => {
-                          opener.current = e.currentTarget;
-                          setSlide(s);
-                        }}
+                        onClick={(e) => viewer.open(s, e.currentTarget)}
                         className="group/slide text-left"
                       >
                         <img
@@ -156,57 +149,8 @@ function Talks() {
           </li>
         ))}
       </ul>
-      <AnimatePresence>{slide && <SlideView key={slide.file} slide={slide} close={close} closeLabel={writing.closeSlide} />}</AnimatePresence>
+      {viewer.view}
     </>
-  );
-}
-
-/** A slide at full size over the page; a click anywhere or Escape closes it. */
-function SlideView({ slide, close, closeLabel }: { slide: Slide; close: () => void; closeLabel: string }) {
-  useEffect(() => {
-    const root = document.documentElement;
-    root.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
-    window.addEventListener("keydown", onKey);
-    return () => {
-      root.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [close]);
-
-  return (
-    <motion.div
-      role="dialog"
-      aria-modal="true"
-      aria-label={slide.label}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      onClick={close}
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-bg/85 p-4 backdrop-blur-sm sm:p-12"
-    >
-      <button
-        type="button"
-        onClick={close}
-        autoFocus
-        aria-label={closeLabel}
-        className="absolute top-4 right-4 rounded-full border border-line bg-card p-2 text-muted backdrop-blur transition hover:border-fg/25 hover:text-fg"
-      >
-        <X className="size-5" />
-      </button>
-      <motion.img
-        src={`/talks/${slide.file}.webp`}
-        alt={slide.alt}
-        width={1600}
-        height={903}
-        initial={{ scale: 0.96 }}
-        animate={{ scale: 1 }}
-        exit={{ scale: 0.96 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="h-auto max-h-full w-auto max-w-full rounded-xl border border-line shadow-2xl"
-      />
-    </motion.div>
   );
 }
 
