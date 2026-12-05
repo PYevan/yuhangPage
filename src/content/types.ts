@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export type Lang = "en" | "zh";
 
-export type SectionId = "about" | "work" | "projects" | "journey" | "contact";
+export type SectionId = "about" | "work" | "projects" | "writing" | "journey" | "contact";
 
 export type Stat = { value: number; decimals?: number; prefix?: string; suffix: string; label: string };
 
@@ -26,6 +26,11 @@ export type Project = {
   description: string;
   stack: string[];
 };
+
+/** One block of an article: a paragraph, a subheading, a code sample or a bullet list. */
+export type Block = { p: string } | { h: string } | { code: string } | { list: string[] };
+
+export type Post = { slug: string; tag: string; title: string; summary: string; minutes: number; body: Block[] };
 
 export type JourneyStep = { period: string; title: string; place: string; text: string };
 
@@ -52,6 +57,7 @@ export type Content = {
     lead: ReactNode;
     ctaWork: string;
     ctaContact: string;
+    ctaCv: string;
     terminalCaption: string;
     terminalLabel: string;
     location: string;
@@ -60,16 +66,19 @@ export type Content = {
   skillsTicker: string;
   about: SectionHead & {
     paragraphs: string[];
-    photoAlt: string;
-    photoCaption: string;
     nowTitle: string;
     now: { label: string; value: string }[];
   };
   skills: { group: string; items: string[] }[];
   work: SectionHead & { jobs: Experience[] };
   projects: SectionHead & { kinds: Record<ProjectId, string>; items: Project[] };
+  writing: SectionHead & {
+    read: string;
+    back: string;
+    minutes: (n: number) => string;
+    posts: Post[];
+  };
   journey: SectionHead & { steps: JourneyStep[] };
-  life: SectionHead & { text: string; interests: string[]; photos: { alt: string; caption: string }[] };
   contact: SectionHead & { copy: string; copied: string; copiedAnnounce: string };
   footer: { builtWith: string };
   palette: {
@@ -79,6 +88,7 @@ export type Content = {
     groups: { goto: string; actions: string; links: string };
     copyEmail: string;
     sendEmail: string;
+    downloadCv: string;
     toggleTheme: string;
     navigate: string;
     select: string;

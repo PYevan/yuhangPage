@@ -13,6 +13,7 @@ export const en: Content = {
       { id: "about", label: "About" },
       { id: "work", label: "Work" },
       { id: "projects", label: "Projects" },
+      { id: "writing", label: "Writing" },
       { id: "journey", label: "Journey" },
       { id: "contact", label: "Contact" },
     ],
@@ -41,6 +42,7 @@ export const en: Content = {
     ),
     ctaWork: "See my work",
     ctaContact: "Get in touch",
+    ctaCv: "CV",
     terminalCaption: "accounts-bot · our team's Slack agent · replayed demo",
     terminalLabel:
       "Animated demo: accounts-bot, the team's Slack agent, looks up a user and their SCIM events and explains why an Okta deactivation was dropped.",
@@ -64,8 +66,6 @@ export const en: Content = {
       "I'm a backend engineer on Nitro's identity platform in Dublin. My day job is the plumbing that decides who can sign in, which account they belong to, and what happens when an enterprise IdP says a user has left: SSO, SCIM provisioning, Auth0, and the Scala services around them.",
       "I came to software from a marketing degree, which still shapes how I work: start from the person on the other end, then make the system boringly reliable. These days I'm most excited about putting LLM agents to work on real engineering problems, so I'm also studying for an MSc in AI.",
     ],
-    photoAlt: "Yuhang Lian on a green steel bridge on a sunny day",
-    photoCaption: "Software Engineer · Dublin, Ireland",
     nowTitle: "Right now",
     now: [
       { label: "Building", value: "Identity & account services at Nitro" },
@@ -148,11 +148,130 @@ export const en: Content = {
       },
     ],
   },
+  writing: {
+    eyebrow: "Writing",
+    title: (
+      <>
+        Notes from the <Em>sharp</Em> edges.
+      </>
+    ),
+    intro: "Short write-ups of problems I worked on: what broke, why, and what I'd tell someone building the same thing.",
+    read: "Read",
+    back: "Back",
+    minutes: (n) => `${n} min read`,
+    posts: [
+      {
+        slug: "entra-false",
+        tag: "SCIM · Debugging",
+        title: "The day Entra said “False”",
+        summary:
+          "Deactivations from Microsoft Entra ID were silently ignored. Two small assumptions about the payload, each enough on its own to drop the request.",
+        minutes: 3,
+        body: [
+          {
+            p: "SCIM is how an enterprise tells our product who works there. When someone leaves, their identity provider sends a PATCH that sets active to false, and we deactivate the user. After we launched SCIM provisioning, deactivations from some Entra ID tenants never took effect.",
+          },
+          { h: "What arrived" },
+          {
+            p: "The logs showed the requests did reach us. The handler just never recognised them as deactivations. Entra ID has an older SCIM mode, used by apps created before Microsoft's 2020 compliance fixes, and in that mode the request looks slightly different:",
+          },
+          {
+            code: `// what the old Entra mode sends
+{ "op": "Replace", "path": "active", "value": "False" }
+
+// what our classifier expected
+{ "op": "replace", "path": "active", "value": false }`,
+          },
+          {
+            p: "The operation is capitalised, and the boolean is a string. Our classifier compared the operation exactly and expected a real boolean, so the change fell through to a generic profile update, which did nothing useful. Either difference alone was enough to drop the deactivation.",
+          },
+          { h: "The fix" },
+          {
+            p: "Treat operation names case-insensitively, as the SCIM spec says they are, and accept \"True\" and \"False\" as booleans at the boundary, converting them once before the rest of the code sees them. Part of the path sits outside our code, so the setup guide also tells admins to turn on Microsoft's aadOptscim062020 flag, which makes Entra send standard requests.",
+          },
+          { h: "What I took from it" },
+          {
+            list: [
+              "Test against real payloads from every identity provider, not the examples in the spec.",
+              "A request that matches nothing should be loud. A silent no-op looks exactly like success.",
+              "Normalise once at the edge, so the rest of the system only ever sees one shape.",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "facts-from-code",
+        tag: "AI agents · Design",
+        title: "Facts from code, words from the model",
+        summary:
+          "How our team's Slack agent stays trustworthy: plain code decides the answer, Claude only explains it, and a guard checks the two agree.",
+        minutes: 3,
+        body: [
+          {
+            p: "Our team runs accounts-bot, a Slack agent that answers support questions: does this customer's billing match their access, why didn't this user get provisioned, who is on call. It was built mostly by a colleague. I added its admin-search tool and extended its SCIM triage. The most useful thing I learned from it is a design rule, not a prompt trick.",
+          },
+          { h: "Split the work" },
+          {
+            p: "When someone asks why an Okta deactivation was dropped, the agent calls tools that look up the user and their recent SCIM events. A plain Python function then decides the verdict, for example \"dropped because Okta sent no email address\". Claude reads the question, picks the tools, and writes the answer in normal language. It never decides the verdict itself.",
+          },
+          {
+            code: `# simplified
+events  = scim_events(account, days=7)
+verdict = triage(events)          # deterministic, unit-tested
+answer  = claude.explain(question, events, verdict)
+if not agrees(answer, verdict):   # guard
+    answer = template(verdict)`,
+          },
+          { h: "Why the guard matters" },
+          {
+            p: "Models are very good at sounding right. If the written answer ever contradicts the computed verdict, the guard throws the wording away and sends a plain templated answer instead. Support engineers act on these answers, so a correct but plain answer beats an eloquent wrong one.",
+          },
+          { h: "What I took from it" },
+          {
+            list: [
+              "Give the model language work, and give code the facts.",
+              "Every new failure case starts as a tested rule in the triage, then the model learns to explain it.",
+              "Design for the day the model is wrong, because that day comes.",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "counting-to-a-million",
+        tag: "Migration · Data",
+        title: "Counting to 1.24 million",
+        summary:
+          "Finishing a user migration to Auth0 meant proving every account was right. Two traps nearly made the numbers lie.",
+        minutes: 3,
+        body: [
+          {
+            p: "The last stretch of our Auth0 migration was not moving users. It was proving that all 1.24 million of them were in the right state, and cleaning up about 2.4 million identity records that no longer belonged to anyone. Two things nearly made our counts wrong.",
+          },
+          { h: "Trap 1: the search that stops at 1,000" },
+          {
+            p: "Auth0's user search uses page-based pagination, and it stops returning results after the first 1,000 matches without an error. A broad query happily returned exactly 1,000 users and looked finished. The fix was checkpoint pagination, or splitting queries into date ranges small enough that none could reach the cap.",
+          },
+          { h: "Trap 2: the flag that lied" },
+          {
+            p: "Accounts had a flag saying they had been migrated. For some account types it could not be trusted, and a single failed user could keep a whole account from being marked complete. We stopped trusting the flag and checked each user against the source database instead.",
+          },
+          { h: "What I took from it" },
+          {
+            list: [
+              "If an API can truncate silently, assume it does. Check the count, not just the absence of errors.",
+              "Summary flags are claims. Verify against the source of truth before acting on them.",
+              "Never delete anything in bulk without a dry run and a list a human has looked at.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
   journey: {
     eyebrow: "Journey",
     title: (
       <>
-        Hubei → Jiangsu → <Em>Dublin</Em>.
+        Hubei{"\u00a0"}→ Jiangsu{"\u00a0"}→ <Em>Dublin</Em>.
       </>
     ),
     intro: "A marketing graduate who fell for computer science, moved to Ireland to study it, and stayed to build things.",
@@ -189,21 +308,6 @@ export const en: Content = {
       },
     ],
   },
-  life: {
-    eyebrow: "Off the clock",
-    title: (
-      <>
-        Lifting, latte art, and <Em>long drives</Em>.
-      </>
-    ),
-    text: "When I'm not debugging identity flows I'm at the gym, practising latte art, or going somewhere new.",
-    interests: ["Lifting weights", "Latte art", "Road trips", "Museums & architecture", "Good food"],
-    photos: [
-      { alt: "Yuhang smiling at the wheel on a road trip, snowy mountains outside", caption: "Road trips" },
-      { alt: "Yuhang in a museum hall looking at a marble statue", caption: "Museums" },
-      { alt: "Yuhang at an outdoor table with a spread of dishes", caption: "Good food" },
-    ],
-  },
   contact: {
     eyebrow: "Contact",
     title: (
@@ -224,6 +328,7 @@ export const en: Content = {
     groups: { goto: "Go to", actions: "Actions", links: "Links" },
     copyEmail: "Copy email address",
     sendEmail: "Send an email",
+    downloadCv: "Download CV (PDF)",
     toggleTheme: "Toggle light / dark theme",
     navigate: "↑↓ navigate",
     select: "↵ select",

@@ -5,11 +5,11 @@ import { CommandPalette } from "./components/CommandPalette";
 import { Contact, Footer } from "./components/Contact";
 import { Hero } from "./components/Hero";
 import { Journey } from "./components/Journey";
-import { Life } from "./components/Life";
 import { Nav } from "./components/Nav";
 import { Projects } from "./components/Projects";
 import { Stats } from "./components/Stats";
 import { Work } from "./components/Work";
+import { Writing } from "./components/Writing";
 import { useContent } from "./content";
 
 export default function App() {
@@ -55,8 +55,8 @@ export default function App() {
         <About />
         <Work />
         <Projects />
+        <Writing />
         <Journey />
-        <Life />
         <Contact />
       </main>
       <Footer />

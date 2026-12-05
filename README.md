@@ -19,11 +19,10 @@ Live at **https://yuhang.me**
 - `⌘K` / `Ctrl+K` command menu for navigation and quick actions
 - Light and dark themes with a circular reveal (View Transitions API), saved per visitor
 - Respects `prefers-reduced-motion`; keyboard and screen-reader friendly
-- Images are resized WebP with location metadata stripped
 
 ## Editing content
 
-Page text lives in [`src/content/en.tsx`](src/content/en.tsx) and [`src/content/zh.tsx`](src/content/zh.tsx), one file per language with the same shape (checked by the `Content` type in [`types.ts`](src/content/types.ts), so a missing translation fails the build). Email, links and photos that don't change with language are in [`shared.ts`](src/content/shared.ts). Images live in `public/img/`.
+Page text lives in [`src/content/en.tsx`](src/content/en.tsx) and [`src/content/zh.tsx`](src/content/zh.tsx), one file per language with the same shape (checked by the `Content` type in [`types.ts`](src/content/types.ts), so a missing translation fails the build). Email and links that don't change with language are in [`shared.ts`](src/content/shared.ts).
 
 ## Develop
 
@@ -41,3 +40,4 @@ GitHub Pages serves the `gh-pages` branch at the custom domain in [`public/CNAME
 ```bash
 npm run deploy
 ```
+

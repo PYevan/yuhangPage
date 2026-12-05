@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download, MapPin } from "lucide-react";
 import { profile, useContent } from "../content";
 import { AgentTerminal } from "./AgentTerminal";
 import { DotGrid } from "./DotGrid";
@@ -79,7 +79,16 @@ export function Hero() {
               {hero.ctaContact}
               <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
-            <div className="ml-1 flex items-center gap-1">
+            <a
+              href={profile.cv}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full px-3 py-2.5 text-sm font-medium text-muted transition hover:text-fg"
+            >
+              <Download className="size-4 transition group-hover:translate-y-0.5" />
+              {hero.ctaCv}
+            </a>
+            <div className="flex items-center gap-1">
               <a href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={iconLink}>
                 <GitHubIcon className="size-[18px]" />
               </a>

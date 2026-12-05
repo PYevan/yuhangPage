@@ -1,0 +1,163 @@
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useContent, type Block, type Post } from "../content";
+import { Reveal } from "./ui/Reveal";
+import { Section } from "./ui/Section";
+import { SpotlightCard } from "./ui/SpotlightCard";
+
+/** Articles open at #writing/<slug>, so each one has a link that can be shared. */
+const PREFIX = "writing/";
+const slugFromHash = () => {
+  const h = decodeURIComponent(window.location.hash.slice(1));
+  return h.startsWith(PREFIX) ? h.slice(PREFIX.length) : null;
+};
+
+export function Writing() {
+  const { writing } = useContent();
+  return (
+    <Section id="writing" index="04" eyebrow={writing.eyebrow} title={writing.title} intro={writing.intro}>
+      <div className="grid gap-4 md:grid-cols-3">
+        {writing.posts.map((post, i) => (
+          <Reveal key={post.slug} delay={i * 0.06}>
+            <SpotlightCard className="group h-full">
+              <a href={`#${PREFIX}${post.slug}`} className="flex h-full flex-col p-6">
+                <p className="font-mono text-[11px] tracking-wide text-accent uppercase">{post.tag}</p>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance">{post.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-pretty text-muted">{post.summary}</p>
+                <p className="mt-auto flex items-center justify-between pt-6 font-mono text-xs text-subtle">
+                  {writing.minutes(post.minutes)}
+                  <span className="inline-flex items-center gap-1 text-fg">
+                    {writing.read}
+                    <ArrowUpRight className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </p>
+              </a>
+            </SpotlightCard>
+          </Reveal>
+        ))}
+      </div>
+      <Reader />
+    </Section>
+  );
+}
+
+/** Full-screen reading view for the article named in the URL hash. */
+function Reader() {
+  const { writing } = useContent();
+  const [slug, setSlug] = useState(slugFromHash);
+  const post = writing.posts.find((p) => p.slug === slug);
+
+  useEffect(() => {
+    const onHash = () => setSlug(slugFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  useEffect(() => {
+    if (!post) return;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [post]);
+
+  const close = () => {
+    window.location.hash = "writing";
+  };
+
+  useEffect(() => {
+    if (!post) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [post]);
+
+  return (
+    <AnimatePresence>
+      {post && (
+        <motion.div
+          key={post.slug}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="article-title"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 16 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[65] overflow-y-auto bg-bg"
+        >
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 overflow-hidden">
+            <div className="absolute -top-48 left-1/2 size-[40rem] -translate-x-1/2 rounded-full bg-accent/15 blur-[120px]" />
+          </div>
+          <article className="relative mx-auto max-w-2xl px-5 pt-8 pb-24 sm:px-8 sm:pt-12">
+            <button
+              type="button"
+              onClick={close}
+              autoFocus
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm text-muted backdrop-blur transition hover:border-fg/25 hover:text-fg"
+            >
+              <ArrowLeft className="size-4" />
+              {writing.back}
+            </button>
+            <p className="mt-12 font-mono text-xs tracking-wide text-accent uppercase">
+              {post.tag} · {writing.minutes(post.minutes)}
+            </p>
+            <h1 id="article-title" className="mt-4 text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
+              {post.title}
+            </h1>
+            <p className="mt-5 text-lg text-pretty text-muted">{post.summary}</p>
+            <div className="mt-10 border-t border-line pt-8">
+              {post.body.map((b, i) => (
+                <BlockView key={i} block={b} />
+              ))}
+            </div>
+            <Footer post={post} />
+          </article>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function BlockView({ block }: { block: Block }) {
+  if ("h" in block) return <h2 className="mt-10 mb-3 text-xl font-semibold tracking-tight">{block.h}</h2>;
+  if ("code" in block)
+    return (
+      <pre className="my-6 overflow-x-auto rounded-xl border border-line bg-fg/[0.04] p-4 font-mono text-[13px] leading-relaxed">
+        <code>{block.code}</code>
+      </pre>
+    );
+  if ("list" in block)
+    return (
+      <ul className="my-4 space-y-2.5">
+        {block.list.map((item) => (
+          <li key={item} className="flex gap-3 leading-relaxed text-pretty text-muted">
+            <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    );
+  return <p className="my-4 leading-relaxed text-pretty text-muted">{block.p}</p>;
+}
+
+/** Links to the other articles at the end of one. */
+function Footer({ post }: { post: Post }) {
+  const { writing } = useContent();
+  const others = writing.posts.filter((p) => p.slug !== post.slug);
+  return (
+    <div className="mt-16 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
+      {others.map((p) => (
+        <a
+          key={p.slug}
+          href={`#${PREFIX}${p.slug}`}
+          className="rounded-xl border border-line p-4 transition hover:border-fg/25"
+        >
+          <p className="font-mono text-[10px] tracking-wide text-subtle uppercase">{p.tag}</p>
+          <p className="mt-1.5 font-medium text-balance">{p.title}</p>
+        </a>
+      ))}
+    </div>
+  );
+}

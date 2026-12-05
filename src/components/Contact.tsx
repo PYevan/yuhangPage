@@ -37,7 +37,7 @@ export function Contact() {
       <div className="mx-auto max-w-6xl px-5 py-28 text-center sm:px-8 md:py-36">
         <Reveal>
           <p className="font-mono text-xs tracking-widest text-subtle uppercase">
-            <span className="text-accent">05</span> / {contact.eyebrow}
+            <span className="text-accent">06</span> / {contact.eyebrow}
           </p>
           <h2 id="contact-title" className="mx-auto mt-6 max-w-3xl text-5xl font-semibold tracking-tight text-balance sm:text-7xl">
             {contact.title}

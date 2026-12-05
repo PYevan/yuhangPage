@@ -13,6 +13,7 @@ export const zh: Content = {
       { id: "about", label: "关于" },
       { id: "work", label: "工作" },
       { id: "projects", label: "项目" },
+      { id: "writing", label: "文章" },
       { id: "journey", label: "经历" },
       { id: "contact", label: "联系" },
     ],
@@ -48,6 +49,7 @@ export const zh: Content = {
     ),
     ctaWork: "查看项目",
     ctaContact: "联系我",
+    ctaCv: "简历",
     terminalCaption: "accounts-bot · 团队的 Slack Agent · 演示回放",
     terminalLabel: "动画演示：团队的 Slack Agent accounts-bot 查询用户及其 SCIM 事件，解释一次 Okta 停用请求为什么被丢弃。",
     location: "爱尔兰 · 都柏林",
@@ -73,8 +75,6 @@ export const zh: Content = {
       "我是 Nitro 身份平台的后端工程师，在都柏林工作。我每天处理的是这些底层问题：谁能登录、用户属于哪个账号、企业 IdP 告诉我们某人已离职时系统该怎么做。具体来说就是 SSO、SCIM 用户预配、Auth0，以及它们背后的 Scala 服务。",
       "我本科读的是市场营销，这段经历至今影响着我的工作方式：先想清楚另一端的人需要什么，再把系统做得稳定可靠。现在我最感兴趣的是让 LLM Agent 解决真实的工程问题，所以也在读人工智能硕士。",
     ],
-    photoAlt: "Yuhang 在晴天里站在一座绿色的钢桥上",
-    photoCaption: "软件工程师 · 爱尔兰都柏林",
     nowTitle: "现在",
     now: [
       { label: "在做", value: "Nitro 的身份与账号服务" },
@@ -162,6 +162,125 @@ export const zh: Content = {
       },
     ],
   },
+  writing: {
+    eyebrow: "文章",
+    title: (
+      <>
+        <Nb>踩过的坑，</Nb>
+        <Nb>
+          写下来的<Em>经验</Em>。
+        </Nb>
+      </>
+    ),
+    intro: "工作中遇到的几个问题：哪里坏了、为什么，以及我会给做同样事情的人什么建议。",
+    read: "阅读",
+    back: "返回",
+    minutes: (n) => `约 ${n} 分钟`,
+    posts: [
+      {
+        slug: "entra-false",
+        tag: "SCIM · 排查",
+        title: "Entra 说“False”的那一天",
+        summary: "来自 Microsoft Entra ID 的停用请求被悄悄忽略了。原因是对请求格式的两个小假设，任何一个都足以让请求失效。",
+        minutes: 3,
+        body: [
+          {
+            p: "SCIM 是企业告诉我们“谁在这里工作”的方式。员工离职时，身份提供商会发送一个 PATCH，把 active 设为 false，我们随之停用这个用户。SCIM 上线后，我们发现部分 Entra ID 租户发来的停用一直没有生效。",
+          },
+          { h: "实际收到了什么" },
+          {
+            p: "日志显示请求确实到了，只是处理程序没有把它识别为停用。Entra ID 有一种旧的 SCIM 模式，在微软 2020 年的规范修正之前创建的应用会用这种模式，请求长得略有不同：",
+          },
+          {
+            code: `// 旧版 Entra 模式发送的
+{ "op": "Replace", "path": "active", "value": "False" }
+
+// 我们的分类逻辑期望的
+{ "op": "replace", "path": "active", "value": false }`,
+          },
+          {
+            p: "操作名首字母大写，布尔值是字符串。我们的分类逻辑精确比较操作名，并要求真正的布尔值，于是这条变更被当成了普通的资料更新，什么也没发生。两处差异中任何一处都足以让停用丢失。",
+          },
+          { h: "修复" },
+          {
+            p: "按照 SCIM 规范，不区分操作名的大小写；在边界处接受 \"True\" 和 \"False\" 作为布尔值，只转换一次，后面的代码只看到一种格式。链路中有一部分不在我们的代码里，所以配置指南也会提醒管理员打开微软的 aadOptscim062020 开关，让 Entra 发送标准请求。",
+          },
+          { h: "我的收获" },
+          {
+            list: [
+              "用每个身份提供商的真实请求来测试，而不只是规范里的示例。",
+              "什么都没匹配上的请求应该大声报错。静默的空操作看起来和成功一模一样。",
+              "在边界处统一格式一次，系统其余部分只面对一种形态。",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "facts-from-code",
+        tag: "AI Agent · 设计",
+        title: "事实交给代码，措辞交给模型",
+        summary: "团队的 Slack Agent 如何保持可信：普通代码决定答案，Claude 只负责解释，再由一道检查确认两者一致。",
+        minutes: 3,
+        body: [
+          {
+            p: "我们团队有一个叫 accounts-bot 的 Slack Agent，用来回答支持问题：这个客户的账单和权限是否一致、这个用户为什么没被创建、今天谁值班。它主要由一位同事开发，我为它加了 admin-search 工具，并扩展了 SCIM 排查。从中学到的最有用的，是一条设计原则，而不是什么提示词技巧。",
+          },
+          { h: "把工作拆开" },
+          {
+            p: "当有人问“为什么 Okta 的停用被丢弃了”，Agent 会调用工具查出这个用户和最近的 SCIM 事件。接着由一个普通的 Python 函数给出结论，例如“因为 Okta 没有发送邮箱地址而被丢弃”。Claude 负责理解问题、选择工具、用自然语言写出回答，但从不自己下结论。",
+          },
+          {
+            code: `# 简化示意
+events  = scim_events(account, days=7)
+verdict = triage(events)          # 确定性逻辑，有单元测试
+answer  = claude.explain(question, events, verdict)
+if not agrees(answer, verdict):   # 检查
+    answer = template(verdict)`,
+          },
+          { h: "为什么需要这道检查" },
+          {
+            p: "模型非常擅长听起来正确。如果写出来的回答和算出来的结论矛盾，检查会丢掉这段措辞，改发一条朴素的模板回答。支持工程师会根据这些回答采取行动，一个朴素但正确的回答胜过一个漂亮但错误的回答。",
+          },
+          { h: "我的收获" },
+          {
+            list: [
+              "语言的活交给模型，事实交给代码。",
+              "每个新的失败场景，先在排查逻辑里写成有测试的规则，再让模型学会解释它。",
+              "按模型会出错的那一天来设计，因为那一天一定会来。",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "counting-to-a-million",
+        tag: "迁移 · 数据",
+        title: "数到 124 万",
+        summary: "完成向 Auth0 的用户迁移，意味着要证明每个账户都是对的。有两个陷阱差点让数字说谎。",
+        minutes: 3,
+        body: [
+          {
+            p: "Auth0 迁移的最后一程不是搬用户，而是证明全部 124 万用户都处于正确状态，并清理约 240 万条已经不属于任何人的身份记录。有两件事差点让我们的统计出错。",
+          },
+          { h: "陷阱一：停在 1000 条的搜索" },
+          {
+            p: "Auth0 的用户搜索用分页方式返回结果，在前 1000 条之后就不再返回，而且不报错。一个宽泛的查询正好返回 1000 个用户，看起来已经查完了。解决办法是改用 checkpoint 分页，或者把查询按日期拆成足够小的区间，让任何一个查询都碰不到上限。",
+          },
+          { h: "陷阱二：会说谎的标记" },
+          {
+            p: "账户上有一个“已迁移”标记。对某些账户类型来说它并不可靠，而且只要有一个用户失败，整个账户就无法被标记为完成。我们不再相信这个标记，而是逐个用户对照源数据库核对。",
+          },
+          { h: "我的收获" },
+          {
+            list: [
+              "如果一个 API 可能悄悄截断结果，就假设它会。要核对数量，而不只是看有没有报错。",
+              "汇总标记只是一种声明。行动之前先对照真实数据源核实。",
+              "任何批量删除之前，都要先做一次试运行，并让人看过名单。",
+            ],
+          },
+        ],
+      },
+    ],
+  },
   journey: {
     eyebrow: "经历",
     title: (
@@ -203,24 +322,6 @@ export const zh: Content = {
       },
     ],
   },
-  life: {
-    eyebrow: "工作之外",
-    title: (
-      <>
-        <Nb>健身、咖啡拉花，</Nb>
-        <Nb>
-          还有<Em>长途自驾</Em>。
-        </Nb>
-      </>
-    ),
-    text: "不在排查身份认证问题的时候，我会去健身房、练习咖啡拉花，或者在去新地方的路上。",
-    interests: ["健身", "咖啡拉花", "自驾旅行", "博物馆与建筑", "美食"],
-    photos: [
-      { alt: "Yuhang 在自驾途中握着方向盘微笑，窗外是雪山", caption: "自驾" },
-      { alt: "Yuhang 在博物馆大厅里看一座大理石雕像", caption: "博物馆" },
-      { alt: "Yuhang 坐在户外餐桌前，桌上摆满了菜", caption: "美食" },
-    ],
-  },
   contact: {
     eyebrow: "联系",
     title: (
@@ -244,6 +345,7 @@ export const zh: Content = {
     groups: { goto: "跳转", actions: "操作", links: "链接" },
     copyEmail: "复制邮箱地址",
     sendEmail: "发送邮件",
+    downloadCv: "下载简历（英文 PDF）",
     toggleTheme: "切换浅色 / 深色主题",
     navigate: "↑↓ 选择",
     select: "↵ 确认",

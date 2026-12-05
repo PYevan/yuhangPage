@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Copy, CornerDownLeft, Hash, Languages, Mail, Moon, Search } from "lucide-react";
+import { ArrowUpRight, Copy, CornerDownLeft, Download, Hash, Languages, Mail, Moon, Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 import { profile, toggleLang, useContent } from "../content";
 import { toggleTheme } from "../hooks/useTheme";
@@ -41,6 +41,7 @@ export function CommandPalette({ open, onClose }: Props) {
       ),
       { id: "copy", group: "actions", label: palette.copyEmail, hint: profile.email, Icon: Copy, run: copy },
       { id: "mail", group: "actions", label: palette.sendEmail, Icon: Mail, run: () => (window.location.href = `mailto:${profile.email}`) },
+      { id: "cv", group: "actions", label: palette.downloadCv, hint: "PDF", Icon: Download, run: openTab(profile.cv) },
       { id: "lang", group: "actions", label: nav.switchLang, hint: "EN / 中文", Icon: Languages, run: toggleLang },
       { id: "theme", group: "actions", label: palette.toggleTheme, Icon: Moon, run: () => toggleTheme() },
       { id: "gh", group: "links", label: "GitHub", hint: profile.handles.github, Icon: GitHubIcon, run: openTab(profile.links.github) },

@@ -11,7 +11,7 @@ export function Journey() {
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 60%"] });
 
   return (
-    <Section id="journey" index="04" eyebrow={journey.eyebrow} title={journey.title} intro={journey.intro}>
+    <Section id="journey" index="05" eyebrow={journey.eyebrow} title={journey.title} intro={journey.intro} split>
       <ol ref={listRef} className="relative ml-2 sm:ml-4">
         {/* Rail, filled in as you scroll */}
         <div aria-hidden="true" className="absolute top-2 bottom-2 left-0 w-px bg-line" />
@@ -29,7 +29,7 @@ export function Journey() {
                 i < 2 ? "bg-accent shadow-[0_0_0_4px_rgb(var(--glow)/0.15)]" : "bg-subtle"
               }`}
             />
-            <Reveal className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-8">
+            <Reveal className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:gap-6">
               <p className="font-mono text-sm text-accent">{step.period}</p>
               <div>
                 <h3 className="text-lg font-semibold tracking-tight">{step.title}</h3>

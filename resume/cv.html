@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Yuhang Lian — CV</title>
+<!-- Source of public/Yuhang_Lian_CV.pdf, the public CV linked from yuhang.me. No phone number here on purpose.
+     Rebuild: npm run cv -->
+<style>
+  @page { size: A4; margin: 15mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font: 10pt/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 22pt; margin: 0; letter-spacing: -0.02em; }
+  .contact { margin-top: 3pt; color: #555; }
+  .contact a { color: #555; text-decoration: none; }
+  h2 { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.12em; color: #6d28d9; margin: 15pt 0 5pt; padding-bottom: 3pt; border-bottom: 0.6pt solid #ddd; }
+  p { margin: 0; }
+  ul { margin: 4pt 0 0; padding-left: 13pt; }
+  li { margin: 2pt 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .muted { color: #666; }
+  .skills { display: grid; grid-template-columns: 70pt 1fr; gap: 2pt 8pt; }
+  .skills b { font-weight: 600; }
+  .item + .item { margin-top: 7pt; }
+</style>
+</head>
+<body>
+  <h1>Yuhang (Evan) Lian</h1>
+  <p class="contact">Dublin, Ireland · <a href="mailto:evan.lian1208@gmail.com">evan.lian1208@gmail.com</a> · <a href="https://yuhang.me">yuhang.me</a> · <a href="https://linkedin.com/in/yuhang-lian">linkedin.com/in/yuhang-lian</a> · <a href="https://github.com/PYevan">github.com/PYevan</a></p>
+
+  <h2>Summary</h2>
+  <p>Backend engineer on Nitro's identity platform (Scala, AWS). Led SCIM provisioning to general availability and finished the migration of 1.2M users to Auth0. Building LLM agents into engineering workflows; studying an MSc in AI at the University of Galway.</p>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <b>AI</b><span>Claude Agent SDK, Claude Code, Anthropic API, MCP</span>
+    <b>Languages</b><span>Scala, Python, Java, SQL, TypeScript</span>
+    <b>Backend</b><span>REST APIs, Tapir, Pekko HTTP, Kafka, AWS SQS, EventBridge</span>
+    <b>Identity</b><span>Auth0, OAuth2, SAML SSO, SCIM 2.0, Entra ID, Okta</span>
+    <b>Cloud</b><span>AWS (EKS, RDS, DynamoDB, Redis), Terraform, Kubernetes, Datadog</span>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="row"><p><b>Nitro Software</b> — Software Engineer, Identity &amp; Account Services</p><p class="muted">Jan 2025 – Present</p></div>
+    <p class="muted">Dublin, Ireland</p>
+    <ul>
+      <li>Led SCIM 2.0 provisioning (Entra ID, Okta) from design to general availability in Jun 2026; <b>300+ customers</b> now use it.</li>
+      <li>Finished the Auth0 migration: moved <b>~498K users</b>, removed <b>~2.4M orphaned records</b>, verified all <b>1.24M users</b>.</li>
+      <li>Built multi-region infrastructure for data residency and a tool to move an account between regions.</li>
+      <li>Added Claude code review to CI and built tools for the team's LLM support agent.</li>
+      <li>Resolved 50+ customer escalations and reviewed <b>240+ pull requests</b> across 30 repositories.</li>
+    </ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="item">
+    <p><b>accounts-bot</b> <span class="muted">— team Slack agent (Python, Anthropic API), contributor</span></p>
+    <p>Plain code computes the facts, Claude phrases the answer, and a guard keeps the verdict honest. Added its admin-search tool and taught its SCIM triage to explain new Okta failure cases.</p>
+  </div>
+  <div class="item">
+    <p><b>yuhang.me</b> <span class="muted">— personal site (React 19, TypeScript, Tailwind CSS v4), English and Chinese</span></p>
+  </div>
+
+  <h2>Education</h2>
+  <div class="row"><p><b>University of Galway</b> — MSc Computer Science (AI), part-time</p><p class="muted">Sept 2026 – Present</p></div>
+  <div class="row"><p><b>University College Dublin</b> — MSc Computer Science</p><p class="muted">Sept 2023 – Sept 2025</p></div>
+  <div class="row"><p><b>Jiangsu University</b> — BA Marketing</p><p class="muted">2018 – 2022</p></div>
+</body>
+</html>
