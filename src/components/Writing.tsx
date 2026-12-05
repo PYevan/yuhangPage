@@ -157,7 +157,7 @@ function Talks() {
 
 /** Full-screen reading view for the article named in the URL path. */
 function Reader() {
-  const { writing } = useContent();
+  const { writing, meta } = useContent();
   const [morph] = useState(canMorph);
   const [slug, setSlug] = useState(() => {
     upgradeOldLink();
@@ -215,17 +215,17 @@ function Reader() {
     };
   }, [morph]);
 
+  // On close, back to the page title in the language showing now (it may have changed while reading).
   useEffect(() => {
     if (!post) return;
     const root = document.documentElement;
-    const title = document.title;
     root.style.overflow = "hidden";
     document.title = `${post.title} · Yuhang Lian`;
     return () => {
       root.style.overflow = "";
-      document.title = title;
+      document.title = meta.title;
     };
-  }, [post]);
+  }, [post, meta.title]);
 
   // Opened from the page: step back in history. Opened from a shared link: go to the Writing section.
   const close = () => {

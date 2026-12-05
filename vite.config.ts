@@ -4,6 +4,8 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { POST_META, POST_SLUGS, type PostSlug } from "./src/content/posts";
+import { EN_POSTS } from "./src/content/posts.en";
+import type { Block } from "./src/content/types";
 
 /** Cloudflare Web Analytics (cookie-free). The token is public by design: it ships in every page. */
 const CF_BEACON_TOKEN = "371ebc97eb7b4be0a8164b8668bcf4f4";
@@ -63,7 +65,49 @@ function articleHtml(html: string, slug: PostSlug) {
   ];
   const page = swaps.reduce((h, [pattern, value]) => swap(h, pattern, value), html);
   if (page.split("</head>").length !== 2) throw new Error("article-pages: expected one </head>");
-  return page.replace("</head>", `  ${articleJsonLd(slug, url, image)}\n  </head>`);
+  if (page.split('<div id="root"></div>').length !== 2) throw new Error('article-pages: expected one <div id="root"></div>');
+  return page
+    .replace("</head>", `  ${articleJsonLd(slug, url, image)}\n  </head>`)
+    .replace('<div id="root"></div>', `<div id="root">${staticArticle(slug)}</div>`);
+}
+
+const monthYear = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+
+/** One block of an article as HTML, with the same classes as BlockView in Writing.tsx. */
+function blockHtml(block: Block) {
+  if ("h" in block) return `<h2 class="mt-10 mb-3 text-xl font-semibold tracking-tight">${escapeXml(block.h)}</h2>`;
+  if ("code" in block)
+    return `<pre class="my-6 overflow-x-auto rounded-xl border border-line bg-fg/[0.04] p-4 font-mono text-[13px] leading-relaxed"><code>${escapeXml(block.code)}</code></pre>`;
+  if ("list" in block)
+    return `<ul class="my-4 list-disc space-y-2.5 pl-5 leading-relaxed text-muted marker:text-accent">${block.list
+      .map((item) => `<li>${escapeXml(item)}</li>`)
+      .join("")}</ul>`;
+  return `<p class="my-4 leading-relaxed text-pretty text-muted">${escapeXml(block.p)}</p>`;
+}
+
+/**
+ * The article's full text in the page itself (English), for readers and tools that don't run
+ * JavaScript. React replaces #root when it starts, and CSS hides this meanwhile where scripts run
+ * (index.css), so browsers never show it.
+ */
+function staticArticle(slug: PostSlug) {
+  const post = EN_POSTS.find((p) => p.slug === slug);
+  if (!post) throw new Error(`article-pages: no English article for ${slug}`);
+  const { tag, title, summary, minutes, date } = POST_META[slug];
+  const others = EN_POSTS.filter((p) => p.slug !== slug)
+    .map((p) => `<li><a href="/writing/${p.slug}/" class="hover:text-accent">${escapeXml(p.title)}</a></li>`)
+    .join("");
+  return [
+    '<article class="static-article mx-auto max-w-2xl px-5 pt-8 pb-24 sm:px-8 sm:pt-12">',
+    '<a href="/" class="text-sm text-muted hover:text-fg">← Yuhang Lian</a>',
+    `<p class="mt-12 font-mono text-xs tracking-wide text-accent uppercase">${escapeXml(tag)} · <time datetime="${date}">${monthYear.format(new Date(`${date}T00:00:00Z`))}</time> · ${minutes} min read</p>`,
+    `<h1 class="mt-4 text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">${escapeXml(title)}</h1>`,
+    `<p class="mt-5 text-lg text-pretty text-muted">${escapeXml(summary)}</p>`,
+    `<p class="mt-3 text-sm text-subtle">By Yuhang Lian, software engineer in Dublin</p>`,
+    `<div class="mt-10 border-t border-line pt-8">${post.body.map(blockHtml).join("")}</div>`,
+    `<nav aria-label="More writing" class="mt-16 border-t border-line pt-8"><h2 class="font-mono text-xs tracking-widest text-subtle uppercase">More writing</h2><ul class="mt-4 space-y-2">${others}</ul></nav>`,
+    "</article>",
+  ].join("");
 }
 
 /** schema.org BlogPosting, so search engines and assistants can read the article's facts without running the page. */

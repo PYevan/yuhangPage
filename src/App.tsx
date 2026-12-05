@@ -1,5 +1,5 @@
 import { MotionConfig } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { About } from "./components/About";
 import { CommandPalette } from "./components/CommandPalette";
 import { Contact, Footer } from "./components/Contact";
@@ -16,8 +16,9 @@ export default function App() {
   const content = useContent();
   const [paletteOpen, setPaletteOpen] = useState(false);
 
-  // Keep the tab title and description in the current language.
-  useEffect(() => {
+  // Keep the tab title and description in the current language. A layout effect, so it runs before
+  // an open article sets its own title (Writing.tsx) instead of overwriting it.
+  useLayoutEffect(() => {
     document.title = content.meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", content.meta.description);
   }, [content]);

@@ -24,7 +24,7 @@ Live at **https://yuhang.me**
 
 ## Editing content
 
-Page text lives in [`src/content/en.tsx`](src/content/en.tsx) and [`src/content/zh.tsx`](src/content/zh.tsx), one file per language with the same shape (checked by the `Content` type in [`types.ts`](src/content/types.ts), so a missing translation fails the build). Email and links that don't change with language are in [`shared.ts`](src/content/shared.ts). Article slugs, dates and the English titles used for share tags and the RSS feed are in [`posts.ts`](src/content/posts.ts).
+Page text lives in [`src/content/en.tsx`](src/content/en.tsx) and [`src/content/zh.tsx`](src/content/zh.tsx), one file per language with the same shape (checked by the `Content` type in [`types.ts`](src/content/types.ts), so a missing translation fails the build). Email and links that don't change with language are in [`shared.ts`](src/content/shared.ts). Article slugs, dates and the English titles used for share tags and the RSS feed are in [`posts.ts`](src/content/posts.ts); the article text is in [`posts.en.ts`](src/content/posts.en.ts) and [`posts.zh.ts`](src/content/posts.zh.ts), plain data so the build can also write the English text into each article's static page for readers without JavaScript.
 
 ## Develop
 

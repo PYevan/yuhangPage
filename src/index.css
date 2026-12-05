@@ -152,6 +152,14 @@
 ::view-transition-new(root) {
   animation-duration: 0.25s;
 }
+/* Article pages carry the article's text for readers without JavaScript (vite.config.ts). Where
+   scripts run, the app shows it instead, so never flash the static copy first. */
+@media (scripting: enabled) {
+  .static-article {
+    display: none;
+  }
+}
+
 /* An article's card grows into its page and shrinks back (see Writing.tsx). Neither snapshot is
    scaled: the moving box reveals each from the top, and the cross-fade ends before the box settles. */
 ::view-transition-group(article) {
