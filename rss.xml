@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Yuhang Lian · Writing</title>
+    <link>https://yuhang.me/</link>
+    <atom:link href="https://yuhang.me/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Short articles on identity infrastructure and AI agents, from my work at Nitro.</description>
+    <language>en</language>
+    <item>
+      <title>Three agents that watch production</title>
+      <link>https://yuhang.me/writing/three-agents/</link>
+      <guid isPermaLink="true">https://yuhang.me/writing/three-agents/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>I handed my most repetitive checks to scheduled Claude agents. They can read almost everything and change nothing, and I send every answer myself.</description>
+    </item>
+    <item>
+      <title>Counting to 1.24 million</title>
+      <link>https://yuhang.me/writing/counting-to-a-million/</link>
+      <guid isPermaLink="true">https://yuhang.me/writing/counting-to-a-million/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>I proposed finishing our Auth0 migration within 2026. Finishing meant proving it: two traps nearly made the numbers lie, and one question changed how we checked.</description>
+    </item>
+    <item>
+      <title>The day Entra said “False”</title>
+      <link>https://yuhang.me/writing/entra-false/</link>
+      <guid isPermaLink="true">https://yuhang.me/writing/entra-false/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Deactivations from Microsoft Entra ID were silently ignored. Two small assumptions in our code, and a third layer we didn't control.</description>
+    </item>
+    <item>
+      <title>Test more, think wider, release in batches</title>
+      <link>https://yuhang.me/writing/release-in-batches/</link>
+      <guid isPermaLink="true">https://yuhang.me/writing/release-in-batches/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The one slide I'd keep from my SCIM tech talk: four things that went wrong after launch, and what I now do before any release.</description>
+    </item>
+  </channel>
+</rss>

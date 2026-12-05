@@ -13,6 +13,7 @@
     <link rel="canonical" href="https://yuhang.me/writing/counting-to-a-million/" />
     <link rel="alternate" hreflang="en" href="https://yuhang.me/writing/counting-to-a-million/?lang=en" />
     <link rel="alternate" hreflang="zh-CN" href="https://yuhang.me/writing/counting-to-a-million/?lang=zh" />
+    <link rel="alternate" type="application/rss+xml" title="Yuhang Lian · Writing" href="https://yuhang.me/rss.xml" />
 
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Counting to 1.24 million" />
@@ -43,6 +44,12 @@
             ? saved === "dark"
             : window.matchMedia("(prefers-color-scheme: dark)").matches;
           root.classList.toggle("dark", dark);
+          // Browser UI colour follows the chosen theme (same values as --bg; see useTheme.ts).
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          for (var i = 0; i < metas.length; i++) {
+            metas[i].setAttribute("content", dark ? "#08080b" : "#fafaf9");
+            metas[i].removeAttribute("media");
+          }
         } catch (e) {}
         try {
           var param = new URLSearchParams(location.search).get("lang");
@@ -66,8 +73,9 @@
         "sameAs": ["https://www.linkedin.com/in/yuhang-lian-b422a6290"]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-DT9J5rMC.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Cl7Tdc99.css">
+    <script type="module" crossorigin src="/assets/index-CMwFy1Cs.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-I4B8lAAE.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Counting to 1.24 million","description":"I proposed finishing our Auth0 migration within 2026. Finishing meant proving it: two traps nearly made the numbers lie, and one question changed how we checked.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://yuhang.me/writing/counting-to-a-million/","mainEntityOfPage":"https://yuhang.me/writing/counting-to-a-million/","image":"https://yuhang.me/og/counting-to-a-million.png","inLanguage":"en","author":{"@type":"Person","name":"Yuhang Lian","url":"https://yuhang.me/"}}</script>
   </head>
   <body>
     <div id="root"></div>

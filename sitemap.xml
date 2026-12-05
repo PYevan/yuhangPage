@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://yuhang.me/</loc></url>
-  <url><loc>https://yuhang.me/writing/three-agents/</loc></url>
-  <url><loc>https://yuhang.me/writing/counting-to-a-million/</loc></url>
-  <url><loc>https://yuhang.me/writing/entra-false/</loc></url>
-  <url><loc>https://yuhang.me/writing/release-in-batches/</loc></url>
+  <url><loc>https://yuhang.me/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://yuhang.me/writing/three-agents/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://yuhang.me/writing/counting-to-a-million/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://yuhang.me/writing/entra-false/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://yuhang.me/writing/release-in-batches/</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>

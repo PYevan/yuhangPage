@@ -13,6 +13,7 @@
     <link rel="canonical" href="https://yuhang.me/writing/entra-false/" />
     <link rel="alternate" hreflang="en" href="https://yuhang.me/writing/entra-false/?lang=en" />
     <link rel="alternate" hreflang="zh-CN" href="https://yuhang.me/writing/entra-false/?lang=zh" />
+    <link rel="alternate" type="application/rss+xml" title="Yuhang Lian · Writing" href="https://yuhang.me/rss.xml" />
 
     <meta property="og:type" content="article" />
     <meta property="og:title" content="The day Entra said “False”" />
@@ -43,6 +44,12 @@
             ? saved === "dark"
             : window.matchMedia("(prefers-color-scheme: dark)").matches;
           root.classList.toggle("dark", dark);
+          // Browser UI colour follows the chosen theme (same values as --bg; see useTheme.ts).
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          for (var i = 0; i < metas.length; i++) {
+            metas[i].setAttribute("content", dark ? "#08080b" : "#fafaf9");
+            metas[i].removeAttribute("media");
+          }
         } catch (e) {}
         try {
           var param = new URLSearchParams(location.search).get("lang");
@@ -66,8 +73,9 @@
         "sameAs": ["https://www.linkedin.com/in/yuhang-lian-b422a6290"]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-DT9J5rMC.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Cl7Tdc99.css">
+    <script type="module" crossorigin src="/assets/index-CMwFy1Cs.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-I4B8lAAE.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The day Entra said “False”","description":"Deactivations from Microsoft Entra ID were silently ignored. Two small assumptions in our code, and a third layer we didn't control.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://yuhang.me/writing/entra-false/","mainEntityOfPage":"https://yuhang.me/writing/entra-false/","image":"https://yuhang.me/og/entra-false.png","inLanguage":"en","author":{"@type":"Person","name":"Yuhang Lian","url":"https://yuhang.me/"}}</script>
   </head>
   <body>
     <div id="root"></div>
