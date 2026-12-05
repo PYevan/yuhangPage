@@ -193,12 +193,24 @@ export const en: Content = {
     ],
   },
   writing: {
-    eyebrow: "Writing",
+    eyebrow: "Writing & talks",
     title: "Notes from the sharp edges.",
     intro: "Short write-ups of problems I worked on: what broke, why, and what I'd tell someone building the same thing.",
     read: "Read",
     back: "Back",
     minutes: (n) => `${n} min read`,
+    date: (iso) => new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso)),
+    talksTitle: "Talks",
+    talkNotes: "Lessons slide",
+    talks: [
+      {
+        date: "2026-11-26",
+        title: "SCIM tech talk",
+        venue: "Nitro Engineering, all engineers (internal)",
+        summary: "How SCIM provisioning works end to end, what broke after launch, and what we'd do differently.",
+        notes: "release-in-batches",
+      },
+    ],
     posts: [
       {
         slug: "three-agents",

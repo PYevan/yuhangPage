@@ -34,6 +34,9 @@ export type Block = { p: string } | { h: string } | { code: string } | { list: s
 
 export type Post = { slug: PostSlug; tag: string; title: string; summary: string; minutes: number; body: Block[] };
 
+/** A talk; `notes` points to the article written from it, if there is one. */
+export type Talk = { date: string; title: string; venue: string; summary: string; notes?: PostSlug };
+
 export type JourneyStep = { period: string; title: string; place: string; text: string };
 
 type SectionHead = { eyebrow: string; title: ReactNode; intro?: string };
@@ -83,7 +86,13 @@ export type Content = {
     read: string;
     back: string;
     minutes: (n: number) => string;
+    /** Month and year from a YYYY-MM-DD date. */
+    date: (iso: string) => string;
     posts: Post[];
+    talksTitle: string;
+    /** Label of the link from a talk to the article written from it. */
+    talkNotes: string;
+    talks: Talk[];
   };
   journey: SectionHead & { steps: JourneyStep[] };
   contact: SectionHead & { copy: string; copied: string; copiedAnnounce: string; cv: { label: string; note: string } };

@@ -212,7 +212,7 @@ export const zh: Content = {
     ],
   },
   writing: {
-    eyebrow: "文章",
+    eyebrow: "文章与分享",
     title: (
       <>
         <Nb>踩过的坑，</Nb>
@@ -223,6 +223,21 @@ export const zh: Content = {
     read: "阅读",
     back: "返回",
     minutes: (n) => `约 ${n} 分钟`,
+    date: (iso) => {
+      const [year, month] = iso.split("-");
+      return `${year} 年 ${Number(month)} 月`;
+    },
+    talksTitle: "技术分享",
+    talkNotes: "经验那一页",
+    talks: [
+      {
+        date: "2026-11-26",
+        title: "SCIM 技术分享",
+        venue: "Nitro 全体工程师（内部）",
+        summary: "SCIM 用户同步的完整流程、上线后出过的问题，以及下次会怎么做。",
+        notes: "release-in-batches",
+      },
+    ],
     posts: [
       {
         slug: "three-agents",

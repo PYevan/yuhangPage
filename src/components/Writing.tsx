@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { useContent, type Block, type Post } from "../content";
+import { POST_META } from "../content/posts";
 import { Reveal } from "./ui/Reveal";
 import { Section } from "./ui/Section";
 import { SpotlightCard } from "./ui/SpotlightCard";
@@ -70,7 +71,9 @@ export function Writing() {
                 <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance">{post.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-pretty text-muted">{post.summary}</p>
                 <p className="mt-auto flex items-center justify-between pt-6 font-mono text-xs text-subtle">
-                  {writing.minutes(post.minutes)}
+                  <span>
+                    {writing.date(POST_META[post.slug].date)} · {writing.minutes(post.minutes)}
+                  </span>
                   <span className="inline-flex items-center gap-1 text-fg">
                     {writing.read}
                     <ArrowUpRight className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -81,8 +84,45 @@ export function Writing() {
           </Reveal>
         ))}
       </div>
+      <Talks />
       <Reader />
     </Section>
+  );
+}
+
+/** Talks, newest first, as a plain list under the articles. */
+function Talks() {
+  const { writing } = useContent();
+  return (
+    <>
+      <Reveal className="mt-16">
+        <p className="font-mono text-xs tracking-widest text-subtle uppercase">{writing.talksTitle}</p>
+      </Reveal>
+      <ul className="mt-4">
+        {writing.talks.map(({ date, title, venue, summary, notes }) => (
+          <li key={title} className="border-t border-line">
+            <Reveal className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-6">
+              <span className="shrink-0 font-mono text-xs text-subtle sm:w-24">{writing.date(date)}</span>
+              <div className="flex-1">
+                <p className="font-medium">{title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-pretty text-muted">{summary}</p>
+                <p className="mt-1 font-mono text-xs text-subtle">{venue}</p>
+              </div>
+              {notes && (
+                <a
+                  href={articleHref(notes)}
+                  onClick={(e) => openArticle(e, notes)}
+                  className="inline-flex shrink-0 items-center gap-1 text-sm text-fg hover:text-accent"
+                >
+                  {writing.talkNotes}
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              )}
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -197,7 +237,7 @@ function Reader() {
           {writing.back}
         </button>
         <p className="mt-12 font-mono text-xs tracking-wide text-accent uppercase">
-          {post.tag} · {writing.minutes(post.minutes)}
+          {post.tag} · {writing.date(POST_META[post.slug].date)} · {writing.minutes(post.minutes)}
         </p>
         <h1 id="article-title" className="mt-4 text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
           {post.title}
