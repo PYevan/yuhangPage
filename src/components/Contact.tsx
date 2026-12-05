@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Check, Copy, FileText, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, FileText, Mail, Rss } from "lucide-react";
 import { useState } from "react";
 import { profile, useContent } from "../content";
 import { InstagramIcon, LinkedInIcon } from "./ui/BrandIcons";
@@ -116,6 +116,7 @@ export function Footer() {
           {[
             { label: "LinkedIn", href: profile.links.linkedin, Icon: LinkedInIcon },
             { label: "Instagram", href: profile.links.instagram, Icon: InstagramIcon },
+            { label: "RSS", href: "/rss.xml", Icon: Rss },
           ].map(({ label, href, Icon }) => (
             <a
               key={label}

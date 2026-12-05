@@ -73,7 +73,6 @@ export type Content = {
     location: string;
   };
   stats: Stat[];
-  skillsTicker: string;
   about: SectionHead & {
     paragraphs: string[];
   };

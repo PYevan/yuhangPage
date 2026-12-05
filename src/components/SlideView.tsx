@@ -1,7 +1,9 @@
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useContent, type Slide } from "../content";
+import { useInert } from "../hooks/useInert";
 
 /**
  * Opens a slide at full size over the page. `open` remembers the button that opened it, so focus
@@ -14,11 +16,15 @@ export function useSlideView() {
     opener.current = from;
     setSlide(next);
   };
-  const close = useCallback(() => {
-    setSlide(null);
-    opener.current?.focus();
-  }, []);
-  const view = <AnimatePresence>{slide && <SlideView key={slide.file} slide={slide} close={close} />}</AnimatePresence>;
+  const close = useCallback(() => setSlide(null), []);
+  useInert(slide !== null);
+  useEffect(() => {
+    if (!slide) opener.current?.focus();
+  }, [slide]);
+  const view = createPortal(
+    <AnimatePresence>{slide && <SlideView key={slide.file} slide={slide} close={close} />}</AnimatePresence>,
+    document.body,
+  );
   return { open, view };
 }
 

@@ -24,17 +24,9 @@ export function Hero() {
 
   return (
     <section id="top" className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 md:min-h-[100svh] md:pb-28">
-      {/* Background: aurora blobs + interactive dot field, faded at the edges. */}
+      {/* Background: one faint wash of colour + interactive dot field, faded at the edges. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="aurora absolute -top-40 left-[8%] size-[38rem] rounded-full bg-accent/20 blur-[120px] dark:bg-accent/15" />
-        <div
-          className="aurora absolute top-10 right-[-6%] size-[34rem] rounded-full bg-accent-3/20 blur-[120px] dark:bg-accent-3/15"
-          style={{ animationDelay: "-8s" }}
-        />
-        <div
-          className="aurora absolute bottom-[-10rem] left-[35%] size-[30rem] rounded-full bg-accent-2/15 blur-[120px] dark:bg-accent-2/10"
-          style={{ animationDelay: "-15s" }}
-        />
+        <div className="aurora absolute -top-40 left-[8%] size-[38rem] rounded-full bg-accent/10 blur-[120px] dark:bg-accent/[0.08]" />
         <DotGrid className="absolute inset-0 size-full [mask-image:radial-gradient(ellipse_75%_70%_at_50%_40%,#000_30%,transparent_100%)]" />
       </div>
 

@@ -65,7 +65,6 @@ export const zh: Content = {
     { value: 240, prefix: "~", suffix: "万", label: "条孤儿身份记录被清理" },
     { value: 240, suffix: "+", label: "次 Code Review，横跨 30 个仓库" },
   ],
-  skillsTicker: "常用技术栈",
   about: {
     eyebrow: "关于",
     title: (
@@ -91,7 +90,8 @@ export const zh: Content = {
     title: (
       <>
         <Nb>在 Nitro，</Nb>
-        <Nb>我负责登录和用户账号这一块。</Nb>
+        <Nb>我负责登录和</Nb>
+        <Nb>用户账号这一块。</Nb>
       </>
     ),
     jobs: [
@@ -103,12 +103,12 @@ export const zh: Content = {
         summary: "负责 Nitro PDF 和电子签名产品背后的登录、SSO、用户同步和多区域账号服务。",
         highlights: [
           {
-            lead: "SCIM 用户同步上线 · 300+ 家企业客户",
+            lead: "主导 SCIM 用户同步",
             text: "从方案设计到 2026 年 6 月正式上线（Entra ID、Okta），并给全体工程师做了技术分享。",
           },
           {
-            lead: "收尾 Auth0 迁移 · 核对 124 万用户",
-            text: "定下 2026 年内完成的目标，11 月如期做完：迁移约 49.8 万用户，清理约 240 万条孤儿记录，一个不漏。",
+            lead: "收尾 Auth0 迁移",
+            text: "定下 2026 年内完成的目标，11 月如期做完：迁移约 49.8 万用户，清理孤儿记录，每个在用的用户都核对了一遍。",
           },
           {
             lead: "多区域数据驻留",
@@ -119,8 +119,8 @@ export const zh: Content = {
             text: "用 Claude Code + MCP 搭建：值班时帮我起草回复的助手，以及每周巡检幽灵用户和 SCIM 配置错误。",
           },
           {
-            lead: "50+ 升级工单 · 240+ 次 Code Review",
-            text: "横跨 30 个仓库，还写了支持团队和客户都在用的配置指南和 FAQ。",
+            lead: "升级工单、Code Review 和文档",
+            text: "处理了 50 多个升级工单，在团队的各个仓库做 Code Review，还写了支持团队和客户都在用的配置指南和 FAQ。",
           },
         ],
         stack: ["Scala", "Tapir", "Pekko HTTP", "Auth0", "SCIM 2.0", "Kafka", "AWS", "Kubernetes", "Terraform", "Datadog"],
@@ -178,7 +178,7 @@ export const zh: Content = {
         <Nb>我学到的东西。</Nb>
       </>
     ),
-    intro: "四篇短文和一次技术分享，都来自我在 Nitro 的工作。",
+    intro: "在 Nitro 工作中写下的文章和做过的分享。",
     read: "阅读",
     back: "返回",
     minutes: (n) => `约 ${n} 分钟`,

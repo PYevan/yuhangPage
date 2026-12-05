@@ -1,7 +1,9 @@
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Copy, CornerDownLeft, Download, Hash, Languages, Mail, Moon, Search } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { profile, toggleLang, useContent } from "../content";
+import { useInert } from "../hooks/useInert";
 import { toggleTheme } from "../hooks/useTheme";
 import { useCopyEmail } from "./Contact";
 import { LinkedInIcon } from "./ui/BrandIcons";
@@ -25,7 +27,19 @@ export function CommandPalette({ open, onClose }: Props) {
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const listRef = useRef<HTMLUListElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const returnTo = useRef<HTMLElement | null>(null);
   const { copy } = useCopyEmail();
+
+  // Called before the focus effect below, so on close the page is usable again before focus returns to it.
+  useInert(open);
+  // Remember what had focus, move it into the search box, and give it back on close.
+  useLayoutEffect(() => {
+    if (!open) return;
+    returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    inputRef.current?.focus();
+    return () => returnTo.current?.focus();
+  }, [open]);
 
   const actions = useMemo<Action[]>(() => {
     const openTab = (url: string) => () => window.open(url, "_blank", "noopener,noreferrer");
@@ -91,7 +105,7 @@ export function CommandPalette({ open, onClose }: Props) {
 
   let lastGroup: Group | null = null;
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[14vh]">
@@ -116,7 +130,7 @@ export function CommandPalette({ open, onClose }: Props) {
             <div className="flex items-center gap-3 border-b border-line px-4">
               <Search className="size-4 text-subtle" />
               <input
-                autoFocus
+                ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={palette.placeholder}
@@ -171,6 +185,7 @@ export function CommandPalette({ open, onClose }: Props) {
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

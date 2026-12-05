@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { flushSync } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { useContent, type Block, type Post } from "../content";
 import { POST_META } from "../content/posts";
+import { useInert } from "../hooks/useInert";
 import { useSlideView } from "./SlideView";
 import { Reveal } from "./ui/Reveal";
 import { Section } from "./ui/Section";
@@ -165,6 +166,7 @@ function Reader() {
   const shown = useRef(slug);
   const page = useRef<HTMLDivElement>(null);
   const post = writing.posts.find((p) => p.slug === slug);
+  useInert(!!post);
 
   useEffect(() => {
     let named: HTMLElement | null = null;
@@ -182,7 +184,10 @@ function Reader() {
       shown.current = next;
       const render = () => {
         flushSync(() => setSlug(next));
-        if (prev && !next) revealCard(prev);
+        if (prev && !next) {
+          cardFor(prev)?.querySelector("a")?.focus({ preventScroll: true });
+          revealCard(prev);
+        }
       };
       if (!morph) return render();
 
@@ -282,7 +287,7 @@ function Reader() {
   ) : null;
 
   // With View Transitions the browser animates the change; otherwise fade the page in and out.
-  return morph ? view : <AnimatePresence>{view}</AnimatePresence>;
+  return createPortal(morph ? view : <AnimatePresence>{view}</AnimatePresence>, document.body);
 }
 
 function BlockView({ block }: { block: Block }) {

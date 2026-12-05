@@ -3,8 +3,7 @@ import { CountUp } from "./ui/CountUp";
 import { Reveal } from "./ui/Reveal";
 
 export function Stats() {
-  const { stats, skills, skillsTicker } = useContent();
-  const allSkills = skills.flatMap((s) => s.items);
+  const { stats } = useContent();
 
   return (
     <div className="relative border-y border-line bg-card">
@@ -27,18 +26,6 @@ export function Stats() {
           </Reveal>
         ))}
       </dl>
-
-      {/* Skills ticker */}
-      <div className="marquee-wrap relative overflow-hidden border-t border-line py-4 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-        <ul className="marquee flex w-max gap-10 font-mono text-sm text-subtle" aria-label={skillsTicker}>
-          {[...allSkills, ...allSkills].map((s, i) => (
-            <li key={i} aria-hidden={i >= allSkills.length} className="flex items-center gap-10 whitespace-nowrap">
-              {s}
-              <span className="text-accent/60">✦</span>
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   );
 }

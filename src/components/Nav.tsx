@@ -108,7 +108,7 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
               <li key={item.id} className="relative">
                 <a
                   href={`#${item.id}`}
-                  aria-current={active === item.id ? "true" : undefined}
+                  aria-current={active === item.id ? "location" : undefined}
                   className={`relative block rounded-full px-4 py-1.5 text-sm transition-colors ${
                     active === item.id ? "text-fg" : "text-muted hover:text-fg"
                   }`}
@@ -163,7 +163,7 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    aria-current={active === item.id ? "true" : undefined}
+                    aria-current={active === item.id ? "location" : undefined}
                     onClick={() => setOpen(false)}
                     className={`block rounded-xl px-4 py-2.5 text-[15px] transition-colors ${
                       active === item.id ? "bg-fg/[0.07] text-fg" : "text-muted hover:bg-fg/5 hover:text-fg"

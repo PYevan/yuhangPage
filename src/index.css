@@ -24,7 +24,7 @@
   --subtle: #6e6e78;
   --card: rgb(0 0 0 / 0.025);
   --line: rgb(0 0 0 / 0.09);
-  --accent: #059669;
+  --accent: #047857;
   --accent-2: #0284c7;
   --accent-3: #7c3aed;
   --dot: 0 0 0;
@@ -69,13 +69,6 @@
 }
 
 @layer components {
-  .text-gradient {
-    background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
   /* Card with a soft light that follows the cursor (--mx/--my set from JS). */
   .spotlight {
     position: relative;
@@ -130,7 +123,7 @@
   }
 }
 
-/* Slow drifting blobs behind the hero. */
+/* A slow, faint wash of colour behind the hero. */
 @keyframes drift {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   33% { transform: translate3d(6%, -8%, 0) scale(1.08); }
@@ -139,16 +132,6 @@
 .aurora {
   animation: drift 22s ease-in-out infinite;
   will-change: transform;
-}
-
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-.marquee {
-  animation: marquee 40s linear infinite;
-}
-.marquee-wrap:hover .marquee {
-  animation-play-state: paused;
 }
 
 @keyframes blink {
@@ -189,7 +172,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .aurora, .marquee, .caret { animation: none; }
+  .aurora, .caret { animation: none; }
 }
 
 /* Chinese typography (unlayered so it wins over utilities): no tight tracking,

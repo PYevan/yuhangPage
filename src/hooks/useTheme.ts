@@ -15,6 +15,17 @@ export function useTheme(): Theme {
   return useSyncExternalStore(subscribe, read, () => "dark");
 }
 
+/** Same values as --bg in index.css. */
+const THEME_COLOR: Record<Theme, string> = { dark: "#08080b", light: "#fafaf9" };
+
+/** Point the browser's UI colour (mobile address bar) at the chosen theme. */
+function syncThemeColor(theme: Theme) {
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.setAttribute("content", THEME_COLOR[theme]);
+    meta.removeAttribute("media");
+  }
+}
+
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Switch theme; when supported, reveal the new theme as a circle growing from (x, y). */
@@ -22,6 +33,7 @@ export function toggleTheme(origin?: { x: number; y: number }) {
   const next: Theme = read() === "dark" ? "light" : "dark";
   const apply = () => {
     root.classList.toggle("dark", next === "dark");
+    syncThemeColor(next);
     try {
       localStorage.setItem("theme", next);
     } catch {

@@ -62,7 +62,6 @@ export const en: Content = {
     { value: 2.4, decimals: 1, prefix: "~", suffix: "M", label: "orphaned identity records cleaned up" },
     { value: 240, suffix: "+", label: "pull requests reviewed across 30 repositories" },
   ],
-  skillsTicker: "Technologies I work with",
   about: {
     eyebrow: "About",
     title: "A backend engineer who started in marketing.",
@@ -91,12 +90,12 @@ export const en: Content = {
           "Backend services for sign-in, SSO, user provisioning and multi-region accounts behind Nitro's PDF and e-signature products.",
         highlights: [
           {
-            lead: "SCIM provisioning to GA · 300+ customers",
+            lead: "Led SCIM provisioning",
             text: "Led it from design to general availability (Entra ID, Okta) in June 2026, then gave the tech talk to all of Engineering.",
           },
           {
-            lead: "Finished the Auth0 migration · 1.24M users checked",
-            text: "Set the 2026 deadline and met it in November: ~498K users moved, ~2.4M orphaned records removed, none left behind.",
+            lead: "Finished the Auth0 migration",
+            text: "Set the 2026 deadline and met it in November: ~498K users moved, orphaned records cleaned up, and every live user checked.",
           },
           {
             lead: "Multi-region data residency",
@@ -107,8 +106,8 @@ export const en: Content = {
             text: "Built with Claude Code and MCP: a support-rota assistant that drafts answers, and weekly audits for ghost users and SCIM setup errors.",
           },
           {
-            lead: "50+ escalations · 240+ code reviews",
-            text: "Across 30 repositories, plus the setup guides and Q&A that support and customers work from.",
+            lead: "Escalations, code review and guides",
+            text: "Handled 50+ escalations, reviewed pull requests across the team's repositories, and wrote the setup guides and Q&A that Support and customers work from.",
           },
         ],
         stack: ["Scala", "Tapir", "Pekko HTTP", "Auth0", "SCIM 2.0", "Kafka", "AWS", "Kubernetes", "Terraform", "Datadog"],
@@ -156,7 +155,7 @@ export const en: Content = {
   writing: {
     eyebrow: "Writing & talks",
     title: "What I learned building these systems.",
-    intro: "Four short articles and one tech talk, all from my work at Nitro.",
+    intro: "Articles and talks from my work at Nitro.",
     read: "Read",
     back: "Back",
     minutes: (n) => `${n} min read`,

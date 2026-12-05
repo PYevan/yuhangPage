@@ -9,12 +9,14 @@ Live at **https://yuhang.me**
 - [Vite](https://vite.dev) + [React 19](https://react.dev) + TypeScript (strict)
 - [Tailwind CSS v4](https://tailwindcss.com) with CSS-variable design tokens for light and dark themes
 - [Motion](https://motion.dev) for scroll reveals, counters and layout animation
-- Self-hosted Geist, Geist Mono and Instrument Serif fonts (no third-party requests)
+- Self-hosted Geist and Geist Mono fonts (no third-party requests)
 
 ## Features
 
 - Interactive dot-field hero (canvas) that reacts to the cursor and pauses when off-screen
-- A replayed agent session: accounts-bot explaining why an Okta SCIM deactivation was dropped
+- A replayed agent session: my support-rota agent picking up a new question, checking logs and the setup guide, and drafting a reply
+- Articles at `/writing/<slug>/`, each a real page with its own share image (`npm run og`) and structured data, plus `rss.xml` and `sitemap.xml` written at build time
+- Talk slides that open full size (images in `public/talks/`)
 - English and 中文: switch with the `中` / `EN` button or `⌘K`; the choice is remembered and shareable as `?lang=zh`
 - `⌘K` / `Ctrl+K` command menu for navigation and quick actions
 - Light and dark themes with a circular reveal (View Transitions API), saved per visitor
@@ -22,7 +24,7 @@ Live at **https://yuhang.me**
 
 ## Editing content
 
-Page text lives in [`src/content/en.tsx`](src/content/en.tsx) and [`src/content/zh.tsx`](src/content/zh.tsx), one file per language with the same shape (checked by the `Content` type in [`types.ts`](src/content/types.ts), so a missing translation fails the build). Email and links that don't change with language are in [`shared.ts`](src/content/shared.ts).
+Page text lives in [`src/content/en.tsx`](src/content/en.tsx) and [`src/content/zh.tsx`](src/content/zh.tsx), one file per language with the same shape (checked by the `Content` type in [`types.ts`](src/content/types.ts), so a missing translation fails the build). Email and links that don't change with language are in [`shared.ts`](src/content/shared.ts). Article slugs, dates and the English titles used for share tags and the RSS feed are in [`posts.ts`](src/content/posts.ts).
 
 ## Develop
 
