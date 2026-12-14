@@ -1,0 +1,2611 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CT5148 · Notes</title><style>*{box-sizing:border-box}body{margin:0 auto;max-width:820px;padding:20px 16px 60px;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC",sans-serif;color:#111}
+.top{font-size:14px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:8px}.top a{color:#111}
+h1{font-size:24px}h2{font-size:20px;border-bottom:1px solid #999;padding-bottom:3px;margin-top:36px}h3{font-size:17px;margin-top:24px}
+h2,h3{scroll-margin-top:12px}
+code{font-family:Menlo,Consolas,monospace;font-size:.86em;background:#f2f2f2;padding:0 3px;border-radius:3px}
+pre{background:#f5f5f5;border:1px solid #ddd;border-radius:5px;padding:10px 12px;overflow-x:auto;font:14px/1.45 Menlo,Consolas,monospace}
+pre code{background:none;padding:0;font-size:inherit}
+table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}th,td{border:1px solid #bbb;padding:4px 7px;text-align:left;vertical-align:top}th{background:#f0f0f0}
+blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid #888;background:#f8f8f8}
+.zh{color:#555;font-size:15px}hr{border:none;border-top:1px solid #ccc}</style></head><body><div class="top"><a href="./">← Exam practice</a></div><h1>CT5148 Programming and Tools for AI: Exam Notes</h1>
+<p>These notes cover everything examinable this year: lectures W0–W9, all exercises, the two 2026 practice quizzes, and five past papers with marking schemes. You do not need the lectures or the code. All code here has been run and checked.</p>
+<p>How to read:</p>
+<ul>
+<li>★ = asked often in past papers or this year's practice quizzes. Learn these first.</li>
+<li><strong>Exam</strong> = a past-paper question with a model answer. [1] marks one point in the marking scheme.</li>
+<li><strong>Trap</strong> = a common mistake.</li>
+<li>中文 = a short Chinese hint for a hard idea.</li>
+</ul>
+<p>Suggested plan (about 4 hours): chapters 0–4 (1.5 h), chapters 5–8 (1.5 h), mock paper in chapter 10 with the book closed (50 min), cheat sheet in chapter 11 (10 min, and again on the morning of the exam).</p>
+<hr />
+<h2 id="s0">0. The exam</h2>
+<h3 id="s0-1">0.1 Format</h3>
+<p>All three 2025/26 papers had the same format:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Questions</th>
+<th>Marks each</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multiple choice</td>
+<td>10</td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Short answer</td>
+<td>5</td>
+<td>2</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Longer answer / write an algorithm</td>
+<td>6</td>
+<td>5</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>2 hours, closed book, answer <strong>all</strong> questions. Older papers (2023/24, 2024/25) had 4 questions of 25 marks, so check the instructions on the day.</li>
+<li>You must get <strong>at least 40% in the exam (20/50)</strong> to pass the module. With 100% coursework, 40% in the exam gives 70% overall.</li>
+<li>You can write algorithms in Python, pseudocode or precise English, unless the question says "in Python".</li>
+<li>Time: about 10 min for the 1-mark questions, 20 min for the 2-mark questions, 75 min for the 5-mark questions, 10 min to check. Never leave a multiple-choice question blank.</li>
+</ul>
+<h3 id="s0-2">0.2 How marks are given</h3>
+<ul>
+<li>One mark per correct point. A 5-mark answer needs 4–5 clear points.</li>
+<li>A 2-mark question usually asks two things ("what is wrong" + "how to fix it"). Answer both.</li>
+<li>For complexity: define n ("Let n be the number of …"), give O(·), then give one reason.</li>
+<li>When you write an algorithm, name your data structures (set, dict, deque). The next part often asks about complexity.</li>
+</ul>
+<h3 id="s0-3">0.3 Not examinable</h3>
+<ul>
+<li>R (weeks 10–12).</li>
+<li><code>eval</code>/<code>exec</code>, finite state machines, grammars, program synthesis, evolutionary art, regular expressions, topological sort, MelodyGraph, sklearn feature engineering, feature selection and pipelines.</li>
+<li>Support code: all <code>main</code> and <code>argparse</code> functions; W04/E06 <code>time_in</code>, <code>columns</code>, <code>row</code>; W06/E01 <code>PriorityQueue</code>; W08/E01 <code>load</code>; <code>plot_gray</code>; <code>prep_data</code>.</li>
+<li>W09/E01: only our <strong>KNN class</strong>, <code>itertools.product</code>, <code>cross_val_score</code> and <code>train_test_split</code> are examinable.</li>
+<li>Slides marked "not examinable": <code>read_key</code>, <code>pathlib</code> file locations, decorator syntax details, heap internals, Dijkstra's O((V+E) log V), A*, Hirschberg, timing code.</li>
+<li>W09: pandas, sklearn and matplotlib functions are not examinable <strong>as code</strong>, but the <strong>concepts</strong> are.</li>
+</ul>
+<h3 id="s0-4">0.4 What comes up most (5 past papers)</h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Papers</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memoisation bugs (list argument; cache created inside the function)</td>
+<td>5/5</td>
+<td>6.3</td>
+</tr>
+<tr>
+<td>Vectorisation: faster? same complexity? less memory?</td>
+<td>5/5</td>
+<td>7.6</td>
+</tr>
+<tr>
+<td>Tree traversal (pre/post-order, depth, ancestors, <code>yield from</code>)</td>
+<td>5/5</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>sklearn usage (constructor, fit before predict, <code>score</code>, mixin)</td>
+<td>4/5</td>
+<td>8.3</td>
+</tr>
+<tr>
+<td>Complexity of loops</td>
+<td>4/5</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>Duck typing and dunder methods</td>
+<td>4/5</td>
+<td>4.4, 4.6</td>
+</tr>
+<tr>
+<td>Generators</td>
+<td>4/5</td>
+<td>3.4</td>
+</tr>
+<tr>
+<td>BFS (word ladder, knight)</td>
+<td>3/5</td>
+<td>5.2–5.3</td>
+</tr>
+<tr>
+<td>Broadcasting (shapes; write the check)</td>
+<td>3/5 (every 2025/26 paper)</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>Inheritance and <code>super()</code></td>
+<td>3/5</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td>Why dict lookup is O(1) (5 marks)</td>
+<td>both 2025/26 papers</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>Generative AI opinion question</td>
+<td>2/5</td>
+<td>9.1</td>
+</tr>
+</tbody>
+</table>
+<p>This year the lectures were rewritten (Newton, Caesar, oracle, bicycle, SimpleDict, river crossing, edit distance, DTW, images, penguins). The 2026 practice quizzes test this new content, so every quiz question is included below.</p>
+<hr />
+<h2 id="s1">1. Python basics (W1)</h2>
+<h3 id="s1-1">1.1 Newton's method and floats</h3>
+<p>Idea: if a guess g for √x is too small, then x/g is too big. The answer is between them, so take the average and repeat.</p>
+<pre><code class="language-python">def newton_sqrt(x, tol=1e-10):
+    if x &lt; 0:
+        raise ValueError(f&quot;Square root undefined for input {x}&quot;)
+    if x == 0:
+        return 0.0
+    g = float(x)
+    while True:
+        g = (g + x / g) / 2          # average the two guesses
+        if abs(g * g - x) &lt; tol:     # &quot;close enough&quot;, never ==
+            break
+    return g                         # outside the loop
+</code></pre>
+<p><strong>Quiz:</strong> Why stop at <code>abs(x * x - 2) &lt; 1e-9</code> and not at <code>x * x == 2</code>?</p>
+<blockquote>
+<p>A float only approximates a real number, and √2 cannot be stored exactly, so <code>x * x</code> may never equal 2 and the loop would never stop. With floats we test "close enough" with a tolerance. (<code>0.1 + 0.2 == 0.3</code> is False.)</p>
+</blockquote>
+<ul>
+<li>Absolute error: <code>abs(g*g - x) &lt; tol</code>. Relative error: divide by <code>abs(x)</code>; better for very large or very small numbers (<code>math.isclose</code> uses it).</li>
+<li>Many iterative algorithms have three parts: <strong>a starting point, a transformation, a stopping test</strong>. We can write that shape once and pass the parts in as functions:</li>
+</ul>
+<pre><code class="language-python">def iterate(x, transform, done):
+    while not done(x):
+        x = transform(x)
+    return x
+</code></pre>
+<ul>
+<li>Exercises used the same shape: cube root <code>g → (2*g + x/(g*g)) / 3</code>; gcd <code>(a, b) → (b, a % b)</code> until b is 0; hailstone <code>n → n // 2 if n % 2 == 0 else 3 * n + 1</code> until n is 1.</li>
+</ul>
+<h3 id="s1-2">1.2 Caesar cipher</h3>
+<p>Shift each letter k places, wrapping round with <code>%</code>.</p>
+<pre><code class="language-python">ALPHABET = &quot;abcdefghijklmnopqrstuvwxyz&quot;
+
+def caesar(s, k):
+    out = []
+    for c in s:
+        if c in ALPHABET:
+            out.append(ALPHABET[(ALPHABET.index(c) + k) % 26])
+        else:
+            out.append(c)            # spaces and punctuation stay
+    return &quot;&quot;.join(out)              # str is immutable: build a list, then join
+</code></pre>
+<ul>
+<li>Faster idea: shift the alphabet once, <code>ALPHABET[k:] + ALPHABET[:k]</code>, then just look letters up.</li>
+<li>To break it: try all 26 shifts (<code>caesar(s, -k)</code>), score each one by counting e, t, a, o, i, n, and pick the best.</li>
+<li><strong>Trap:</strong> on a short message ("khoor zruog") the score is mostly noise and it picks the wrong text. More text, or a better model (real letter frequencies, common words), fixes it.</li>
+<li>Rotate a sequence: <code>k = k % len(s); return s[k:] + s[:k]</code> (handle the empty string first).</li>
+</ul>
+<h3 id="s1-3">1.3 Names, mutability, <code>==</code> and <code>is</code> ★</h3>
+<p>A variable is a label on an object. <code>y = x</code> does not copy; both names point to the same object.</p>
+<pre><code class="language-python">x = [1, 2, 3]; y = x; y.append(4); len(x)    # 4    (2025/26 Q2)
+x = {&quot;a&quot;: 1};  y = x; y[&quot;b&quot;] = 2;  len(x)    # 2    (Autumn Q6)
+a = [1, 2]; b = a[:]; b.append(3); len(a)    # 2    a[:], list(a), a.copy() make a copy
+</code></pre>
+<p><code>==</code> compares <strong>values</strong>; <code>is</code> asks "is it the same object?"</p>
+<pre><code class="language-python">x = [1, 2]; y = [1, 2]; z = x
+x == y and x is z        # True   &lt;- 2025/26 Q3, answer A
+x is y                   # False  (equal values, different objects)
+</code></pre>
+<ul>
+<li>Mutable: list, dict, set, your own objects. Immutable: int, float, str, bool, tuple, frozenset, None.</li>
+</ul>
+<p class="zh">中文：变量只是贴在对象上的标签，<code>y = x</code> 不复制。<code>==</code> 比值，<code>is</code> 比是不是同一个对象。</p>
+<h3 id="s1-4">1.4 Quick-fire expressions ★</h3>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Result</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int("5.0")</code></td>
+<td><strong>ValueError</strong> (Sample Q1)</td>
+<td><code>int()</code> only accepts whole-number text</td>
+</tr>
+<tr>
+<td><code>"".join(["a", "b", "c"])</code></td>
+<td><code>'abc'</code> (Sample Q2)</td>
+<td>join strings with <code>""</code> between</td>
+</tr>
+<tr>
+<td><code>"-".join([1, 2])</code></td>
+<td>TypeError</td>
+<td>join needs strings</td>
+</tr>
+<tr>
+<td><code>"a,b,,c".split(",")</code></td>
+<td><code>['a', 'b', '', 'c']</code> (Autumn Q1)</td>
+<td>the empty field is kept</td>
+</tr>
+<tr>
+<td><code>" a  b ".split()</code></td>
+<td><code>['a', 'b']</code></td>
+<td>no argument: split on any whitespace</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3] + 4</code></td>
+<td><strong>TypeError</strong> (Sample Q7)</td>
+<td>list + list only</td>
+</tr>
+<tr>
+<td><code>"abc" * 3</code></td>
+<td><code>'abcabcabc'</code></td>
+<td>repetition</td>
+</tr>
+<tr>
+<td><code>(3)</code> / <code>(3,)</code></td>
+<td>int / tuple</td>
+<td>the comma makes a tuple</td>
+</tr>
+<tr>
+<td><code>{}</code> / <code>{1, 2, 3}</code> / <code>{1: 2}</code></td>
+<td>dict / <strong>set</strong> (Autumn Q10) / dict</td>
+<td>empty set is <code>set()</code></td>
+</tr>
+<tr>
+<td><code>-7 // 2</code>, <code>-7 % 2</code></td>
+<td><code>-4</code>, <code>1</code></td>
+<td><code>//</code> rounds down</td>
+</tr>
+<tr>
+<td><code>10 / 2</code>, <code>7 // 2</code></td>
+<td><code>5.0</code>, <code>3</code></td>
+<td><code>/</code> always gives a float</td>
+</tr>
+<tr>
+<td><code>0 or "x"</code>, <code>"x" and "y"</code></td>
+<td><code>'x'</code>, <code>'y'</code></td>
+<td>returns the operand that decides</td>
+</tr>
+<tr>
+<td><code>bool("0")</code>, <code>bool([0])</code></td>
+<td>True, True</td>
+<td>non-empty is true</td>
+</tr>
+<tr>
+<td>falsy values</td>
+<td><code>0, 0.0, "", [], {}, set(), None, False</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>float("nan") == float("nan")</code></td>
+<td>False</td>
+<td>NaN equals nothing, not even itself</td>
+</tr>
+<tr>
+<td><code>f"{13 / 29:.0%}"</code></td>
+<td><code>'45%'</code></td>
+<td>f-string format after the colon</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s1-5">1.5 Indexing and slicing ★</h3>
+<ul>
+<li><code>s[2:5]</code> = items 2, 3, 4. <code>s[-1]</code> = last. <code>s[-3:]</code> = last three. <code>s[::-1]</code> = reversed.</li>
+<li><strong>Slicing is forgiving, indexing is strict</strong>: <code>"f"[-2:]</code> is <code>'f'</code>, <code>"abc"[10:20]</code> is <code>''</code>, but <code>""[-1]</code> raises IndexError.</li>
+<li>A slice of a list or string is a <strong>new object</strong>. (A NumPy slice is a view; see 7.2.)</li>
+<li>Nested data: read from left to right, one step at a time.</li>
+</ul>
+<pre><code class="language-python">x = [{'a': [6, [5, 1], [[2]]]}, {'a': [7, [5, 1], [[3]]]},
+     {'a': [8, [5, 1], [[4]]]}, {'a': [9, [5, 1], [[5]]]}]
+x['a']                # TypeError: a list needs an integer index
+x[2][2]               # KeyError: x[2] is a dict with no key 2
+x[2]['a'][2][0][0]    # 4, the correct expression
+</code></pre>
+<p><strong>Exam (2025/26 Q1):</strong> which of <code>x['a'][2][0][0]</code>, <code>x['a'][2][0]</code>, <code>x[2][2][0][0]</code> gives 4? → <strong>D, none of the above.</strong></p>
+<p><strong>Exam (2024/25 Q1a):</strong> <code>x = [{'a': 1, 'b': 2}, {'a': 11, 'b': 12}, {'c': 100}]</code>, get 100 → <strong><code>x[2]['c']</code></strong>.</p>
+<h3 id="s1-6">1.6 Lists, tuples and sorting</h3>
+<ul>
+<li>list: items of the same kind, any number. tuple: positions mean different things, e.g. <code>(k, text)</code>; immutable; can be a dict key. Unpack with <code>for k, text in pairs:</code>.</li>
+<li><code>append(x)</code> adds one item; <code>extend(other)</code> adds all items of another list.</li>
+<li><code>xs.sort()</code> sorts <strong>in place and returns None</strong>. <code>sorted(xs)</code> returns a <strong>new</strong> list and works on any iterable.</li>
+<li><strong>Trap:</strong> <code>xs = xs.sort()</code> makes <code>xs</code> None. In-place methods (<code>append</code>, <code>extend</code>, <code>update</code>, <code>sort</code>) all return None.</li>
+<li><code>key=</code> is a function applied to <strong>each item</strong>:<ul>
+<li><code>sorted(["banana", "fig", "apple"], key=len)</code> → <code>['fig', 'apple', 'banana']</code> (Autumn Q3).</li>
+<li><code>max(xs, key=f)</code> returns the <strong>item</strong>, not <code>f(item)</code>. On ties it returns the first one; <code>sorted</code> is stable.</li>
+<li><strong>Exam (Sample Q6):</strong> the key in <code>max</code> → <strong>transforms each element before finding the largest, i.e. key(element).</strong></li>
+</ul>
+</li>
+<li><code>lambda p: p["mass"]</code> is a small unnamed function, the same as <code>def get_mass(p): return p["mass"]</code>.</li>
+<li><code>zip(a, b)</code> walks two sequences together and <strong>stops at the shorter one</strong>.</li>
+<li><strong>Exam (Sample Q10):</strong> which list functions contain a loop? → <strong>sum, min, index</strong>. Not <code>len</code>: a list stores its length, so <code>len</code> is O(1).</li>
+</ul>
+<h3 id="s1-7">1.7 Comprehensions and conditional expressions</h3>
+<pre><code class="language-python">L = [1, 2, 3, 4]
+[x**2 for x in L]        # list comprehension       [1, 4, 9, 16]
+{x**2 for x in L}        # set comprehension        {1, 4, 9, 16}
+{x: x**2 for x in L}     # dict comprehension       {1: 1, 2: 4, 3: 9, 4: 16}
+sum(x**2 for x in L)     # generator expression     30 (no list is built)
+</code></pre>
+<ul>
+<li>A comprehension is "an inside-out for loop". <code>sum(...)</code> hides the accumulator pattern (start at 0, add each item).</li>
+<li>Invert a dict: <code>{v: k for k, v in d.items()}</code>. <strong>Trap:</strong> repeated values lose data; <code>{"a": 1, "b": 1}</code> becomes <code>{1: 'b'}</code>. To keep all, use <code>defaultdict(list)</code> and <code>r[v].append(k)</code>.</li>
+<li><code>A if C else B</code> is an <strong>expression</strong> (it has a value). A normal <code>if</code> is a statement.</li>
+</ul>
+<h3 id="s1-8">1.8 Functions</h3>
+<ul>
+<li><code>def f(x, tol=1e-10)</code>: <code>tol</code> has a default value. Functions usually <code>return</code> a value instead of printing it. Use <code>raise ValueError(...)</code> instead of returning a wrong answer.</li>
+<li>Functions are values: you can pass them as arguments (<code>key</code>, <code>keep</code>, <code>transform</code>). Pass <code>everything</code>, not <code>everything()</code>.</li>
+<li>A function defined inside another function can see the outer variables. This is a <strong>closure</strong> (used by <code>@cache</code>, see 6.3).</li>
+<li>To assign to a global variable inside a function, declare <code>global name</code> first.</li>
+</ul>
+<h3 id="s1-9">1.9 Files, <code>with</code>, JSON</h3>
+<pre><code class="language-python">with open(path, &quot;w&quot;) as f:      # &quot;w&quot; empties the file, &quot;a&quot; appends, &quot;r&quot; reads
+    for ngram in sorted(counts):
+        f.write(f&quot;{ngram} {counts[ngram]}\n&quot;)   # write() adds no newline
+
+with open(path) as f:
+    for line in f:              # one line at a time, with &quot;\n&quot;
+        ngram, n = line.split() # split() also removes &quot;\n&quot;
+        counts[ngram] = int(n)  # everything read from a file is a str
+</code></pre>
+<ul>
+<li><strong>Why <code>with</code>:</strong> it closes the file when the block ends, even after an exception. Otherwise the file may stay open and buffered data may not reach the disk.</li>
+<li>Test save/load with a <strong>round trip</strong>: save, load, check it is equal.</li>
+<li><code>json.load(f)</code> reads dicts and lists; <code>json.dump(obj, f)</code> writes them. Keeping the bill of materials in a file means a new bicycle needs no code change.</li>
+<li>Saving the <strong>data</strong> is better than saving the model: you can rebuild any model from the data, but you cannot get the data back from a model.</li>
+</ul>
+<h3 id="s1-10">1.10 Doctests, exceptions, indentation</h3>
+<pre><code class="language-python">def palindrome(s):
+    &quot;&quot;&quot;Return True if s reads the same forwards and backwards.
+
+    &gt;&gt;&gt; palindrome('abcba')
+    True
+    &gt;&gt;&gt; palindrome('abcd')
+    False
+    &gt;&gt;&gt; palindrome(11100111)
+    Traceback (most recent call last):
+        ...
+    ValueError: Not an iterable type
+    &quot;&quot;&quot;
+</code></pre>
+<ul>
+<li>Doctests go <strong>in the docstring</strong>, right under <code>def</code>. <code>&gt;&gt;&gt;</code> is the call; the next line is the expected output.</li>
+<li>Run <code>python -m doctest file.py</code>. <strong>No output means all tests passed.</strong></li>
+<li>To test a generator, wrap it in <code>list()</code>. For results with no fixed order (sets), use <code>sorted()</code>.</li>
+<li><code>if __name__ == "__main__":</code> runs only when the file is run directly, not when it is imported.</li>
+</ul>
+<p><strong>Exam (2023/24 Q1a, 5 marks):</strong> why does <code>palindrome(12321)</code> fail? Explain with duck typing, and make it raise a helpful exception.</p>
+<blockquote>
+<p>The function calls <code>len(s)</code>, <code>s[0]</code> and <code>s[1:-1]</code>, and an int supports none of these [1]. Python does not check the type first; it looks for <code>__len__</code> / <code>__getitem__</code> when they are needed, finds nothing, and raises TypeError. That is duck typing [1]. Fix: catch the error with try/except [1, 1] and raise a ValueError with a message [1]:</p>
+</blockquote>
+<pre><code class="language-python">def palindrome(s):
+    try:
+        if len(s) &lt;= 1:
+            return True
+        elif s[0] != s[-1]:
+            return False
+        else:
+            return palindrome(s[1:-1])
+    except TypeError:
+        raise ValueError(&quot;Not an iterable type&quot;)
+</code></pre>
+<p><strong>Exam (2023/24 Q1b):</strong> write three doctests (True, False, ValueError) and say where they go → see the docstring above; <strong>inside the function's docstring.</strong></p>
+<p><strong>Exam (Sample Q13, Autumn Q14, 2 marks):</strong> add back the lost indentation.</p>
+<pre><code class="language-python">def int_sqrt(x):
+    &quot;&quot;&quot;Approximate integer square root&quot;&quot;&quot;
+    if x &lt; 0:
+        raise ValueError(&quot;Bad input&quot;)
+    else:
+        guess = 0
+        while (guess + 1) ** 2 &lt;= x:
+            guess += 1
+        return guess            # after the loop, NOT inside it
+</code></pre>
+<p>If <code>return</code> is inside the loop, <code>int_sqrt(10)</code> returns 1 instead of 3. In Python, indentation is structure: a colon opens a block.</p>
+<hr />
+<h2 id="s2">2. Dicts and the oracle (W2)</h2>
+<h3 id="s2-1">2.1 The problem and the model</h3>
+<p>You press f or d as randomly as you can; the computer guesses each key before you press it. People are not random (they avoid long runs and fall into rhythms like fdfd), so a simple model beats 50%.</p>
+<ul>
+<li>An <strong>n-gram</strong> is n symbols in a row = (n−1 symbols of context, 1 outcome). "fdf" means "after fd came f".</li>
+<li>The model is a pair of functions, <code>predict</code> and <code>update</code>:</li>
+</ul>
+<pre><code class="language-python">import random
+from collections import Counter
+K = 4                                    # context length; n = K + 1
+
+def predict(counts, history):
+    context = history[-K:]               # the last K keys
+    f = counts[context + &quot;f&quot;]            # Counter: a missing key reads as 0
+    d = counts[context + &quot;d&quot;]
+    if f &gt; d:
+        return &quot;f&quot;
+    elif d &gt; f:
+        return &quot;d&quot;
+    else:
+        return random.choice(&quot;fd&quot;)       # a tie: guess
+
+def update(counts, history, key):
+    if len(history) &lt; K:                 # no full context yet
+        return
+    counts[history[-K:] + key] += 1      # learning = counting
+</code></pre>
+<ul>
+<li>Order in each round: predict (before seeing the key) → read the key → score → update (with the old history) → add the key to history.</li>
+<li>Why two functions: we can swap models without changing the game, run the model on a saved file, and doctest it.</li>
+<li>Terms: <strong>K is a hyperparameter</strong> (we choose it); <strong>the counts are the model parameters</strong> (learned from data); it is an <strong>online model</strong> (it predicts from the first key and learns from every key).</li>
+<li>Choosing n: too small and the context is too simple; too large and each context is seen too rarely. More data allows a larger n.</li>
+</ul>
+<p class="zh">中文：模型就是 predict（猜）+ update（计数）。K 是我们选的超参数，计数是从数据学到的参数。</p>
+<ul>
+<li>Baseline: random guessing scores about 50%. For a truly random sequence, the "switch rate" (key differs from the previous one) is about 0.5; people score well above 0.5.</li>
+</ul>
+<p><strong>Replay experiment (W2 E09):</strong> playing takes minutes, replaying a saved session takes milliseconds, so we can compare every n on the same keys.</p>
+<pre><code class="language-python">def accuracy(history):
+    counts, correct = Counter(), 0
+    for i in range(len(history)):
+        guess = predict(counts, history[:i])       # predict from the past only
+        if guess == history[i]:
+            correct += 1
+        update(counts, history[:i], history[i])    # then learn the real key
+    return correct / len(history) if history else 0.0
+</code></pre>
+<p>The model only uses the past, so every key is unseen data and the test is fair. (In E09, ties always predict "f" so the same input always gives the same score.)</p>
+<h3 id="s2-2">2.2 dict essentials ★</h3>
+<ul>
+<li><code>d[k]</code> reads (missing key → <strong>KeyError</strong>); <code>d[k] = v</code> writes; <code>k in d</code> checks <strong>keys only</strong>; <code>for k, v in d.items()</code>.</li>
+<li><code>d.get(k, default)</code> reads without crashing.</li>
+<li><strong>Counter</strong>: a missing key reads as 0 (and is not added). <code>Counter(xs)</code> counts items; <code>most_common(n)</code> gives the top n.</li>
+<li><strong>defaultdict(int)</strong>: a missing key is created with <code>int()</code> = 0. <strong>defaultdict(list)</strong> is for collecting (grouping).</li>
+</ul>
+<pre><code class="language-python">c = Counter(&quot;banana&quot;)
+c[&quot;a&quot;], c[&quot;z&quot;]                      # (3, 0)
+
+from collections import defaultdict
+g = defaultdict(list)
+for w in [&quot;apple&quot;, &quot;avocado&quot;, &quot;banana&quot;]:
+    g[w[0]].append(w)               # {'a': ['apple', 'avocado'], 'b': ['banana']}
+</code></pre>
+<p><strong>Quiz:</strong> <code>c = Counter("banana")</code>: <code>c["a"]</code>, <code>c["z"]</code>, and <code>c["z"]</code> for a plain dict?</p>
+<blockquote>
+<p>3 and 0, because a Counter treats a missing key as zero. A plain dict raises KeyError; <code>d.get("z", 0)</code> returns 0.</p>
+</blockquote>
+<p><strong>Exam (Sample Q9):</strong> a defaultdict with default 0 → <strong><code>defaultdict(lambda: 0)</code></strong>. (<code>defaultdict(int)</code> also works. <code>defaultdict(0)</code> is wrong: the argument must be a function.)</p>
+<p><strong>Trap (common 2-mark bug):</strong> <code>counts = {}</code> then <code>counts[w] += 1</code> raises KeyError, because <code>+=</code> reads the old value first. Fix: <code>counts[w] = counts.get(w, 0) + 1</code>, or use <code>Counter</code>.</p>
+<hr />
+<h2 id="s3">3. Recursion, trees and generators (W3)</h2>
+<h3 id="s3-1">3.1 The data: a tree of nested dicts</h3>
+<p>A bill of materials (BOM): a bicycle is made of parts, which are made of parts.</p>
+<pre><code class="language-python">bicycle = {&quot;name&quot;: &quot;bicycle&quot;, &quot;qty&quot;: 1, &quot;children&quot;: [
+    {&quot;name&quot;: &quot;wheel&quot;, &quot;qty&quot;: 2, &quot;children&quot;: [
+        {&quot;name&quot;: &quot;rim&quot;,   &quot;qty&quot;: 1,  &quot;material&quot;: &quot;aluminium&quot;, &quot;mass&quot;: 380},
+        {&quot;name&quot;: &quot;spoke&quot;, &quot;qty&quot;: 32, &quot;material&quot;: &quot;steel&quot;,     &quot;mass&quot;: 5},
+        {&quot;name&quot;: &quot;hub&quot;,   &quot;qty&quot;: 1,  &quot;material&quot;: &quot;steel&quot;,     &quot;mass&quot;: 200},
+        {&quot;name&quot;: &quot;tyre&quot;,  &quot;qty&quot;: 1,  &quot;material&quot;: &quot;rubber&quot;,    &quot;mass&quot;: 320}]},
+    {&quot;name&quot;: &quot;frame&quot;,     &quot;qty&quot;: 1, &quot;material&quot;: &quot;steel&quot;,     &quot;mass&quot;: 2200},
+    {&quot;name&quot;: &quot;handlebar&quot;, &quot;qty&quot;: 1, &quot;material&quot;: &quot;aluminium&quot;, &quot;mass&quot;: 300},
+    {&quot;name&quot;: &quot;saddle&quot;,    &quot;qty&quot;: 1, &quot;material&quot;: &quot;plastic&quot;,   &quot;mass&quot;: 260},
+    {&quot;name&quot;: &quot;chain&quot;,     &quot;qty&quot;: 1, &quot;material&quot;: &quot;steel&quot;,     &quot;mass&quot;: 300}]}
+</code></pre>
+<p>A leaf (a part we buy) has <code>mass</code>. An inner node (a part we build) has <code>children</code>.</p>
+<h3 id="s3-2">3.2 Recursion ★</h3>
+<p>The shape of the code matches the shape of the data. There are always two cases:</p>
+<ul>
+<li><strong>Base case</strong>: no recursive call (here: a leaf).</li>
+<li><strong>Recursive case</strong>: calls itself on a <strong>smaller</strong> input (here: each child), so it moves towards the base case.</li>
+</ul>
+<pre><code class="language-python">def unit_mass(node, keep=lambda n: True):
+    if &quot;mass&quot; in node:                                    # base case: a part we buy
+        return node[&quot;mass&quot;] if keep(node) else 0
+    return sum(c[&quot;qty&quot;] * unit_mass(c, keep)              # recursive case
+               for c in node[&quot;children&quot;])
+
+unit_mass(bicycle)                                        # 5180
+unit_mass(bicycle, keep=lambda n: n[&quot;material&quot;] == &quot;steel&quot;)   # 3220
+unit_mass(bicycle[&quot;children&quot;][0])                         # 1060 (one wheel)
+</code></pre>
+<ul>
+<li>Do not trace the whole recursion in your head. Check two things: is the base case right for a leaf? Is the recursive case right for an inner node?</li>
+<li><code>qty</code> is applied at the <strong>parent</strong> level, so <code>unit_mass(wheel)</code> is the mass of one wheel.</li>
+</ul>
+<p class="zh">中文：递归只有两种情况：base case（叶子，不再递归）和 recursive case（对更小的输入调用自己）。</p>
+<p><strong>Trap: two classic bugs</strong></p>
+<ol>
+<li><strong>No base case.</strong> The recursion reaches a spoke and reads <code>node["children"]</code> → <code>KeyError</code>. Or it never stops → <code>RecursionError</code>.</li>
+<li><strong>Forgetting <code>qty</code>.</strong> You get 3965, which looks plausible. That is why we write doctests.</li>
+</ol>
+<p><strong>Quiz:</strong> <code>def f(n): return n * f(n - 1)</code>. What happens with <code>f(3)</code>, and how do we fix it?</p>
+<blockquote>
+<p>With no base case the calls never stop, so Python raises RecursionError. Fix: add <code>if n == 0: return 1</code> before the recursive call.</p>
+</blockquote>
+<p>Same pattern, different questions (exercises):</p>
+<pre><code class="language-python">def count_parts(node):          # physical parts: 74 for the bicycle
+    if &quot;children&quot; not in node:
+        return 1
+    return sum(c[&quot;qty&quot;] * count_parts(c) for c in node[&quot;children&quot;])
+
+def deepest(node):              # a leaf has depth 0; the bicycle has depth 2
+    if &quot;children&quot; not in node:
+        return 0
+    return 1 + max(deepest(c) for c in node[&quot;children&quot;])
+</code></pre>
+<ul>
+<li>Nested lists work the same way: <code>nested_sum([1, [2, 3], [4, [5]]]) == 15</code>. If an item is a list (<code>isinstance(item, list)</code>), recurse; otherwise add it.</li>
+<li>Group parts by material with <code>defaultdict(list)</code>: steel → <code>['spoke', 'hub', 'frame', 'chain']</code>.</li>
+</ul>
+<h3 id="s3-3">3.3 Generators and laziness ★</h3>
+<pre><code class="language-python">def parts(node):                         # yields every leaf, one at a time
+    if &quot;children&quot; not in node:
+        yield node
+    else:
+        for c in node[&quot;children&quot;]:
+            yield from parts(c)          # = for p in parts(c): yield p
+</code></pre>
+<ul>
+<li>Any function containing <code>yield</code> is a <strong>generator function</strong>. Calling it runs <strong>nothing</strong>; it returns a generator. Each <code>next()</code> runs to the next <code>yield</code> and pauses. A <code>for</code> loop calls <code>next</code> for you.</li>
+<li><strong>Lazy</strong>: it only computes what you ask for. Searching for the first steel part stops at the spoke; the rest is never visited.</li>
+<li>A generator has <strong>no <code>len()</code> and no indexing</strong> (TypeError). Use <code>list(gen)</code> if you need them.</li>
+<li>A generator is <strong>used up</strong> after one pass: a second <code>list(ps)</code> gives <code>[]</code>.</li>
+<li><code>Counter</code>, <code>sorted</code>, <code>max</code>, <code>sum</code> and <code>for</code> accept any iterable, list or generator.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>list</th>
+<th>generator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>when work happens</td>
+<td>all at once</td>
+<td>one item at a time</td>
+</tr>
+<tr>
+<td>memory</td>
+<td>all n items</td>
+<td>one item</td>
+</tr>
+<tr>
+<td>stop early</td>
+<td>work wasted</td>
+<td>nothing wasted</td>
+</tr>
+<tr>
+<td><code>len</code>, indexing</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>iterate twice</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p class="zh">中文：生成器是"惰性"的：要一个算一个，省内存、可以提前停，但不能 len、不能索引、只能用一次。</p>
+<p><strong>Quiz:</strong> <code>g = (x * x for x in range(5))</code>; <code>next(g)</code>, <code>next(g)</code>, then <code>sum(g)</code>?</p>
+<blockquote>
+<p>0, then 1, then <strong>29</strong>. The two <code>next</code> calls used up 0 and 1; a generator cannot restart, so <code>sum</code> adds only 4 + 9 + 16.</p>
+</blockquote>
+<p><strong>Exam (Autumn Q2):</strong> main benefit of generators over lists for large sequences → <strong>they use less memory.</strong></p>
+<p><strong>Exam (Sample Q15, 2 marks):</strong> rewrite with a generator function:</p>
+<pre><code class="language-python">def squares(n):
+    for x in range(n):
+        yield x ** 2
+</code></pre>
+<p><strong>Exam (2023/24 Q1d, 5 marks):</strong> rewrite <code>yield from S</code> with only <code>yield</code>; where is it useful?</p>
+<blockquote>
+<p><code>for x in S: yield x</code> [2]. It is useful in <strong>recursive generators</strong> [2], e.g. depth-first pre-order traversal: <code>yield n</code>, then <code>yield from</code> the recursive call for each child [1].</p>
+</blockquote>
+<p><strong>Exam (2023/24 Q1e, 5 marks):</strong> when and why do we use lazy execution? Give a small example.</p>
+<blockquote>
+<p>Use it when the data is too big for memory, when we may not need all of it (we can stop early), or when the sequence is infinite [2]. Example: process a huge file one line at a time, so only one line is in memory [3]:</p>
+</blockquote>
+<pre><code class="language-python">def line_lengths(f):
+    for line in f:
+        yield len(line)
+
+total = sum(line_lengths(open(&quot;big.txt&quot;)))     # memory for one line only
+</code></pre>
+<ul>
+<li>Laziness also handles infinite sequences: a list version of <code>map</code> over an endless generator never returns; a generator version hands out items as asked. The built-in <code>map</code> is lazy.</li>
+</ul>
+<h3 id="s3-4">3.4 Tree traversal ★</h3>
+<p><strong>Pre-order</strong>: visit the node, then its children. <strong>Post-order</strong>: visit the children, then the node.</p>
+<pre><code class="language-python">def depth_first_preorder(G, n):      # G: dict, node -&gt; list of children
+    yield n
+    for m in G[n]:
+        yield from depth_first_preorder(G, m)
+
+def depth_first_postorder(G, n):
+    for m in G[n]:
+        yield from depth_first_postorder(G, m)
+    yield n                          # moved after the loop
+</code></pre>
+<p>Example: <code>{"a": ["b", "e"], "b": ["c", "d"], "c": [], "d": [], "e": []}</code> gives pre-order a b c d e and post-order c d b e a.</p>
+<p><strong>Exam (2024/25 Q3b, Sample Q17, 5 marks):</strong> change pre-order to post-order.</p>
+<blockquote>
+<p>Move <code>yield n</code> to after the for-loop (outside it), so every child is yielded before its parent. (Write the new code.)</p>
+</blockquote>
+<p><strong>Trees with parent links</strong> (each node <code>{'parent': parent_id}</code>; the root's parent is None):</p>
+<pre><code class="language-python">def depth(tree, x):                  # Autumn 2025/26 Q18 [5]
+    d = 0
+    while tree[x][&quot;parent&quot;] is not None:
+        d += 1                       # one step up
+        x = tree[x][&quot;parent&quot;]
+    return d                         # the root has depth 0
+
+def ancestors(tree, x):              # Sample Q16 [5]
+    while tree[x][&quot;parent&quot;] is not None:
+        x = tree[x][&quot;parent&quot;]
+        yield x                      # parent, grandparent, ..., root
+</code></pre>
+<ul>
+<li>The Sample marking scheme also yields the node itself first. Add one line: "If the node itself should be included, yield it first."</li>
+<li>Cost: O(depth of the tree); O(log n) for a balanced tree, O(n) in the worst case (a chain).</li>
+</ul>
+<p><strong>Trees with children lists</strong>, all descendants:</p>
+<pre><code class="language-python">def descendants(tree, x):
+    for c in tree[x][&quot;children&quot;]:
+        yield c
+        yield from descendants(tree, c)
+</code></pre>
+<p>If nodes store only <code>parent</code> (no <code>children</code>), finding children means scanning every node for <code>parent == x</code>. That uses <strong>less memory</strong> (each link stored once) but is much <strong>slower</strong>: O(n) per node, O(n²) in total.</p>
+<hr />
+<h2 id="s4">4. Complexity, hashing and OOP (W4)</h2>
+<h3 id="s4-1">4.1 Big-O ★</h3>
+<ul>
+<li>Big-O says how the cost grows with the input size n. <strong>Constants are ignored</strong>: O(2n + 1000) = O(n). A faster computer does not change big-O.</li>
+<li>Big-O is the <strong>worst case</strong>. Even if the key is often found early, a linear search is O(n).</li>
+<li>Rules: steps one after another → add and keep the biggest; nested loops → multiply; halving or doubling → O(log n); a dict/set lookup inside a loop → still O(n); a <strong>list</strong> <code>in</code> inside a loop → O(n²).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O(1)</td>
+<td><code>L[i]</code>, dict/set lookup, <code>append</code>, <code>len</code></td>
+</tr>
+<tr>
+<td>O(log n)</td>
+<td><code>while i &lt; n: i *= 2</code>; leaf to root in a balanced tree</td>
+</tr>
+<tr>
+<td>O(n)</td>
+<td>one pass; <code>x in list</code>; deleting from the middle of a list</td>
+</tr>
+<tr>
+<td>O(n log n)</td>
+<td>good sorting (<code>sorted</code>)</td>
+</tr>
+<tr>
+<td>O(n²)</td>
+<td>comparing every item with every other; two nested loops; bubble sort</td>
+</tr>
+<tr>
+<td>O(nm)</td>
+<td>edit distance, DTW, an h × w image</td>
+</tr>
+<tr>
+<td>O(V + E)</td>
+<td>BFS, DFS</td>
+</tr>
+<tr>
+<td>O(2ⁿ), O(3ⁿ)</td>
+<td>naive recursive Fibonacci, naive edit distance</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exam (2025/26 Q5):</strong> <code>i = 1; while i &lt; n: ...; i *= 2</code> → <strong>O(log n).</strong></p>
+<p><strong>Exam (Autumn Q5):</strong> two nested <code>for ... in range(n)</code> loops → <strong>O(n²).</strong></p>
+<p><strong>Exam (Sample Q11, 2 marks):</strong> double loop over a list of lists → <strong>O(nm), with n = number of rows and m = row length (or O(n²) if n is the larger).</strong></p>
+<p><strong>Exam (2025/26 Q4):</strong> recursive <code>f(5)</code> adds 1 to a counter only when n &gt; 1. Count the inner calls: I(n) = 1 + I(n−1) + I(n−2), with I(0) = I(1) = 0 → I(5) = <strong>7</strong>.</p>
+<p><strong>Built-in costs ★</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>list</th>
+<th>tuple</th>
+<th>dict</th>
+<th>set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>read <code>x[i]</code> / <code>d[k]</code></td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>write</td>
+<td>O(1)</td>
+<td>—</td>
+<td>O(1)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>add one item</td>
+<td>O(1)</td>
+<td>—</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td><code>len(x)</code></td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td><code>v in x</code></td>
+<td><strong>O(n)</strong></td>
+<td>O(n)</td>
+<td><strong>O(1)</strong></td>
+<td><strong>O(1)</strong></td>
+</tr>
+<tr>
+<td>delete one item</td>
+<td>O(n)</td>
+<td>—</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Testing membership many times? Convert to a set first. One line can turn O(n²) into O(n).</li>
+<li>Deleting from the middle of a list is O(n), because later items shift down. That is why BFS uses <code>deque.popleft()</code> (O(1)) and not <code>del L[0]</code>.</li>
+</ul>
+<h3 id="s4-2">4.2 Why dict lookup is O(1) ★</h3>
+<p>The slow version, a list of (key, value) pairs, must <strong>search</strong>: O(n). The fix: <strong>compute the position from the key</strong>, then jump straight there, like <code>L[2]</code>.</p>
+<ul>
+<li>A <strong>hash function</strong> turns an object into an int. Same input → same output. Different inputs usually (not always) give different outputs. <code>hash(3) == 3</code>.</li>
+<li><strong>Slot</strong> = <code>hash(key) % capacity</code>, always between 0 and capacity − 1 (even for negative hashes).</li>
+<li><strong>Collision</strong>: two keys in the same slot (<code>hash(3) % 8 == hash(11) % 8 == 3</code>). Each slot holds a short list called a <strong>bucket</strong>; lookup searches only that bucket.</li>
+<li><strong>Load factor</strong> = pairs / buckets. Above 0.75, <strong>double the buckets and re-insert every pair</strong>, because <code>hash(key) % capacity</code> changes when the capacity changes. Growing is O(n) but rare.</li>
+<li><strong>Space for time</strong>: with 1000 keys there are 2048 buckets, more than half empty. That is on purpose: short buckets make lookup fast.</li>
+</ul>
+<p class="zh">中文：由 key 算出位置（hash % 容量）直接跳过去，不用搜索；代价是很多空桶（用空间换时间）。</p>
+<p><strong>Exam (2025/26 Q16, Autumn Q16, 5 marks; scheme 1 + 1 + 1 + 2):</strong></p>
+<blockquote>
+<p>Let n be the number of entries in the dict [1]. To look up key k, Python computes hash(k) % table size [1], which gives the slot where k is stored [1]. The table is an array, and indexing an array is O(1), so we go straight to that slot without scanning other entries; the work does not depend on n [2].</p>
+</blockquote>
+<p><strong>Quiz:</strong> cost of lookup in a list of pairs vs a hash table, and what does the hash table pay?</p>
+<blockquote>
+<p>List of pairs: O(n), we must scan. Hash table: O(1), hash(key) % capacity gives the slot. The price is memory: many slots are left empty.</p>
+</blockquote>
+<h3 id="s4-3">4.3 Why keys must be hashable ★</h3>
+<ul>
+<li>We compute the position when storing and again when looking up, so the key must <strong>never change</strong>.</li>
+<li>A list is mutable. If a list key changed, its hash would change and the pair would be in the wrong bucket, lost forever. So Python refuses: <code>hash([1, 2])</code> → <code>TypeError: unhashable type: 'list'</code>.</li>
+<li>A tuple is hashable <strong>only if everything inside is hashable</strong>: <code>(1, (2, 3))</code> yes, <code>(1, [2, 3])</code> no.</li>
+<li>Hashable: int, float, str, bool, None, tuple of hashables, frozenset. Not hashable: list, dict, set.</li>
+<li>The only way to check is to try: <code>try: hash(x)</code> / <code>except TypeError:</code>.</li>
+</ul>
+<p><strong>Quiz:</strong> why can a tuple be a dict key but a list cannot?</p>
+<blockquote>
+<p>A list is mutable, so it is unhashable: if it changed after being stored, a lookup would go to a different bucket and the pair would be lost. A tuple of hashable items cannot change, so it is safe.</p>
+</blockquote>
+<h3 id="s4-4">4.4 Classes and dunder methods ★</h3>
+<ul>
+<li>A <strong>class</strong> is a description; an <strong>instance</strong> is one object built from it. Instances share code, not data.</li>
+<li><code>__init__</code> runs once when the object is created and sets up its data. <code>self</code> is the instance; Python passes it automatically. <code>self.pairs</code> is an attribute; a plain <code>pairs = []</code> would be a local variable that disappears.</li>
+<li><strong>Dunder methods</strong> (double underscore) connect Python syntax to your methods. This table is the <strong>Python data model</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>You write</th>
+<th>Python calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d[k]</code></td>
+<td><code>d.__getitem__(k)</code></td>
+</tr>
+<tr>
+<td><code>d[k] = v</code></td>
+<td><code>d.__setitem__(k, v)</code></td>
+</tr>
+<tr>
+<td><code>del d[k]</code></td>
+<td><code>d.__delitem__(k)</code></td>
+</tr>
+<tr>
+<td><code>len(d)</code></td>
+<td><code>d.__len__()</code></td>
+</tr>
+<tr>
+<td><code>for k in d</code></td>
+<td><code>d.__iter__()</code></td>
+</tr>
+<tr>
+<td><code>k in d</code></td>
+<td><code>d.__contains__(k)</code>; <strong>if missing, Python uses <code>__iter__</code> and compares every key (O(n))</strong></td>
+</tr>
+<tr>
+<td>show in REPL / <code>print</code></td>
+<td><code>__repr__</code> / <code>__str__</code> (<code>print</code> uses <code>__repr__</code> if there is no <code>__str__</code>)</td>
+</tr>
+<tr>
+<td><code>a + b</code>, <code>a &lt;= b</code>, <code>a == b</code></td>
+<td><code>a.__add__(b)</code>, <code>a.__le__(b)</code>, <code>a.__eq__(b)</code></td>
+</tr>
+</tbody>
+</table>
+<p class="zh">中文：dunder 方法把 Python 语法（<code>d[k]</code>、<code>len(d)</code>、<code>k in d</code>）翻译成对你写的方法的调用。</p>
+<ul>
+<li>There is no "register as a dict" step. If an object has <code>__getitem__</code>, <code>d[k]</code> works. So our own dict can replace a real one.</li>
+<li>W4 E06: without <code>__contains__</code>, <code>k in d</code> scans every key (even slower than the list version). Writing <code>__contains__</code> that checks one bucket makes it O(1). <strong>Writing <code>__contains__</code> made <code>in</code> fast; hashing was already there.</strong></li>
+</ul>
+<p><strong>Exam (2024/25 Q1b, 5 marks):</strong> how is <code>c &lt;= d</code> translated? Implement it to compare by <code>len</code>.</p>
+<blockquote>
+<p><code>c &lt;= d</code> is translated to <code>c.__le__(d)</code> [2]. Inside the class:</p>
+</blockquote>
+<pre><code class="language-python">    def __le__(self, other):
+        return len(self) &lt;= len(other)      # [3]
+</code></pre>
+<h3 id="s4-5">4.5 SimpleDict (our hash table)</h3>
+<pre><code class="language-python">class SimpleDict:
+    def __init__(self, capacity=8):
+        self.capacity = capacity
+        self.n = 0                                       # number of pairs
+        self.buckets = [[] for _ in range(capacity)]     # NOT [[]] * capacity
+
+    def _bucket(self, key):                              # the core idea
+        return self.buckets[hash(key) % self.capacity]
+
+    def __setitem__(self, key, value):
+        bucket = self._bucket(key)
+        for i, (k, v) in enumerate(bucket):
+            if k == key:
+                bucket[i] = (key, value)                 # overwrite
+                return
+        bucket.append((key, value))
+        self.n += 1
+        if self.n &gt; 0.75 * self.capacity:                # load factor too high
+            self._grow()
+
+    def __getitem__(self, key):
+        for k, v in self._bucket(key):                   # search ONE short bucket
+            if k == key:
+                return v
+        raise KeyError(key)
+
+    def __contains__(self, key):                         # makes `in` O(1)
+        for k, v in self._bucket(key):
+            if k == key:
+                return True
+        return False
+
+    def __delitem__(self, key):                          # del d[key]
+        bucket = self._bucket(key)
+        for i, (k, v) in enumerate(bucket):
+            if k == key:
+                del bucket[i]
+                self.n -= 1
+                return
+        raise KeyError(key)
+
+    def __len__(self):
+        return self.n
+
+    def _grow(self):
+        pairs = [p for b in self.buckets for p in b]
+        self.capacity *= 2
+        self.buckets = [[] for _ in range(self.capacity)]
+        self.n = 0
+        for k, v in pairs:
+            self[k] = v                                  # re-insert every pair
+</code></pre>
+<ul>
+<li>The slow version (PairListDict) is the same code with one list of all pairs. The only real difference: we search <strong>one bucket</strong>, not the whole table.</li>
+<li>A leading underscore (<code>_bucket</code>) means "for internal use".</li>
+</ul>
+<h3 id="s4-6">4.6 Duck typing ★</h3>
+<p>"If it walks like a duck and quacks like a duck, it is a duck." Python does not check an object's type. It only checks, at run time, that the object has the method or attribute being used.</p>
+<p class="zh">中文：鸭子类型：Python 不管对象是什么类型，只要运行时有需要的方法或属性就能用。</p>
+<p><strong>Exam (Autumn 2025/26 Q19, 5 marks):</strong> state and explain both outputs.</p>
+<pre><code class="language-python">class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+    def __add__(self, other):
+        return Vector(self.x + other.x, self.y + other.y)
+    def __repr__(self):
+        return f&quot;Vector({self.x}, {self.y})&quot;
+    def __len__(self):
+        return 2
+
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+v = Vector(1, 2)
+p = Point(3, 4)
+print(v + p)        # Vector(4, 6)
+print(len(v))       # 2
+</code></pre>
+<blockquote>
+<p>Outputs: <code>Vector(4, 6)</code> and <code>2</code>. These are dunder methods: <code>v + p</code> becomes <code>v.__add__(p)</code>, which builds a new Vector; <code>print</code> shows it using <code>__repr__</code> (no <code>__str__</code> is defined); <code>len(v)</code> becomes <code>v.__len__()</code>, which returns 2.
+Duck typing: <code>__add__</code> never checks that <code>other</code> is a Vector. It just reads <code>other.x</code> and <code>other.y</code>. A Point has both, so it works like a vector here. (<code>p + v</code> would fail: Point has no <code>__add__</code>.)</p>
+</blockquote>
+<p><strong>Exam (Sample Q20, 5 marks: 3 explanation + 2 code):</strong> explain duck typing with an example.</p>
+<blockquote>
+<p>With duck typing, code works with any object that provides the operations it uses. Python checks for those operations when the code runs, not the declared type.</p>
+</blockquote>
+<pre><code class="language-python">import collections
+
+def hist(s):
+    d = collections.defaultdict(int)
+    for x in s:              # only needs s to be iterable
+        d[x] += 1
+    return d
+
+hist([1, 1, 2]); hist(&quot;banana&quot;); hist((3, 3)); hist({4, 5})    # all work
+</code></pre>
+<blockquote>
+<p><code>hist</code> only loops over <code>s</code>, so a list, tuple, string, set or generator all work (the items must be hashable).</p>
+</blockquote>
+<p>Other examples from the course: our SimpleDict can replace a dict; <code>cross_val_score</code> accepts any object with <code>fit</code>, <code>predict</code> and <code>score</code>.</p>
+<h3 id="s4-7">4.7 Inheritance, <code>super()</code>, mixins</h3>
+<ul>
+<li><code>class B(A)</code>: B inherits A's methods; a method with the same name in B <strong>overrides</strong> A's; <code>super().method()</code> calls the parent's version.</li>
+</ul>
+<pre><code class="language-python">class A:
+    def greet(self): return &quot;A&quot;
+class B(A):
+    def greet(self): return super().greet() + &quot;B&quot;
+class C(B):
+    def greet(self): return super().greet() + &quot;C&quot;
+
+C().greet()            # 'ABC'   &lt;- Autumn Q8
+</code></pre>
+<p><strong>Exam (2025/26 Q7):</strong> X has <code>method</code> returning "X"; <code>Y(X)</code> overrides it; <code>Z(X)</code> defines only <code>__str__</code>. <code>print(Z().method())</code> → <strong>"X"</strong> (Z inherits X's method; Y is a distractor).</p>
+<p><strong>Exam (2023/24 Q1c, 5 marks):</strong> a Car's constructor should run Vehicle's constructor and add new code.</p>
+<pre><code class="language-python">class Car(Vehicle):
+    def __init__(self, colour):
+        super().__init__()        # run Vehicle's __init__ first
+        self.colour = colour      # then add the new code
+</code></pre>
+<ul>
+<li>A <strong>mixin</strong> is <strong>a class designed to be used in multiple inheritance</strong> (Sample Q3). <code>class KNN(BaseEstimator, ClassifierMixin)</code>: ClassifierMixin gives <code>score</code> (2025/26 Q10), BaseEstimator gives <code>get_params</code> and <code>set_params</code>.</li>
+</ul>
+<h3 id="s4-8">4.8 Finding duplicates (2024/25 Q1c–d, 5 + 10 marks)</h3>
+<p>Read n strings; return each string that appears more than once (one copy each).</p>
+<pre><code class="language-python">def duplicates(strings):
+    seen = set()          # every string seen so far        [1]
+    dups = set()          # strings seen more than once      [1]
+    for s in strings:
+        if s in seen:     # O(1) set membership
+            dups.add(s)   #                                  [1]
+        else:
+            seen.add(s)   #                                  [1]
+    return list(dups)     #                                  [1]
+</code></pre>
+<blockquote>
+<p><strong>Time</strong>: O(n), with n the number of strings [2], because each string needs one set lookup and at most one insertion, both O(1) [2].
+<strong>Memory</strong>: grows with the number of different strings (<code>seen</code>) plus the number of repeated ones (<code>dups</code>) [2].
+<strong>Generators</strong>: yielding each duplicate instead of returning a list does not change the time complexity [2] or the space complexity, because we still need the <code>seen</code> set [2].</p>
+</blockquote>
+<pre><code class="language-python">def duplicates_gen(strings):         # yields each duplicate once
+    seen, dups = set(), set()
+    for s in strings:
+        if s in seen and s not in dups:
+            dups.add(s)
+            yield s
+        seen.add(s)
+</code></pre>
+<p><strong>Trap:</strong> with a list for <code>seen</code>, <code>s in seen</code> is O(n) and the whole thing becomes O(n²).</p>
+<hr />
+<h2 id="s5">5. Graph search (W6)</h2>
+<h3 id="s5-1">5.1 States, moves, graphs</h3>
+<p>A farmer must take a wolf, a goat and a cabbage across a river. The boat holds the farmer and one item. Left alone, the wolf eats the goat and the goat eats the cabbage. Find the fewest crossings.</p>
+<ul>
+<li>A <strong>state</strong> is the situation at one moment. A <strong>move</strong> takes you from one state to another. States and moves form a <strong>graph</strong>; the answer is a <strong>path</strong>. The same idea solves word ladders, route finding, Rubik's cubes, and paths in social networks.</li>
+<li>River state: a 4-character string in the order (Farmer, Wolf, Goat, Cabbage). Start <code>"LLLL"</code>, goal <code>"RRRR"</code>. 2⁴ = 16 states, 10 of them safe. Strings are short and <strong>hashable</strong>.</li>
+</ul>
+<pre><code class="language-python">def is_safe(state):
+    farmer, wolf, goat, cabbage = state      # unpack a 4-character string
+    if goat == wolf and farmer != goat:       # wolf eats goat
+        return False
+    if goat == cabbage and farmer != goat:    # goat eats cabbage
+        return False
+    return True
+</code></pre>
+<ul>
+<li>An explicit graph is an <strong>adjacency dict</strong>: node → list of neighbours, e.g. <code>{"LLLL": ["RLRL"], "RLRL": ["LLLL", "LLRL"], ...}</code>. Weighted graph: dict of dicts, e.g. <code>{"Galway": {"Spiddal": 25, "Oughterard": 25}, ...}</code>.</li>
+<li><code>sorted(graph.get(node, []))</code> gives neighbours for both kinds of graph (iterating a dict gives its keys), and an empty list for an unknown node.</li>
+<li>Answer: <strong>7 crossings</strong>. The trick is to bring the goat back on the 4th crossing.</li>
+</ul>
+<h3 id="s5-2">5.2 BFS (learn to write it) ★</h3>
+<p>Three containers:</p>
+<ol>
+<li><strong>frontier</strong>: states reached but not yet expanded. A <strong>queue</strong> (first in, first out), so all states n steps away are handled before those n+1 steps away.</li>
+<li><strong>came_from</strong>: <code>{state: previous state}</code>, used to rebuild the path.</li>
+<li><strong>visited</strong>: the keys of <code>came_from</code> already are the visited set, so no extra set is needed.</li>
+</ol>
+<pre><code class="language-python">from collections import deque
+
+def bfs(successors, start, goal):
+    frontier = deque([start])
+    came_from = {start: None}            # also the visited set
+    while frontier:
+        state = frontier.popleft()       # FIFO: oldest first
+        if state == goal:
+            return path_to(came_from, state)
+        for nxt in successors(state):    # graph[state] for an explicit graph
+            if nxt not in came_from:     # never revisit (O(1) dict lookup)
+                came_from[nxt] = state
+                frontier.append(nxt)
+    return None                          # goal cannot be reached
+
+def path_to(came_from, state):
+    path = [state]
+    while came_from[path[-1]] is not None:
+        path.append(came_from[path[-1]]) # walk back to the start
+    path.reverse()                       # start -&gt; goal
+    return path
+</code></pre>
+<ul>
+<li>Use <code>deque</code>, not a list: removing item 0 of a list is O(n); <code>deque.popleft()</code> is O(1).</li>
+<li>For a dict graph: <code>bfs(lambda s: GRAPH[s], start, goal)</code>.</li>
+<li><strong>Trap:</strong> states must be <strong>hashable</strong> (they are dict keys). Use strings or tuples; convert a list with <code>tuple(state)</code>, a board with <code>tuple(tuple(row) for row in board)</code>.</li>
+</ul>
+<p><strong>Why BFS finds the shortest path ★</strong></p>
+<blockquote>
+<p>The frontier is first-in first-out, so BFS finishes every state at distance d before any state at distance d + 1 (new neighbours join the back of the queue). So the first time a state is found, no shorter route to it exists. <strong>This assumes every move costs the same.</strong></p>
+</blockquote>
+<p class="zh">中文：队列先进先出，所以 BFS 一圈一圈往外扩，第一次碰到某个状态时走的一定是最少步数（前提：每步代价一样）。</p>
+<p><strong>Complexity: O(V + E)</strong> (V states, E moves). Each state leaves the queue at most once, and each edge is checked once.</p>
+<p><strong>Quiz:</strong> our BFS and DFS differ in one line. Which?</p>
+<blockquote>
+<p>The line that takes the next state: BFS uses <code>frontier.popleft()</code> (a queue); DFS uses <code>frontier.pop()</code> (a stack).</p>
+</blockquote>
+<h3 id="s5-3">5.3 Generative BFS: the graph is never built ★</h3>
+<p>Big graphs cannot be stored (the 15-puzzle has about 10¹³ states, a Rubik's cube 4.3 × 10¹⁹). BFS only needs the neighbours of one state at a time, so replace <code>graph[state]</code> with a function <code>successors(state)</code> that computes them when needed (the same idea as laziness).</p>
+<pre><code class="language-python">def successors(state):                    # river crossing
+    farmer, wolf, goat, cabbage = state
+    there = &quot;R&quot; if farmer == &quot;L&quot; else &quot;L&quot;
+    crossings = [there + wolf + goat + cabbage]                  # farmer alone
+    if wolf == farmer:
+        crossings.append(there + there + goat + cabbage)        # with the wolf
+    if goat == farmer:
+        crossings.append(there + wolf + there + cabbage)        # with the goat
+    if cabbage == farmer:
+        crossings.append(there + wolf + goat + there)           # with the cabbage
+    for crossed in crossings:
+        if is_safe(crossed):
+            yield crossed
+</code></pre>
+<p><strong>Three-button calculator (an infinite graph):</strong> buttons ×3, +2, −2. From 0, fewest presses to reach 100?</p>
+<pre><code class="language-python">def calc_successors(n):
+    yield n * 3
+    yield n + 2
+    yield n - 2
+
+bfs(calc_successors, 0, 100)    # [0, 2, 4, 12, 36, 34, 102, 100]  -&gt; 7 presses
+</code></pre>
+<ul>
+<li>The state is the <strong>number on the display</strong>, not the buttons pressed. Different histories that give the same number are the same state.</li>
+<li>BFS works on an infinite graph, but if the goal can never be reached it never stops. Example: 101. Starting from 0, ×3 and ±2 always give even numbers.</li>
+</ul>
+<p><strong>Exam (2024/25 Q3a, 20 marks: BFS 12, path reconstruction 4, moves 4):</strong> a knight at (0, 0) must reach (−7, −7) in the fewest moves. Give the algorithm and helper functions, and walk through the first iteration.</p>
+<pre><code class="language-python">def moves(xy):
+    x, y = xy
+    for dx, dy in [(2, 1), (2, -1), (-2, 1), (-2, -1),
+                   (1, 2), (1, -2), (-1, 2), (-1, -2)]:
+        yield (x + dx, y + dy)            # tuples are hashable
+
+path = bfs(moves, (0, 0), (-7, -7))       # bfs and path_to from 5.2; 6 moves
+</code></pre>
+<blockquote>
+<p><strong>First iteration:</strong> frontier = <code>deque([(0, 0)])</code>, <code>came_from = {(0, 0): None}</code>. Pop (0, 0); it is not the target. Generate its 8 moves: (2, 1), (2, −1), (−2, 1), (−2, −1), (1, 2), (1, −2), (−1, 2), (−1, −2). None is visited, so each gets <code>came_from[m] = (0, 0)</code> and is added to the frontier. The frontier now holds the 8 squares at distance 1, and BFS expands all of them before any square at distance 2. So the first time (−7, −7) is reached uses the fewest moves. Then follow <code>came_from</code> back from the target and reverse.</p>
+</blockquote>
+<p><strong>Exam (Autumn Q20, 5 marks; 2023/24 Q2d, 8 marks): word ladder.</strong> Change one letter at a time; every step must be a word; fewest steps. COLD → CORD → WORD → WARD → WARM.</p>
+<p>(1) Write <code>successors(word, dictionary)</code> [3]:</p>
+<pre><code class="language-python">def successors(word, dictionary):        # dictionary: a set, for O(1) lookups
+    result = []
+    for i in range(len(word)):                          # every position       [1]
+        for c in &quot;abcdefghijklmnopqrstuvwxyz&quot;:          # every letter         [1]
+            candidate = word[:i] + c + word[i+1:]
+            if candidate != word and candidate in dictionary:   # a real word  [1]
+                result.append(candidate)
+    return result
+</code></pre>
+<p>(2) Why BFS, not DFS? [1]</p>
+<blockquote>
+<p>BFS reaches words in order of distance from the start, so it finds the target by a shortest ladder; DFS does not guarantee this and may follow very long paths first.</p>
+</blockquote>
+<p>(3) Why is the visited set essential? [1]</p>
+<blockquote>
+<p>Without it, words already seen are added again (COLD → CORD → COLD → …), so the search loops forever.</p>
+</blockquote>
+<p>2023/24 version (describe, no code), points: generative BFS with a move function that makes all one-letter changes that are in the word list [2]; BFS spreads out one letter-change at a time [2]; a visited set stops it going back [1]; it uses a queue [1]; put the start word in the queue; loop until the queue is empty: pop the front, stop if it is the target, otherwise add its unvisited neighbours [2].</p>
+<h3 id="s5-4">5.4 BFS without a goal</h3>
+<pre><code class="language-python">def hops_from(successors, start):        # number of moves to every reachable state
+    distance = {start: 0}
+    frontier = deque([start])
+    while frontier:
+        state = frontier.popleft()
+        for nxt in successors(state):
+            if nxt not in distance:
+                distance[nxt] = distance[state] + 1
+                frontier.append(nxt)
+    return distance                      # its keys = all reachable states
+</code></pre>
+<ul>
+<li>From LLLL, 10 states are reachable and RRRR is 7 moves away. "LLRR" (goat and cabbage alone on the right bank) can be written down but never reached.</li>
+<li>Writing the distance down the first time is safe because every move costs 1. With minutes instead of moves, the first route found may not be the fastest; that needs Dijkstra.</li>
+</ul>
+<h3 id="s5-5">5.5 DFS</h3>
+<ul>
+<li>The only change: <code>state = frontier.pop()</code>, using a plain list as a <strong>stack</strong> (last in, first out).</li>
+<li><strong>Recursion uses a hidden stack</strong>: W3's <code>parts(node)</code> is depth-first with no explicit stack, because Python's call stack does the job.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>BFS</th>
+<th>DFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>container</td>
+<td>queue (<code>deque</code>)</td>
+<td>stack (list)</td>
+</tr>
+<tr>
+<td>finds</td>
+<td>a <strong>shortest</strong> path</td>
+<td><strong>a</strong> path</td>
+</tr>
+<tr>
+<td>memory</td>
+<td>the whole frontier (can be huge)</td>
+<td>one branch</td>
+</tr>
+<tr>
+<td>infinite graph</td>
+<td>safe</td>
+<td>may go on forever</td>
+</tr>
+<tr>
+<td>good for</td>
+<td>shortest paths</td>
+<td>traversal (the BOM), cycle detection</td>
+</tr>
+</tbody>
+</table>
+<p>Order example (tree a → b, e; b → c, d; left child first): DFS visits a b c d e; BFS visits a b e c d.</p>
+<h3 id="s5-6">5.6 Dijkstra (weighted edges)</h3>
+<ul>
+<li>BFS expands the state <strong>found first</strong>. Dijkstra expands the state that is <strong>cheapest to reach</strong>, so the frontier is a <strong>priority queue</strong>: <code>push(item, priority)</code>, <code>pop()</code> returns the cheapest.</li>
+<li>Why BFS fails: its proof assumes equal costs. A 3-edge route can be cheaper than a 2-edge route. Example: Galway to Roundstone, the BFS route takes 105 minutes, the fastest takes 70.</li>
+</ul>
+<pre><code class="language-python">def dijkstra(successors, start, goal):        # successors(node) yields (nxt, weight)
+    frontier = PriorityQueue()
+    frontier.push(start, 0)
+    came_from = {start: (None, 0)}            # node -&gt; (previous, best cost so far)
+    while frontier:
+        node, cost = frontier.pop()           # cheapest found so far
+        if node == goal:
+            steps = {w: prev for w, (prev, _) in came_from.items()}
+            return cost, path_to(steps, node)
+        for nxt, weight in successors(node):
+            new_cost = cost + weight
+            if nxt not in came_from or new_cost &lt; came_from[nxt][1]:   # new, or better
+                frontier.push(nxt, new_cost)
+                came_from[nxt] = (node, new_cost)
+    return None, None
+
+dijkstra(lambda town: ROADS[town].items(), &quot;Galway&quot;, &quot;Roundstone&quot;)
+# (70, ['Galway', 'Oughterard', 'MaamCross', 'Recess', 'Roundstone'])
+</code></pre>
+<ul>
+<li><code>came_from</code> stores the <strong>cost</strong> too: a route found later can be cheaper, so we must be able to compare. The <code>if</code> both accepts a better route and rejects a worse one.</li>
+<li>With all weights equal to 1, Dijkstra is BFS. BFS is O(V + E); Dijkstra adds a log factor (not examinable).</li>
+</ul>
+<p><strong>Worked example.</strong> Edges A–B 1, A–C 4, B–C 2, B–D 5, C–D 1. Find A → D.</p>
+<table>
+<thead>
+<tr>
+<th>Pop (node, cost)</th>
+<th>What happens</th>
+<th>Queue after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(A, 0)</td>
+<td>B = 1, C = 4</td>
+<td>(B,1) (C,4)</td>
+</tr>
+<tr>
+<td>(B, 1)</td>
+<td>C: 1 + 2 = 3 &lt; 4, so C = 3 via B; D = 6</td>
+<td>(C,3) (C,4) (D,6)</td>
+</tr>
+<tr>
+<td>(C, 3)</td>
+<td>D: 3 + 1 = 4 &lt; 6, so D = 4 via C</td>
+<td>(C,4) (D,4) (D,6)</td>
+</tr>
+<tr>
+<td>(C, 4)</td>
+<td>old entry, nothing improves</td>
+<td>(D,4) (D,6)</td>
+</tr>
+<tr>
+<td>(D, 4)</td>
+<td>goal reached</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Result: cost 4, path A → B → C → D.</p>
+<ul>
+<li><strong>Bidirectional search</strong>: search from both ends and stop when they meet. With branching factor b and depth d, one search sees about bᵈ states; two searches of depth d/2 see about 2·b^(d/2).</li>
+</ul>
+<hr />
+<h2 id="s6">6. Memoisation and dynamic programming (W7)</h2>
+<h3 id="s6-1">6.1 Hamming distance</h3>
+<pre><code class="language-python">def hamming(a, b):
+    return sum(x != y for x, y in zip(a, b))    # each True counts as 1
+</code></pre>
+<ul>
+<li>Compares <strong>aligned positions only</strong>, so it only sees substitutions. It fails when sequences are shifted: "ACGTACGTAC" vs "CGTACGTACA" gives 10, but 2 edits are enough. <code>zip</code> also ignores the extra tail when lengths differ.</li>
+</ul>
+<p><strong>Quiz:</strong> Hamming and Levenshtein distance between "abcd" and "bcda"?</p>
+<blockquote>
+<p>Hamming is <strong>4</strong> (no position matches). Levenshtein is <strong>2</strong> (delete the first a, add an a at the end).</p>
+</blockquote>
+<h3 id="s6-2">6.2 Edit distance (Levenshtein): the recursive definition ★</h3>
+<p>The fewest <strong>insertions, deletions and substitutions</strong> that turn a into b. <code>levenshtein("kitten", "sitting") == 3</code>; <code>levenshtein("", "abc") == 3</code>; it also works on lists.</p>
+<ul>
+<li>Base cases: <code>lev(a, "") = len(a)</code> (delete all), <code>lev("", b) = len(b)</code> (insert all).</li>
+<li>Look at the last characters. There are only three options; take the minimum:<ul>
+<li>delete a[-1]: 1 + lev(a[:-1], b)</li>
+<li>insert b[-1]: 1 + lev(a, b[:-1])</li>
+<li>keep or substitute: lev(a[:-1], b[:-1]) + (0 if a[-1] == b[-1] else 1)</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-python">def levenshtein(a, b):
+    if not a:
+        return len(b)
+    if not b:
+        return len(a)
+    cost = 0 if a[-1] == b[-1] else 1
+    return min(levenshtein(a[:-1], b) + 1,           # delete
+               levenshtein(a, b[:-1]) + 1,           # insert
+               levenshtein(a[:-1], b[:-1]) + cost)   # keep or substitute
+</code></pre>
+<p>Correct but far too slow: each call makes 3 more, so it is O(3ⁿ) (29,737 calls for kitten/sitting). The same subproblems are solved again and again.</p>
+<h3 id="s6-3">6.3 Memoisation ★</h3>
+<p>Same trap, simpler: <code>fib(n) = fib(n-1) + fib(n-2)</code> is O(2ⁿ). <code>fib(35)</code> asks about 30 million questions, but only 36 different ones.</p>
+<pre><code class="language-python">from functools import cache
+
+@cache
+def fib(n):
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)    # O(2^n) -&gt; O(n)
+</code></pre>
+<p><code>@cache</code> keeps a dict from arguments to results and returns the stored answer for repeated arguments. Roughly:</p>
+<pre><code class="language-python">def cache(f):
+    memo = {}                        # created ONCE, when cache(f) runs
+    def cached_f(*args):             # *args packs the arguments into a tuple
+        if args not in memo:
+            memo[args] = f(*args)
+        return memo[args]
+    return cached_f                  # a closure: it keeps memo alive
+</code></pre>
+<p><strong>Three conditions / costs</strong> (learn these):</p>
+<ol>
+<li>It saves time but <strong>uses memory</strong> (one entry per different argument tuple).</li>
+<li>Arguments must be <strong>hashable</strong> (they are dict keys).</li>
+<li>The function must be <strong>pure</strong>: same arguments → same result, no side effects (e.g. no file reading or writing).</li>
+</ol>
+<p class="zh">中文：记忆化 = 用 dict 记住算过的答案。前提：参数可哈希、纯函数；代价：内存。</p>
+<p><strong>Bug 1: a list argument</strong> (2023/24, 2024/25, Sample; 5-mark version 1 + 1 + 1 + 1 + 1)</p>
+<blockquote>
+<p>Memoisation stores results in a dict [1] whose keys are the arguments [1]. A list is mutable [1], so it is not hashable [1]. Using it as a key raises <code>TypeError: unhashable type: 'list'</code>, so the program crashes [1]. (Fix: pass a tuple.)</p>
+</blockquote>
+<p><strong>Bug 2: the cache is created inside the function</strong> (2025/26 Q11, Autumn Q11, 2 marks)</p>
+<pre><code class="language-python">def make_fib():
+    def fib(n):
+        cache = {}                 # BUG: a new, empty cache on every call
+        if n in cache: return cache[n]
+        if n &lt;= 1:
+            cache[n] = 1
+            return cache[n]
+        else:
+            cache[n] = n * fib(n-1)
+            return cache[n]
+    return fib
+</code></pre>
+<blockquote>
+<p><code>cache = {}</code> runs at the start of every call, so the cache is always empty and nothing is reused. Move <code>cache = {}</code> into <code>make_fib</code>, above <code>def fib</code>; then it is created once and <code>fib</code> uses it as a closure.</p>
+</blockquote>
+<p>(The 2025/26 version actually computes factorial (<code>n * fib(n-1)</code>), not Fibonacci. The scheme gave full marks for either point.) Fixed version:</p>
+<pre><code class="language-python">def make_fib():
+    cache = {}                     # created once; fib closes over it
+    def fib(n):
+        if n in cache:
+            return cache[n]
+        cache[n] = n if n &lt; 2 else fib(n - 1) + fib(n - 2)
+        return cache[n]
+    return fib
+</code></pre>
+<h3 id="s6-4">6.4 Top-down and bottom-up</h3>
+<ul>
+<li><strong>Memoisation is top-down</strong>: ask the big question, recurse, and fill the cache with answers to smaller questions.</li>
+<li><strong>Dynamic programming is bottom-up</strong>: we know which subproblems exist and which depend on which, so we fill a table from the base cases up. No recursion, no cache, and no recursion-depth limit.</li>
+</ul>
+<pre><code class="language-python">def fib_table(n):              # O(n) time, O(n) space
+    F = [0, 1]
+    for i in range(2, n + 1):
+        F.append(F[i - 1] + F[i - 2])
+    return F[n]
+
+def fib_pair(n):               # O(n) time, O(1) space: only two values needed
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+</code></pre>
+<p>Memoised edit distance: use integer indices (i, j) as cache keys, not string slices:</p>
+<pre><code class="language-python">from functools import cache
+
+def levenshtein(a, b):
+    @cache
+    def d(i, j):                       # distance between a[:i] and b[:j]
+        if i == 0:
+            return j
+        if j == 0:
+            return i
+        cost = 0 if a[i - 1] == b[j - 1] else 1
+        return min(d(i - 1, j) + 1, d(i, j - 1) + 1, d(i - 1, j - 1) + cost)
+    return d(len(a), len(b))
+</code></pre>
+<h3 id="s6-5">6.5 The edit-distance table ★</h3>
+<p><strong>D[i][j] = edit distance between the first i characters of a and the first j characters of b.</strong> The table is (len(a)+1) × (len(b)+1); row 0 and column 0 are the empty prefix.</p>
+<pre><code class="language-python">def edit_table(a, b):
+    D = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]   # comprehension, NOT *
+    for i in range(len(a) + 1):
+        D[i][0] = i                              # delete i characters
+    for j in range(len(b) + 1):
+        D[0][j] = j                              # insert j characters
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            cost = 0 if a[i - 1] == b[j - 1] else 1   # row i is about a[i-1]
+            D[i][j] = min(D[i - 1][j] + 1,            # delete (from above)
+                          D[i][j - 1] + 1,            # insert (from the left)
+                          D[i - 1][j - 1] + cost)     # keep/substitute (diagonal)
+    return D
+
+def levenshtein(a, b):
+    return edit_table(a, b)[-1][-1]              # answer: bottom-right
+</code></pre>
+<p class="zh">中文：D[i][j] = a 的前 i 个字符变成 b 的前 j 个字符的最少编辑次数；每格取 上+1、左+1、左上+cost 三者最小。</p>
+<ul>
+<li><strong>Trap:</strong> <code>D = [[0] * (m + 1)] * (n + 1)</code> is wrong: every row is the <strong>same list</strong>, so changing one cell changes the whole column. (<code>T = [[0] * 3] * 2; T[0][0] = 9</code> gives <code>[[9, 0, 0], [9, 0, 0]]</code>.)</li>
+<li><strong>Trap:</strong> off by one. Row i is about <code>a[i - 1]</code>.</li>
+<li>Fill left to right, top to bottom. Each cell needs only the cells above, to the left, and above-left.</li>
+</ul>
+<p><strong>kitten → sitting</strong> (answer 3):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>""</th>
+<th>s</th>
+<th>i</th>
+<th>t</th>
+<th>t</th>
+<th>i</th>
+<th>n</th>
+<th>g</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>""</strong></td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>k</strong></td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>i</strong></td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>t</strong></td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>t</strong></td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>e</strong></td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>n</strong></td>
+<td>6</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>One cell by hand: D[1][1] (k vs s) = min(D[0][1] + 1, D[1][0] + 1, D[0][0] + 1) = min(2, 2, 1) = 1.</p>
+<p><strong>Smaller practice: abc → yabd</strong> (answer 2: insert y, substitute c → d)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>""</th>
+<th>y</th>
+<th>a</th>
+<th>b</th>
+<th>d</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>""</strong></td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>a</strong></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>b</strong></td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>c</strong></td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td><strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Traceback (get the actual edits):</strong> start at the bottom-right. At each cell, find which neighbour it came from: try the diagonal (keep/substitute), then above (delete), then left (insert). Reverse at the end. kitten → sitting gives <code>['sub k -&gt; s', 'sub e -&gt; i', 'ins g']</code>. If several routes tie, any one is correct.</p>
+<pre><code class="language-python">def edits(a, b):
+    D = edit_table(a, b)
+    i, j, steps = len(a), len(b), []
+    while i &gt; 0 or j &gt; 0:
+        cost = 0 if i and j and a[i - 1] == b[j - 1] else 1
+        if i and j and D[i][j] == D[i - 1][j - 1] + cost:    # from the diagonal
+            if cost:
+                steps.append(f&quot;sub {a[i - 1]} -&gt; {b[j - 1]}&quot;)
+            i, j = i - 1, j - 1
+        elif i and D[i][j] == D[i - 1][j] + 1:               # from above
+            steps.append(f&quot;del {a[i - 1]}&quot;)
+            i -= 1
+        else:                                                # from the left
+            steps.append(f&quot;ins {b[j - 1]}&quot;)
+            j -= 1
+    steps.reverse()
+    return steps
+</code></pre>
+<p>Same pattern as BFS: do all the forward work first (fill <code>came_from</code> / fill D), then read the answer backwards (<code>path_to</code> / <code>edits</code>).</p>
+<h3 id="s6-6">6.6 Complexity and saving space ★</h3>
+<ul>
+<li>(n+1)(m+1) cells, constant work per cell → <strong>O(nm) time and O(nm) space</strong>. The traceback is O(n + m). (Naive recursion was O(3ⁿ).)</li>
+<li>Each row needs only the row above. Keep two rows, <code>prev</code> and <code>curr</code> → <strong>O(m) space</strong>. Put the shorter sequence second → <strong>O(min(n, m))</strong>. Time is still O(nm).</li>
+<li><strong>The cost:</strong> with only one row you <strong>cannot recover the edits</strong> (the traceback needs the whole table).</li>
+</ul>
+<pre><code class="language-python">def levenshtein_row(a, b):
+    if len(b) &gt; len(a):
+        a, b = b, a                           # keep the rows short
+    prev = list(range(len(b) + 1))            # row 0
+    for i, x in enumerate(a, start=1):
+        curr = [i]                            # column 0
+        for j, y in enumerate(b, start=1):
+            cost = 0 if x == y else 1
+            curr.append(min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost))
+        prev = curr
+    return prev[-1]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Time</th>
+<th>Space</th>
+<th>Gives the edits?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plain recursion</td>
+<td>O(3ⁿ)</td>
+<td>deep call stack</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>@cache</code></td>
+<td>O(nm)</td>
+<td>O(nm) + dict overhead</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>full table</td>
+<td>O(nm)</td>
+<td>O(nm)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>one row</td>
+<td>O(nm)</td>
+<td>O(min(n, m))</td>
+<td><strong>no</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="s6-7">6.7 Dynamic time warping (DTW)</h3>
+<p>For sequences of <strong>numbers</strong>, e.g. accelerometer data (walking, climbing stairs or falling?). Label a new recording by its nearest neighbour in a library of labelled recordings.</p>
+<ul>
+<li>Euclidean distance (<code>math.dist</code>) is like Hamming for floats: it compares position i with position i, so a shift breaks it. <code>[0, 1, 3, 6, 3, 1, 0]</code> vs the same walk one step later <code>[0, 0, 1, 3, 6, 3, 1]</code>: Euclidean distance 5.29.</li>
+<li>DTW keeps the table and the three-way min, with two changes:<ol>
+<li>step cost = <code>abs(a[i-1] - b[j-1])</code>, so nearly equal values cost almost nothing;</li>
+<li>no insert or delete, only <strong>stretch</strong>: moving down or right uses a value twice.</li>
+</ol>
+</li>
+</ul>
+<pre><code class="language-python">INF = float(&quot;inf&quot;)
+
+def dtw(a, b):
+    D = [[INF] * (len(b) + 1) for _ in range(len(a) + 1)]
+    D[0][0] = 0.0
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            cost = abs(a[i - 1] - b[j - 1])
+            D[i][j] = cost + min(D[i - 1][j], D[i][j - 1], D[i - 1][j - 1])
+    return D[-1][-1]
+
+dtw([0, 1, 3, 6, 3, 1, 0], [0, 1, 1, 3, 6, 6, 3, 1, 0])   # 0.0: stretched, same shape
+dtw([0, 1, 3, 6, 3, 1, 0], [0, 0, 1, 3, 6, 3, 1])         # 1.0: shifted (Euclidean: 5.29)
+</code></pre>
+<p>Small example, dtw([1, 3, 4], [1, 2, 4, 4]) = 1.0:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>base</th>
+<th>1</th>
+<th>2</th>
+<th>4</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>base</strong></td>
+<td>0</td>
+<td>∞</td>
+<td>∞</td>
+<td>∞</td>
+<td>∞</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>∞</td>
+<td>0</td>
+<td>1</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>∞</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>∞</td>
+<td>5</td>
+<td>3</td>
+<td>1</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Levenshtein</th>
+<th>DTW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data</td>
+<td>symbols</td>
+<td>numbers</td>
+</tr>
+<tr>
+<td>borders</td>
+<td><code>D[i][0] = i</code>, <code>D[0][j] = j</code></td>
+<td><code>INF</code>, except <code>D[0][0] = 0</code></td>
+</tr>
+<tr>
+<td>step cost</td>
+<td>0 or 1</td>
+<td><code>abs(difference)</code></td>
+</tr>
+<tr>
+<td>rule</td>
+<td><code>min(up + 1, left + 1, diag + cost)</code></td>
+<td><code>cost + min(up, left, diag)</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Why INF borders:</strong> DTW has no deletion. Every value must match at least one value on the other side, so a path that skips the start is illegal. INF marks "illegal"; it never wins a min.</li>
+<li>Also O(nm); the one-row trick works too. Faster approximations: the <strong>Sakoe-Chiba band</strong> (only fill cells within w of the diagonal → O(nw)) and <strong>downsampling</strong> (e.g. 100 readings per second → 10).</li>
+<li>Wrong tool: DTW on spelling makes "bookkeeper" vs "bokeper" cost 0 (repeated letters are free), so it misses doubled-letter mistakes. Levenshtein on measured floats almost never sees <code>==</code>, so every step costs 1 and the size of the difference is lost.</li>
+<li>Uses: spelling suggestions (nearest words by edit distance; sort by <code>(distance, word)</code> so ties are always in the same order), DNA, folk melodies, nearest-neighbour classification. In practice use a C library (<code>Levenshtein</code>, <code>dtaidistance</code>).</li>
+</ul>
+<hr />
+<h2 id="s7">7. NumPy and image similarity (W8)</h2>
+<h3 id="s7-1">7.1 The problem</h3>
+<p>A folder has 72 photos: 24 pictures, each saved at three sizes (full, half, thumbnail). Given one photo, find the most similar ones. A photo should be close to its own thumbnail, and the answer must not depend on image size.</p>
+<p>Plan: (1) read each photo into an array; (2) summarise it as a <strong>fixed-length</strong> vector (a colour histogram); (3) compare vectors with Euclidean distance and sort.</p>
+<h3 id="s7-2">7.2 Arrays ★</h3>
+<ul>
+<li>A photo is a 3-D array of shape <code>(height, width, 3)</code>: axis 0 = rows, axis 1 = columns, axis 2 = colour channel (red, green, blue).</li>
+<li><code>image.shape</code> → <code>(512, 768, 3)</code>; <code>image.ndim</code> → 3; <code>image.dtype</code> → <code>uint8</code> (whole numbers 0–255); <code>image.size</code> → 1179648 elements; <code>image.nbytes</code> → 1179648 (1 byte each).</li>
+<li><strong>One type, one block of memory</strong>: an array stores the numbers themselves. A Python list stores pointers to int objects, so a million ints take about 36 MB as a list but about 1 MB as a uint8 array.</li>
+</ul>
+<p><strong>Indexing rule ★</strong> (one index per axis; slices work as for lists):</p>
+<pre><code class="language-python">image[0, 0]            # shape (3,)          top-left pixel, all 3 channels
+image[0, 0, 1]         # one number          its green value
+image[:, :, 0]         # shape (512, 768)    red channel of the whole image
+image[:100, :100]      # shape (100, 100, 3) a 100 x 100 crop
+</code></pre>
+<blockquote>
+<p><strong>An integer index removes that axis; a slice keeps it.</strong></p>
+</blockquote>
+<p><strong>Quiz:</strong> shapes of <code>image[:, :, 0]</code>, <code>image[:100, :100]</code>, <code>image[0, 0]</code> for shape (512, 768, 3) → <strong>(512, 768), (100, 100, 3), (3,)</strong>.</p>
+<ul>
+<li><strong>A slice of an array is a view, not a copy</strong>: <code>image[:100, :100] = 0</code> changes the original image. Use <code>.copy()</code> to get a safe copy.</li>
+</ul>
+<p class="zh">中文：整数下标会让那个轴消失，切片会保留；NumPy 的切片是 view，改它会改原数组。</p>
+<h3 id="s7-3">7.3 Colour histograms</h3>
+<ul>
+<li>There are 256³ ≈ 16.7 million colours but only 393k pixels, so we <strong>bin</strong>: with 4 bins per channel each bin is 256 // 4 = 64 wide, and the bin number is <code>value // 64</code>. Pixel (200, 10, 70) goes in bin (3, 0, 1). That is 4 × 4 × 4 = 64 bins.</li>
+</ul>
+<p><strong>Quiz:</strong> 8 bins per channel: how many bins in total, and where does pixel (200, 10, 70) go?</p>
+<blockquote>
+<p>8 × 8 × 8 = <strong>512</strong> bins. Each bin is 256 // 8 = 32 wide: 200 // 32 = 6, 10 // 32 = 0, 70 // 32 = 2 → bin <strong>(6, 0, 2)</strong>.</p>
+</blockquote>
+<pre><code class="language-python">def histogram_numpy(image):           # loops over the 64 bins, not the 393k pixels
+    binned = image // WIDTH            # WIDTH = 64: every value is now 0..3
+    counts = np.zeros((B, B, B), dtype=int)
+    for r in range(B):
+        for g in range(B):
+            for b in range(B):
+                is_r = binned[:, :, 0] == r            # whole-image True/False map
+                is_g = binned[:, :, 1] == g
+                is_b = binned[:, :, 2] == b
+                counts[r, g, b] = np.sum(is_r &amp; is_g &amp; is_b)  # counts the Trues
+    return counts
+</code></pre>
+<ul>
+<li>The plain-Python version loops over every pixel (<code>for red, green, blue in image.reshape(-1, 3)</code>) and counts with a <code>Counter</code>. Both do the same arithmetic; the difference is <strong>who runs the loop</strong>: Python, one pixel at a time, or NumPy, in C, over the whole array.</li>
+<li><code>reshape(-1, 3)</code> turns the image into a list of pixels; <code>-1</code> means "work this size out". <code>reshape</code> does not move data, it relabels the same memory.</li>
+<li>Good habit: write the Python version first, then the NumPy version, and check they agree with <code>np.array_equal</code>.</li>
+</ul>
+<p><strong>Boolean masks ★</strong></p>
+<pre><code class="language-python">x = np.array([1, 5, 3, 9, 2])
+x &gt; 2              # array([False,  True,  True,  True, False])  same shape
+np.sum(x &gt; 2)      # 3                  sum counts the Trues
+x[x &gt; 2]           # array([5, 3, 9])   a mask selects items
+(x &gt; 2) &amp; (x &lt; 9)  # element-wise AND: use &amp; | ~ with brackets, not and/or
+</code></pre>
+<h3 id="s7-4">7.4 Comparing photos ★</h3>
+<p>Each photo's 4 × 4 × 4 counts become one row of 64 numbers, so <code>X.shape == (72, 64)</code>. From now on it is just a table of features.</p>
+<pre><code class="language-python">def distances_to(X, x):                    # one row against every row
+    return np.linalg.norm(X - x, axis=1)   # (72, 64) - (64,) broadcasts -&gt; (72,)
+
+def most_similar(X, i, k=3):
+    d = distances_to(X, X[i])
+    d[i] = np.inf                          # a photo is not its own neighbour
+    return np.argsort(d)[:k]               # positions of the k smallest
+</code></pre>
+<ul>
+<li>Euclidean distance: <code>np.sqrt(np.sum((a - b) ** 2))</code> = <code>np.linalg.norm(a - b)</code>.</li>
+<li><strong><code>argsort</code> returns positions, not values</strong>: <code>np.argsort(np.array([0.4, 0.1, 0.9]))</code> → <code>[1, 0, 2]</code> (the smallest is at position 1).</li>
+<li><strong>Fancy indexing</strong>: index an array with an array of positions, e.g. <code>names[most_similar(P, 0)]</code>.</li>
+</ul>
+<p><strong><code>axis=</code> is the axis that disappears ★</strong></p>
+<pre><code class="language-python">X = np.array([[0, 1, 2],
+              [3, 4, 5]])
+X.sum(axis=0)     # array([3, 5, 7])   down the columns: rows disappear
+X.sum(axis=1)     # array([ 3, 12])    along each row: columns disappear
+X.sum()           # 15
+</code></pre>
+<p><strong>Quiz (5-mark story):</strong> with raw counts, a thumbnail only matched other thumbnails. Why, and what fixed it?</p>
+<blockquote>
+<p>Raw counts depend on size: a thumbnail has about 18k pixels and a full photo about 393k, so all of a thumbnail's counts are small and it ends up close to other thumbnails. The distance measures pixel count, not colour. Fix: divide each row by its own total so each row holds proportions that sum to 1.</p>
+</blockquote>
+<pre><code class="language-python">def as_proportions(X):
+    return X / X.sum(axis=1).reshape(-1, 1)    # (72, 64) / (72, 1)
+
+as_proportions(np.array([[1.0, 3.0], [10.0, 30.0]]))
+# array([[0.25, 0.75],
+#        [0.25, 0.75]])     rows that were 10x apart are now equal
+</code></pre>
+<ul>
+<li><code>X.sum(axis=1)</code> has shape (72,). Reshaping to (72, 1) makes it a <strong>column</strong>, so each row is divided by its own total.</li>
+<li><strong>Trap:</strong> <code>X / X.sum(axis=1)</code> is (72, 64) / (72,): aligned on the right, 64 vs 72 → ValueError.</li>
+</ul>
+<p><strong>Distance matrix</strong> <code>D = cdist(P, P)</code>, shape (72, 72), every row against every row:</p>
+<ul>
+<li><strong>square</strong> (n × n), <strong>symmetric</strong>, <strong>zeros on the diagonal</strong> (each photo vs itself).</li>
+<li>Along the diagonal you can see 3 × 3 blocks: the full, half and thumbnail versions of one picture are close to each other.</li>
+<li><strong>Why row order matters:</strong> in random order you see no structure. If similar items are next to each other, blocks of small distances appear along the diagonal (clusters).</li>
+<li>Comparing all pairs of n items takes n(n−1)/2 comparisons → O(n²).</li>
+</ul>
+<h3 id="s7-5">7.5 Vectorisation and broadcasting ★</h3>
+<p><strong>Vectorisation</strong>: arithmetic on arrays works element by element, so a function written for one number often works on a whole array.</p>
+<pre><code class="language-python">def f(x):
+    return 2 * x ** 2 - 10
+
+f(3)                                        # 8
+f(np.array([0, 1, 2, 3]))                   # array([-10,  -8,  -2,   8])
+np.array([1, 2, 3]) * np.array([2, 3, 4])   # array([ 2,  6, 12]), shape (3,)
+</code></pre>
+<p><strong>Exam (Autumn Q4):</strong> shape of <code>np.array([1, 2, 3]) * np.array([2, 3, 4])</code> → <strong>(3,)</strong> (element-wise, not a matrix product).</p>
+<p><strong>Broadcasting rule ★</strong></p>
+<blockquote>
+<p>Line the shapes up on the <strong>right</strong> and pad the shorter one with 1s on the left. Each pair of sizes must be <strong>equal, or one of them must be 1</strong>. The result takes the larger size in each position. Otherwise: ValueError. No data is actually copied.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(3, 2)</td>
+<td>(3,)</td>
+<td><strong>ValueError</strong> (2 vs 3) ← 2025/26 Q8</td>
+</tr>
+<tr>
+<td>(3, 2)</td>
+<td>(2,)</td>
+<td>(3, 2) ← 2025/26 Q9</td>
+</tr>
+<tr>
+<td>(3, 1)</td>
+<td>(1, 4)</td>
+<td>(3, 4) ← Autumn Q9</td>
+</tr>
+<tr>
+<td>(72, 64)</td>
+<td>(64,)</td>
+<td>(72, 64)</td>
+</tr>
+<tr>
+<td>(72, 64)</td>
+<td>(72, 1)</td>
+<td>(72, 64)</td>
+</tr>
+<tr>
+<td>(2, 1, 4)</td>
+<td>(3, 1)</td>
+<td>(2, 3, 4)</td>
+</tr>
+<tr>
+<td>(6,)</td>
+<td>(2,)</td>
+<td><strong>ValueError</strong> ← Sample Q12</td>
+</tr>
+<tr>
+<td>(2,)</td>
+<td>a number</td>
+<td>(2,): <code>np.array([1, 2]) + 3</code> → <code>array([4, 5])</code> ← Sample Q8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exam (Sample Q12, 2 marks):</strong> a has 6 numbers, b = <code>np.array([10, 100])</code>. Does <code>a + b</code> work?</p>
+<blockquote>
+<p>No. The shapes are (6,) and (2,); lined up on the right, 6 and 2 differ and neither is 1, so they cannot be broadcast (ValueError).</p>
+</blockquote>
+<p><strong>Exam (Autumn Q17, 5 marks: pad on the left [1], loop over pairs [1], the three-way check [2], return value [1]):</strong> write an algorithm to decide if two arrays can be broadcast.</p>
+<pre><code class="language-python">def can_broadcast(shape_a, shape_b):
+    n = max(len(shape_a), len(shape_b))
+    a = (1,) * (n - len(shape_a)) + tuple(shape_a)  # pad on the left with 1s
+    b = (1,) * (n - len(shape_b)) + tuple(shape_b)
+    for x, y in zip(a, b):                            # each pair of sizes
+        if x != y and x != 1 and y != 1:              # equal, or either is 1
+            return False
+    return True
+</code></pre>
+<p>Shorter version from the exercise: <code>for n, m in zip(reversed(X.shape), reversed(Y.shape))</code>, because <code>zip</code> stops at the shorter one. Only the shapes are needed, never the values.</p>
+<p><strong>Using <code>reshape(-1, 1)</code>:</strong></p>
+<pre><code class="language-python">z = A + b.reshape(-1, 1) + c + d        # z[i, j] = A[i, j] + b[i] + c[j] + d
+row = np.arange(1, n + 1)
+times_table = row.reshape(-1, 1) * row  # (n, 1) * (n,) -&gt; (n, n)
+</code></pre>
+<p>Why does b need reshaping but c does not? Lined up on the right, a shape (m,) runs along the <strong>columns</strong>, which is the direction c[j] changes. b must change along the <strong>rows</strong>, so it must become (n, 1).</p>
+<p><strong><code>@</code> is matrix multiplication</strong> (for two 1-D arrays, the dot product). Grey image: <code>gray = image @ np.array([0.2126, 0.7152, 0.0722])</code>: (h, w, 3) @ (3,) → (h, w), one axis fewer, floats not uint8.</p>
+<p><strong>Other functions you may see</strong></p>
+<ul>
+<li><code>np.diff(x)</code>: differences between neighbours, length <strong>n − 1</strong>.<ul>
+<li><strong>Exam (2025/26 Q15, 2 marks):</strong> for a time series x of length n, True/False for "did it go up" at each step → <strong><code>np.diff(x) &gt; 0</code></strong>, giving <strong>n − 1</strong> values.</li>
+<li><strong>Exam (Sample Q4):</strong> <code>np.diff(np.ones(100))</code> → <strong>shape (99,), all 0.0</strong>.</li>
+</ul>
+</li>
+<li><code>np.linspace(0, 1, 100, endpoint=False)</code>: 100 evenly spaced numbers; <code>np.random.random((100,))</code>: 100 random numbers in [0, 1).<ul>
+<li><strong>Exam (2024/25 Q2c, Sample Q19, 5 marks):</strong> <code>z = x &lt; y</code> → <strong>it runs: both shapes are (100,), so the comparison is element-wise; z is a bool array of shape (100,).</strong></li>
+</ul>
+</li>
+</ul>
+<h3 id="s7-6">7.6 Is NumPy faster? Does complexity change? ★</h3>
+<ul>
+<li>Both histogram functions visit every pixel once: both are <strong>O(h × w)</strong>. <strong>NumPy does not change the complexity class</strong>; you cannot count pixels without visiting them. But it is much faster (about 25× here: 1737 ms → 70 ms).</li>
+<li><strong>Why it is faster:</strong> for every element, Python must unbox the int object, look up <code>__add__</code>, create a new object for the result, and re-check the loop in the interpreter. NumPy runs a compiled C loop over bytes that sit next to each other in memory, and checks the type only once.</li>
+<li>W7 got faster with a <strong>better algorithm</strong> (lower complexity). W8 gets faster with a <strong>faster implementation</strong> (smaller constant).</li>
+<li>NumPy does not help with: small arrays (each call has a fixed cost), non-numeric data (strings, dicts), truly sequential work (Newton's method, graph search), or Python loops over arrays (<code>for i in range(len(x)): y[i] = x[i] * 2</code> is still slow).</li>
+</ul>
+<p class="zh">中文：NumPy 快是因为循环在 C 里跑，只是常数变小，复杂度不变；数组存原始数值，所以省内存。</p>
+<p><strong>Exam answers</strong></p>
+<ul>
+<li>
+<p><strong>2025/26 Q14 (2 marks):</strong> Does vectorisation improve time complexity? Does it save memory?</p>
+<blockquote>
+<p><strong>No and yes.</strong> It is faster, but the time complexity is the same (the same number of operations, done in C). It saves memory (raw values instead of pointers to Python objects), but the space complexity class is the same.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>2024/25 Q2a (5 marks):</strong> no change to time complexity [2]; it does save memory [3].</p>
+</li>
+<li><strong>Autumn Q13 (2 marks):</strong> speed-up? <strong>Yes.</strong> Lower time complexity? <strong>No.</strong></li>
+<li><strong>Sample Q5 (1 mark):</strong> main benefit of vectorisation → <strong>code executes faster.</strong></li>
+<li><strong>2023/24 Q2b (4 marks):</strong> two advantages → <strong>speed [2]; shorter code without explicit loops, which is easier to read and has fewer bugs [2].</strong></li>
+</ul>
+<hr />
+<h2 id="s8">8. pandas, KNN, sklearn and experiments (W9)</h2>
+<p>Scope reminder: pandas, sklearn and matplotlib functions are <strong>not examinable as code</strong>, but the ideas are. From the main W09 program, only our <strong>KNN class</strong>, <code>itertools.product</code>, <code>cross_val_score</code> and <code>train_test_split</code> are examinable.</p>
+<h3 id="s8-1">8.1 The goal</h3>
+<ul>
+<li>Produce a paper's <strong>results table and figure</strong> with code. Rows and columns are the things we vary; each cell is a summary (usually the <strong>mean</strong>, sometimes ± standard deviation) of several runs; one row is a <strong>baseline</strong> (a simple method).</li>
+<li>Why automate: copying numbers by hand is slow and error-prone. If a reviewer asks for one more setting, you find a bug, or you forget the settings six months later, you just re-run.</li>
+<li>Question: from bill length, bill depth, flipper length and body mass, can we tell a male penguin from a female (344 penguins)? This is <strong>classification</strong>: predict one of a fixed set of labels.</li>
+</ul>
+<h3 id="s8-2">8.2 pandas ideas</h3>
+<ul>
+<li>
+<p><strong>A DataFrame is like a dict of columns.</strong> In <code>df["body_mass_g"]</code> the key is the column name and the value is the whole column, a <strong>Series</strong> (a NumPy array with labels). All columns share one index.</p>
+<p><strong>Quiz:</strong> in <code>df["body_mass_g"]</code>, what are the key and the value? → The key is the column name (a string); the value is the whole column as a Series.</p>
+</li>
+<li>
+<p>Select rows with a boolean condition: <code>df[df["body_mass_g"] &gt; 5000]</code> (just like a NumPy mask).</p>
+</li>
+<li>Body mass has standard deviation 802 g; bill depth has 2 mm. This matters for KNN.</li>
+<li>A missing value is <strong>NaN</strong>. NaN is not equal to anything, not even itself, so test with <code>.isna()</code>, not <code>==</code>.</li>
+<li><strong>Missing input vs missing label:</strong> a missing measurement (input) can be <strong>imputed</strong> (filled, e.g. with the median); a wrong guess only makes learning harder. A missing <strong>label</strong> must not be filled: we would be scoring the model against our own guess. <strong>Drop those rows</strong> (344 → 333).</li>
+<li><strong>One-hot encoding</strong> (dummy variables): models cannot use text like "Gentoo", and there is no sensible distance between categories. Replace the column with one 0/1 column per value; each row has exactly one 1.</li>
+</ul>
+<p><strong>Exam (2024/25 Q2b, 5 marks):</strong> one-hot encode <code>[['red'], ['orange'], ['green'], ['orange'], ['red']]</code>.</p>
+<table>
+<thead>
+<tr>
+<th>value</th>
+<th>green</th>
+<th>orange</th>
+<th>red</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>red</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>orange</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>green</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>orange</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>red</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>sklearn and pandas sort the categories alphabetically, as above. The marking scheme used order of appearance (red, orange, green). <strong>Label your columns</strong>, and either order is correct.</p>
+<ul>
+<li>X is a table of numbers (rows = samples, columns = features); y has one label per row.</li>
+</ul>
+<h3 id="s8-3">8.3 k-nearest neighbours ★</h3>
+<p>To label a new penguin: (1) compute its distance to every known penguin; (2) take the k closest; (3) they vote. There is no real training; <strong>"fit" just remembers the data</strong>. All the work happens in <code>predict</code>.</p>
+<ul>
+<li><strong>Effect of k:</strong> k = 1 follows the single closest point (sensitive to odd samples); a large k smooths away detail; <strong>k = the number of training points predicts the most common label for every query</strong> (the same as the DummyClassifier). The best k is usually in the middle.</li>
+<li><strong>Scale first ★:</strong> with standard deviations of 802 and 2, the distance is almost all body mass. <strong>StandardScaler</strong> subtracts each column's mean and divides by its standard deviation, so every column has mean 0, standard deviation 1, and equal weight.</li>
+</ul>
+<p><strong>Quiz:</strong> k equal to the training-set size predicts what? → The most common training label, for every query; just like DummyClassifier.</p>
+<p><strong>Quiz:</strong> body mass std 802, bill depth std 2: what goes wrong in k-NN, and what fixes it? → The distance is dominated by body mass, so the other features hardly count. Fix: StandardScaler (mean 0, std 1 per column).</p>
+<pre><code class="language-python">from collections import Counter
+import numpy as np
+from scipy.spatial.distance import cdist
+from sklearn.base import BaseEstimator, ClassifierMixin
+
+class KNN(BaseEstimator, ClassifierMixin):        # gives get_params, set_params, score
+    def __init__(self, k=5, metric=&quot;euclidean&quot;):
+        self.k = k                                # only store the arguments
+        self.metric = metric
+
+    def fit(self, X, y):
+        self.X_ = np.asarray(X, dtype=float)      # learned state: trailing _
+        self.y_ = np.asarray(y)
+        self.classes_ = np.unique(y)
+        return self                               # allows KNN().fit(X, y).predict(Q)
+
+    def predict(self, X):
+        distances = cdist(np.asarray(X, dtype=float), self.X_, metric=self.metric)
+        nearest = np.argsort(distances, axis=1)[:, :self.k]   # k closest per row
+        return np.array([Counter(self.y_[row]).most_common(1)[0][0]
+                         for row in nearest])     # majority vote
+</code></pre>
+<p>How <code>predict</code> works: <code>cdist</code> gives every query-to-training distance, shape (n_query, n_train); <code>argsort(axis=1)</code> puts the nearest first in each row; <code>[:, :self.k]</code> keeps k of them; <code>self.y_[row]</code> gets their labels; <code>Counter(...).most_common(1)</code> gives e.g. <code>[('Female', 26)]</code>, and <code>[0][0]</code> takes <code>'Female'</code>.</p>
+<p><strong>The four sklearn conventions ★</strong> (learn them and the reasons):</p>
+<ol>
+<li><code>__init__</code> <strong>only stores its arguments</strong>. Other sklearn code (<code>clone</code>, <code>GridSearchCV</code>) reads the <code>__init__</code> signature and expects <code>self.k</code>. So <strong>data is never passed to the constructor</strong>.</li>
+<li><strong>Anything learned gets a trailing underscore</strong> (<code>X_</code>, not <code>X</code>), which marks it as an output of <code>fit</code>.</li>
+<li><strong><code>fit</code> returns <code>self</code></strong>, so <code>est.fit(X, y).predict(X)</code> works.</li>
+<li><strong>Inherit <code>BaseEstimator</code> and <code>ClassifierMixin</code></strong> to get <code>get_params</code>, <code>set_params</code> and <code>score</code> (accuracy) for free.</li>
+</ol>
+<p class="zh">中文：四条约定：构造器只存参数；学到的属性加下划线；fit 返回 self；继承两个基类免费得到 score。</p>
+<p>Usage:</p>
+<pre><code class="language-python">model = KNN(k=5)                # create, with hyperparameters
+model.fit(X_train, y_train)     # learn
+model.predict(X_test)           # one label per row; input must be 2-D
+model.score(X_test, y_test)     # accuracy: higher is better
+</code></pre>
+<p><strong>Exam (2025/26 Q13, 2 marks):</strong> what happens if we predict before fit? How does sklearn know?</p>
+<blockquote>
+<p><code>predict</code> raises an error (NotFittedError). sklearn checks for the fitted attributes, the ones ending in an underscore such as <code>X_</code>; before <code>fit</code> they do not exist.</p>
+</blockquote>
+<p><strong>Exam (2024/25 Q2e, Sample Q21, 5 marks):</strong> what is wrong?</p>
+<pre><code class="language-python">from sklearn.tree import DecisionTreeRegressor
+dt = DecisionTreeRegressor(X_train, y_train)
+dt.score(X_test, y_test)
+</code></pre>
+<blockquote>
+<p>Two mistakes. (1) Data cannot be passed to the constructor; <code>__init__</code> only takes hyperparameters, so this is a TypeError [2]. (2) <code>fit</code> is never called before <code>score</code> [3]. Correct:</p>
+</blockquote>
+<pre><code class="language-python">dt = DecisionTreeRegressor()
+dt.fit(X_train, y_train)
+dt.score(X_test, y_test)        # for a regressor, score is R^2
+</code></pre>
+<p><strong>Exam (2023/24 Q2c, 8 marks):</strong> given <code>nearest_neighbour(Q, X)</code> (returns the index of the point in X nearest to Q), write a 1-NN classifier with the sklearn API.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.base import BaseEstimator, ClassifierMixin       # [1]
+
+class OneNearestNeighbours(BaseEstimator, ClassifierMixin):   # [1]
+    def fit(self, X, y):                                      # [2]
+        self.X_ = np.asarray(X)
+        self.y_ = np.asarray(y)
+        return self
+    def predict(self, X):                                     # [2 + 2]
+        idx = [nearest_neighbour(q, self.X_) for q in X]      # one index per query
+        return self.y_[idx]
+</code></pre>
+<p>No <code>score</code> needed: ClassifierMixin provides it.</p>
+<p><strong>Exam (2025/26 Q10):</strong> method inherited from ClassifierMixin → <strong>score</strong>.</p>
+<p><strong>Quiz:</strong> why <code>self.X_</code> and not <code>self.X</code>? → The underscore marks state <strong>learned in <code>fit</code></strong>, as opposed to hyperparameters stored by <code>__init__</code>. For k-NN, the learned state is just the stored training data.</p>
+<p><strong>Duck typing again:</strong></p>
+<pre><code class="language-python">for est in [KNN(k=5), KNeighborsClassifier(5),
+            DecisionTreeClassifier(), DummyClassifier()]:
+    print(cross_val_score(est, X, y, cv=cv).mean())
+</code></pre>
+<p><code>cross_val_score</code> never checks the type; it only needs <code>fit</code>, <code>predict</code> and <code>score</code>. So it is <strong>polymorphic</strong>.</p>
+<p><strong>Baseline:</strong> <code>DummyClassifier(strategy="most_frequent")</code> always predicts the most common training label (about 0.50 here). It gives a point of comparison.</p>
+<h3 id="s8-4">8.4 Designing the experiment ★</h3>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Levels</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>normalisation</td>
+<td>off, on</td>
+<td>data representation</td>
+</tr>
+<tr>
+<td>categorical features</td>
+<td>off, on</td>
+<td>data representation</td>
+</tr>
+<tr>
+<td>metric</td>
+<td>euclidean, manhattan, chebyshev</td>
+<td>model hyperparameter</td>
+</tr>
+<tr>
+<td>k</td>
+<td>1, 3, 5, 9, 15, 25, 45</td>
+<td>model hyperparameter</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Model hyperparameters (k) belong in the model's <code>__init__</code>. Data choices (use categorical columns?) do not depend on the model, so they belong in the <strong>experiment loop</strong>.</li>
+<li><strong>One factor at a time (OFAT)</strong> misses <strong>interactions</strong> (e.g. the best k without scaling differs from the best k with scaling). Use a <strong>full factorial</strong> design: every combination, 2 × 2 × 3 × 7 = <strong>84</strong> cells.</li>
+</ul>
+<pre><code class="language-python">import itertools
+
+for cats, norm, metric, k in itertools.product(CATEGORICALS, NORMS, METRICS, KS):
+    ...                       # all 84 combinations
+
+list(itertools.product(&quot;ab&quot;, [1, 2]))       # [('a', 1), ('a', 2), ('b', 1), ('b', 2)]
+list(itertools.combinations(&quot;abc&quot;, 2))      # [('a', 'b'), ('a', 'c'), ('b', 'c')]
+</code></pre>
+<p><strong>Exam (Autumn Q12, 2 marks):</strong> two morning and two afternoon sessions (Session 1, Session 2), Monday to Friday. Print every session name with <code>itertools.product</code>.</p>
+<pre><code class="language-python">import itertools
+
+days = [&quot;Monday&quot;, &quot;Tuesday&quot;, &quot;Wednesday&quot;, &quot;Thursday&quot;, &quot;Friday&quot;]
+times = [&quot;Morning&quot;, &quot;Afternoon&quot;]
+sessions = [1, 2]
+for d, t, s in itertools.product(days, times, sessions):
+    print(f&quot;{d} {t} Session {s}&quot;)
+</code></pre>
+<p><strong>Hold out a test set first ★</strong></p>
+<pre><code class="language-python">dev, test = train_test_split(rows, test_size=0.2, stratify=y, random_state=SEED)
+</code></pre>
+<ul>
+<li>Put the test set aside and use it <strong>once, at the end</strong>. Make every choice (k, metric, scaling, columns) on the <strong>development set</strong> only.</li>
+<li><code>stratify=y</code> keeps the same male/female mix in both parts; <code>random_state=SEED</code> makes it repeatable.</li>
+<li>One split is not enough: 10 different splits gave accuracies from 0.87 to 0.97. A single number with no error bar is "an anecdote", not a result.</li>
+</ul>
+<p><strong>Repeated cross-validation:</strong> <code>RepeatedStratifiedKFold(n_splits=5, n_repeats=6)</code> shuffles, cuts the data into 5 folds, trains on 4 and tests on 1, rotates, then repeats with a new shuffle 6 times → <strong>30 scores</strong>. Report <strong>mean ± standard deviation</strong>.</p>
+<pre><code class="language-python">cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=6, random_state=SEED)
+scores = cross_val_score(estimator, X_dev, y_dev, cv=cv)    # 30 scores
+print(scores.mean(), scores.std())
+</code></pre>
+<ul>
+<li>Put the split and CV set-up in a <strong>protocol function</strong>, so nothing depends on unwritten knowledge.</li>
+</ul>
+<p><strong>Data leakage ★</strong></p>
+<ul>
+<li>The test data must stay unseen. StandardScaler <strong>learns</strong> a mean and standard deviation, so it must learn them from the training data only.</li>
+<li>Scaling the whole dataset before splitting leaks test information and makes results look better than they are.</li>
+<li>Fix: <code>make_pipeline(StandardScaler(), KNN(k=k))</code>. In each CV split the scaler is fitted on the training folds only. (Pipeline code is not examinable; the idea is.)</li>
+</ul>
+<p class="zh">中文：数据泄漏 = 测试数据的信息进了训练（比如先对全部数据标准化）。解决：只在训练部分上 fit scaler（用 pipeline）。</p>
+<p><strong>The test score is usually a bit lower than the CV score</strong> (e.g. 0.9179 → 0.9104), because we picked the best of 84 settings by CV score, and the best of many is lifted by luck. The test score is the honest one.</p>
+<p><strong>A fair experiment needs three things:</strong> hold data back, repeat to get an error bar, and compare with a baseline.</p>
+<h3 id="s8-5">8.5 Running and reporting</h3>
+<ul>
+<li><strong>Tidy data</strong>: one row per run, with all its inputs and outputs (2880 rows in results.csv).</li>
+<li><strong>Embarrassingly parallel</strong>: CV runs are independent, so <code>cross_val_score(..., n_jobs=-1)</code> uses all CPU cores.</li>
+<li><strong>Checkpointing</strong>: append each finished cell to the CSV (<code>mode="a"</code>). After a crash, re-run and it continues: <code>todo = planned_cells() - done</code> (a set difference).</li>
+<li><strong>Long → wide</strong>: results are saved long (one row per run); paper tables are wide. <code>pivot_table(index=..., columns=..., values=...)</code> makes the table and takes the mean. <code>groupby(...)["accuracy"].agg(["mean", "std"])</code> splits into groups and summarises each.</li>
+<li>Matplotlib ideas: a <strong>figure</strong> is the page, an <strong>axes</strong> is one plot on it. Use <code>sharey=True</code> so panels can be compared. <strong>Error bars</strong> show the standard deviation over 30 runs; if two lines' error bars overlap a lot, the difference may not be significant. Draw the baseline as a horizontal line. Save as png (pixels) and pdf (vector, for LaTeX).</li>
+</ul>
+<p><strong>Reading the results</strong> (possible concept question):</p>
+<ul>
+<li>Normalisation helps a lot (0.75 → 0.88).</li>
+<li>The three metrics differ by 1.7 points, but the spread within a cell is 4.4 points → <strong>not significant</strong>.</li>
+<li>k is best in the middle.</li>
+<li>Categorical features made things worse, but only with normalisation on → the two factors <strong>interact</strong>. Only a factorial design shows this.</li>
+<li>Some factors having no effect is a normal result.</li>
+</ul>
+<hr />
+<h2 id="s9">9. Open questions</h2>
+<h3 id="s9-1">9.1 Generative AI (2024/25: 10 marks; Autumn 2025/26: 5 marks)</h3>
+<p>Typical question: "How has generative AI changed how you read, write, and understand code?" or "How will AI code generation affect programming in universities and industry?"</p>
+<p>Marking: <strong>2 marks per point = 1 for a relevant statement + 1 for evidence or a specific example.</strong> Positive or negative views are both fine. Write 5 or more bullets, each with an example. Pick 5–6 of these:</p>
+<ul>
+<li><strong>Faster first drafts, but I must read more carefully.</strong> An assistant writes a BFS in seconds, but I still check it uses <code>popleft</code> (a queue) and a visited set; a <code>pop</code> would silently make it DFS and lose the shortest-path guarantee.</li>
+<li><strong>Reading and reviewing code is now the core skill.</strong> At work we judge, discuss and take responsibility for code. This module's interviews ("what does this line do? what is its complexity?") test exactly this.</li>
+<li><strong>AI is a great tutor if I use it to learn, not to avoid learning</strong> (Zvi Mowshowitz). I try an exercise first, then ask an LLM to explain an error, e.g. why <code>[[0] * m] * n</code> makes every row the same list.</li>
+<li><strong>It can be confidently wrong.</strong> Generated code can fail edge cases: an empty string, an off-by-one in a DP table, an unhashable state used as a dict key. Doctests and my own understanding catch these.</li>
+<li><strong>Universities face deskilling and plagiarism.</strong> Ted Chiang compares getting ChatGPT to write your essays to bringing a forklift into the weight room: the work is done but you build no strength. Assessment is moving to interviews, closed-book exams and explaining your own code.</li>
+<li><strong>In industry, boilerplate is automated, so value moves to</strong> breaking problems down, choosing algorithms and data structures (a set gives O(1) membership, a list O(n)), testing, security, and responsibility for shipped code.</li>
+<li><strong>You still need understanding to know what is possible</strong>, to ask the right question, and to notice when a suggested solution is exponential (naive recursive edit distance) when an O(nm) DP solution exists.</li>
+</ul>
+<h3 id="s9-2">9.2 Favourite standard-library module (Autumn Q15, 2 marks)</h3>
+<p>Any <strong>standard-library</strong> module (not NumPy or pandas) plus one sentence:</p>
+<blockquote>
+<p><code>collections</code>, because <code>Counter</code>, <code>defaultdict</code> and <code>deque</code> turn counting, grouping and an O(1) queue for BFS into one line each.</p>
+</blockquote>
+<p>Alternatives: <code>itertools</code> (<code>product</code> gives a full factorial design in one line); <code>functools</code> (<code>@cache</code> turns exponential recursion into linear time).</p>
+<hr />
+<h2 id="s10">10. Mock paper (this year's format)</h2>
+<p>Do this with the book closed, in 60 minutes, then check the answers. The questions use this year's lecture content in the style of past papers.</p>
+<h3>1-mark questions</h3>
+<p><strong>1.</strong> What is <code>"abcdef"[-3:] + "abcdef"[:2]</code>?
+A) <code>"defab"</code>  B) <code>"cdeab"</code>  C) <code>"defabc"</code>  D) IndexError</p>
+<p><strong>2.</strong> <code>c = Counter("hello")</code>. What is <code>(c["l"], c["z"])</code>?
+A) <code>(2, KeyError)</code>  B) <code>(2, 0)</code>  C) <code>(1, 0)</code>  D) <code>(2, None)</code></p>
+<p><strong>3.</strong> Which can be a dict key?
+A) <code>[1, 2]</code>  B) <code>{1: 2}</code>  C) <code>(1, [2])</code>  D) <code>(1, (2, 3))</code></p>
+<p><strong>4.</strong> After <code>g = (x for x in range(4)); next(g); a = list(g); b = list(g)</code>, what is <code>b</code>?
+A) <code>[0, 1, 2, 3]</code>  B) <code>[1, 2, 3]</code>  C) <code>[]</code>  D) TypeError</p>
+<p><strong>5.</strong> Time complexity in terms of n = len(words)?</p>
+<pre><code class="language-python">def unique(words):
+    seen = []
+    for w in words:
+        if w not in seen:
+            seen.append(w)
+    return seen
+</code></pre>
+<p>A) O(n)  B) O(n log n)  C) O(n²)  D) O(1)</p>
+<p><strong>6.</strong> Which change turns our BFS into DFS?
+A) <code>came_from = {start: None}</code>  B) <code>frontier.popleft()</code> → <code>frontier.pop()</code>  C) <code>if nxt not in came_from</code>  D) <code>return path_to(came_from, state)</code></p>
+<p><strong>7.</strong> <code>image.shape</code> is <code>(480, 640, 3)</code>. What is <code>image[10, :, 2].shape</code>?
+A) <code>(640,)</code>  B) <code>(480,)</code>  C) <code>(640, 3)</code>  D) <code>(1, 640, 1)</code></p>
+<p><strong>8.</strong> <code>X = np.ones((5, 4))</code>. What is <code>X.sum(axis=0).shape</code>?
+A) <code>(5,)</code>  B) <code>(4,)</code>  C) <code>(5, 4)</code>  D) <code>()</code></p>
+<p><strong>9.</strong> What is the result of <code>np.ones((4, 3)) + np.ones((4,))</code>?
+A) shape (4, 3)  B) shape (4, 4)  C) shape (3, 4)  D) ValueError</p>
+<p><strong>10.</strong> Which is <strong>not</strong> a requirement for memoising a function?
+A) arguments are hashable  B) the same arguments always give the same result  C) the function is recursive  D) all are requirements</p>
+<h3>2-mark questions</h3>
+<p><strong>11.</strong> What happens, and how do you fix it?</p>
+<pre><code class="language-python">xs = [3, 1, 2]
+xs = xs.sort()
+print(xs[0])
+</code></pre>
+<p><strong>12.</strong> What does this print, why, and how do you fix it?</p>
+<pre><code class="language-python">D = [[0] * 4] * 3
+D[0][0] = 1
+print(D)
+</code></pre>
+<p><strong>13.</strong> A Caesar cracker picks the candidate with the most e, t, a, o, i, n. It works on long messages but turns "khoor zruog" into "ebiil tloia". Why, and how could it be improved?</p>
+<p><strong>14.</strong> For the two-row edit distance, what is the space complexity, and what do we lose compared with the full table?</p>
+<p><strong>15.</strong> SimpleDict without <code>__contains__</code>: <code>k in d</code> still works but is slow. Why does it work, and what is its complexity?</p>
+<h3>5-mark questions</h3>
+<p><strong>16.</strong> For the nested-dict BOM in 3.1, write a <strong>generator</strong> <code>steel_parts(node)</code> that yields every steel leaf, one at a time. Give one advantage over returning a list.</p>
+<p><strong>17.</strong> Fill in the edit-distance table for "sun" → "sat". Give the distance, one set of edits, and the time and space complexity.</p>
+<p><strong>18.</strong> Explain why BFS reaches each state by a shortest path. What is its time complexity? Why is BFS unsuitable when edges have weights, and what should be used instead?</p>
+<p><strong>19.</strong> When does SimpleDict grow? Why must every pair be re-inserted instead of copying the old buckets? What time/space trade-off does this design make?</p>
+<p><strong>20.</strong> Write <code>__init__</code>, <code>fit</code> and <code>predict</code> for a KNN classifier following sklearn conventions. Explain why <code>fit</code> returns <code>self</code> and why learned attributes end in an underscore.</p>
+<p><strong>21.</strong> A colleague says: "I standardised the whole dataset, then tried k = 1..45 and 3 metrics on one train/test split, and I report the best test accuracy, 0.95." List at least four problems and how to fix each.</p>
+<hr />
+<h3>Answers</h3>
+<p><strong>1–10:</strong> 1 <strong>A</strong> (<code>"def" + "ab"</code>) · 2 <strong>B</strong> (a Counter's missing key is 0) · 3 <strong>D</strong> (lists and dicts are unhashable, and so is a tuple containing a list) · 4 <strong>C</strong> (the generator was used up by the first <code>list</code>) · 5 <strong>C</strong> (list <code>in</code> is O(n), inside a loop → O(n²); a set would give O(n)) · 6 <strong>B</strong> · 7 <strong>A</strong> (integer indices remove axes 0 and 2) · 8 <strong>B</strong> (axis 0 disappears) · 9 <strong>D</strong> (on the right, 3 vs 4, neither is 1) · 10 <strong>C</strong></p>
+<p><strong>11.</strong> <code>xs.sort()</code> sorts in place and returns None, so <code>xs</code> becomes None and <code>xs[0]</code> raises TypeError [1]. Fix: call <code>xs.sort()</code> without assigning, or use <code>xs = sorted(xs)</code> [1].</p>
+<p><strong>12.</strong> It prints <code>[[1, 0, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]]</code>, because <code>* 3</code> makes three references to the same inner list [1]. Fix: <code>D = [[0] * 4 for _ in range(3)]</code> [1].</p>
+<p><strong>13.</strong> The score just counts common letters; on 11 characters that count is mostly noise, so a wrong decoding can score higher [1]. Fix: more text, or a better model such as real letter frequencies or common words like "the" [1].</p>
+<p><strong>14.</strong> O(m) space, or O(min(n, m)) with the shorter sequence second; time is still O(nm) [1]. We can no longer recover the edits, because the traceback needs the whole table [1].</p>
+<p><strong>15.</strong> Without <code>__contains__</code>, Python falls back on <code>__iter__</code> and compares every key [1]. So <code>in</code> is O(n), wasting the hashing. A <code>__contains__</code> that searches only <code>self._bucket(key)</code> makes it O(1) [1].</p>
+<p><strong>16.</strong></p>
+<pre><code class="language-python">def steel_parts(node):
+    if &quot;children&quot; not in node:                 # base case: a leaf
+        if node[&quot;material&quot;] == &quot;steel&quot;:
+            yield node
+    else:                                      # recursive case
+        for c in node[&quot;children&quot;]:
+            yield from steel_parts(c)
+</code></pre>
+<blockquote>
+<p>Base case: yield the leaf if it is steel [1]. Recursive case: <code>yield from</code> each child [1], so the code has the same shape as the tree [1]. Advantage: it is lazy; it uses memory for one item, not a whole list, and the caller can stop early (e.g. after the first steel part) without visiting the rest of the tree [2].</p>
+</blockquote>
+<p><strong>17.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>""</th>
+<th>s</th>
+<th>a</th>
+<th>t</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>""</strong></td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>s</strong></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>u</strong></td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>n</strong></td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td><strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Row 0 and column 0 are 0..3 (insertions / deletions) [1]. Each cell is <code>min(above + 1, left + 1, diagonal + cost)</code>, with cost 0 for matching letters, else 1 [1]. Distance = bottom-right = <strong>2</strong> [1]. Edits: keep s, substitute u → a, substitute n → t [1]. (n+1)(m+1) cells with constant work: O(nm) time and space; O(min(n, m)) space with two rows, but then no traceback [1].</p>
+</blockquote>
+<p><strong>18.</strong></p>
+<blockquote>
+<p>The frontier is first-in first-out, so all states at distance d are expanded before any at distance d + 1. So the first time a state is reached is by a shortest route [2]. Each state is dequeued at most once and each edge checked once: O(V + E) [1]. The argument assumes equal move costs; with weights, a route with more edges can be cheaper, but BFS prefers fewer edges [1]. Use Dijkstra's algorithm: a priority queue that always expands the cheapest state, with <code>came_from</code> storing the predecessor and the best cost, updated when a cheaper route is found [1].</p>
+</blockquote>
+<p><strong>19.</strong></p>
+<blockquote>
+<p>When the load factor (pairs / buckets) goes above 0.75, the number of buckets doubles [1]. A pair's bucket is <code>hash(key) % capacity</code>, and the capacity has changed, so most keys now belong in a different bucket; they must be re-inserted [2]. Growing is O(n) but rare, so lookups stay O(1) on average [1]. Trade-off: space for time; many buckets are left empty (e.g. 2048 for 1000 keys) so each bucket stays short [1].</p>
+</blockquote>
+<p><strong>20.</strong></p>
+<pre><code class="language-python">class KNN(BaseEstimator, ClassifierMixin):
+    def __init__(self, k=5, metric=&quot;euclidean&quot;):
+        self.k = k
+        self.metric = metric
+    def fit(self, X, y):
+        self.X_ = np.asarray(X, dtype=float)
+        self.y_ = np.asarray(y)
+        self.classes_ = np.unique(y)
+        return self
+    def predict(self, X):
+        d = cdist(np.asarray(X, dtype=float), self.X_, metric=self.metric)
+        nearest = np.argsort(d, axis=1)[:, :self.k]
+        return np.array([Counter(self.y_[r]).most_common(1)[0][0] for r in nearest])
+</code></pre>
+<blockquote>
+<p><code>__init__</code> only stores its arguments, because <code>clone</code> and <code>GridSearchCV</code> read its signature [1]. <code>fit</code> stores the data and returns <code>self</code>, so calls can be chained: <code>KNN().fit(X, y).predict(Q)</code> [1]. <code>predict</code> computes all distances, takes the k nearest per row, and lets them vote [2]. The underscore marks state learned in <code>fit</code>; sklearn checks for these attributes to know whether the model is fitted [1].</p>
+</blockquote>
+<p><strong>21.</strong> (about 1 mark per problem + fix)</p>
+<blockquote>
+<ol>
+<li><strong>Leakage</strong>: scaling the whole dataset lets the scaler learn from the test data. Fit the scaler on training data only (e.g. in a pipeline).</li>
+<li><strong>Choosing on the test set</strong>: picking k and the metric by test accuracy makes the test set part of training. Choose on a development set with cross-validation; use the test set once, at the end.</li>
+<li><strong>One split</strong>: one number has no error bar, and splits vary by about 10 points. Use repeated stratified CV (e.g. 5 × 6 = 30 scores) and report mean ± standard deviation.</li>
+<li><strong>Optimistic bias</strong>: the best of many settings is lifted by luck, so 0.95 is too high. Report the chosen setting's score on the untouched test set.</li>
+<li><strong>No baseline</strong>: compare with <code>DummyClassifier(strategy="most_frequent")</code>.
+(Also: fix and report random seeds; use a full factorial design to see interactions.)</li>
+</ol>
+</blockquote>
+<hr />
+<h2 id="s11">11. Cheat sheet</h2>
+<h3 id="s11-1">11.1 If the question asks… write…</h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Key points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Why is dict lookup O(1)?</td>
+<td>define n → <code>hash(k) % capacity</code> → slot → array indexing is O(1), no scanning, independent of n</td>
+</tr>
+<tr>
+<td>Why can't a list be a key?</td>
+<td>mutable → unhashable → hash would change → pair lost → TypeError</td>
+</tr>
+<tr>
+<td>Memoise with a list argument</td>
+<td>cache is a dict → args are keys → list mutable → unhashable → TypeError; use a tuple</td>
+</tr>
+<tr>
+<td>Cache created inside the function</td>
+<td>new empty cache every call, never hits → create it in the outer function (closure)</td>
+</tr>
+<tr>
+<td>Conditions for memoisation</td>
+<td>hashable arguments; pure function; costs memory</td>
+</tr>
+<tr>
+<td>Vectorisation</td>
+<td>same complexity; faster (C loop, contiguous memory, type checked once); less memory; shorter code</td>
+</tr>
+<tr>
+<td>Broadcasting</td>
+<td>align right, pad with 1s, each pair equal or 1; result takes the larger size</td>
+</tr>
+<tr>
+<td>Divide each row by its total</td>
+<td><code>X / X.sum(axis=1).reshape(-1, 1)</code></td>
+</tr>
+<tr>
+<td><code>axis=</code></td>
+<td>the named axis disappears</td>
+</tr>
+<tr>
+<td>Integer index vs slice</td>
+<td>an integer index removes the axis; a slice keeps it</td>
+</tr>
+<tr>
+<td>Pre-order → post-order</td>
+<td>move <code>yield n</code> after the loop</td>
+</tr>
+<tr>
+<td>depth / ancestors</td>
+<td><code>while parent is not None</code>: count / step up and yield</td>
+</tr>
+<tr>
+<td><code>yield from S</code></td>
+<td><code>for x in S: yield x</code>; used in recursive generators</td>
+</tr>
+<tr>
+<td>Generators</td>
+<td>lazy: less memory, stop early, infinite sequences; no len, no indexing, single use</td>
+</tr>
+<tr>
+<td>BFS</td>
+<td>deque, <code>came_from = {start: None}</code>, <code>popleft</code>, goal test on pop, walk back and reverse</td>
+</tr>
+<tr>
+<td>Why BFS is shortest</td>
+<td>queue order = distance order; needs equal move costs</td>
+</tr>
+<tr>
+<td>BFS complexity</td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td>DFS</td>
+<td>same code with <code>pop()</code>; a stack; recursion is a hidden stack</td>
+</tr>
+<tr>
+<td>Dijkstra</td>
+<td>priority queue, cheapest first; <code>came_from</code> holds (previous, cost); update if cheaper</td>
+</tr>
+<tr>
+<td>Visited set</td>
+<td>stops re-adding states and infinite loops</td>
+</tr>
+<tr>
+<td>States must be hashable</td>
+<td>they are <code>came_from</code> keys; list → tuple</td>
+</tr>
+<tr>
+<td>Edit distance</td>
+<td><code>min(up + 1, left + 1, diag + cost)</code>; borders 0..n; answer bottom-right; O(nm)</td>
+</tr>
+<tr>
+<td>Traceback</td>
+<td>diagonal, then up, then left; reverse</td>
+</tr>
+<tr>
+<td>Save space</td>
+<td>two rows → O(min(n, m)); lose the edits</td>
+</tr>
+<tr>
+<td>DTW</td>
+<td><code>cost = abs(diff)</code>; <code>cost + min(3 neighbours)</code>; INF borders, <code>D[0][0] = 0</code>; stretch only</td>
+</tr>
+<tr>
+<td>Hamming's weakness</td>
+<td>aligned positions only; fails when shifted</td>
+</tr>
+<tr>
+<td>Duck typing</td>
+<td>Python checks for the method/attribute at run time, not the type; give an example</td>
+</tr>
+<tr>
+<td><code>c &lt;= d</code></td>
+<td><code>c.__le__(d)</code></td>
+</tr>
+<tr>
+<td><code>super()</code></td>
+<td>calls the parent's version; <code>super().__init__()</code> then add new code</td>
+</tr>
+<tr>
+<td>Mixin</td>
+<td>a class designed for multiple inheritance; ClassifierMixin gives <code>score</code></td>
+</tr>
+<tr>
+<td>Predict before fit</td>
+<td>error (NotFittedError); no attributes ending in <code>_</code></td>
+</tr>
+<tr>
+<td><code>DecisionTreeRegressor(X, y)</code></td>
+<td>no data in the constructor (TypeError); forgot <code>fit</code></td>
+</tr>
+<tr>
+<td>sklearn conventions</td>
+<td><code>__init__</code> only stores; learned names end in <code>_</code>; <code>fit</code> returns self; inherit BaseEstimator + ClassifierMixin</td>
+</tr>
+<tr>
+<td>k in KNN</td>
+<td>k = 1 noisy; large k over-smooths; k = n always predicts the majority class</td>
+</tr>
+<tr>
+<td>Why scale</td>
+<td>std 802 vs 2, distance = body mass; StandardScaler: mean 0, std 1</td>
+</tr>
+<tr>
+<td>Missing data</td>
+<td>missing input: impute; missing label: drop the row</td>
+</tr>
+<tr>
+<td>Fair experiment</td>
+<td>hold-out test set (used once), CV on dev set, repeats + error bars, baseline, no leakage, full factorial</td>
+</tr>
+<tr>
+<td>OFAT</td>
+<td>misses interactions → full factorial with <code>itertools.product</code></td>
+</tr>
+<tr>
+<td>Test score &lt; CV score</td>
+<td>picking the best of many is optimistic; the test score is honest</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>"Let n be …", then O(·), then one reason</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s11-2">11.2 Top 20 multiple-choice traps</h3>
+<ol>
+<li><code>int("5.0")</code> → ValueError</li>
+<li><code>"a,b,,c".split(",")</code> → 4 items, including <code>''</code></li>
+<li><code>[1, 2, 3] + 4</code> → TypeError</li>
+<li><code>{1, 2, 3}</code> is a set; <code>{}</code> is a dict</li>
+<li><code>(3)</code> is an int; <code>(3,)</code> is a tuple</li>
+<li><code>y = x</code> is the same object; changing y changes x</li>
+<li><code>==</code> compares values; <code>is</code> compares identity</li>
+<li><code>xs = xs.sort()</code> → None</li>
+<li><code>sorted(..., key=len)</code> sorts by length; <code>max(..., key=f)</code> returns the item</li>
+<li>Out-of-range slice: no error; out-of-range index: error</li>
+<li>Counter missing key → 0; dict → KeyError; <code>defaultdict</code> needs a function</li>
+<li>Generators: no <code>len</code>, no indexing, used up after one pass</li>
+<li><code>while i &lt; n: i *= 2</code> → O(log n); two nested loops → O(n²)</li>
+<li><code>in</code> on a list inside a loop → O(n²)</li>
+<li>A subclass with only <code>__str__</code> uses the parent's other methods</li>
+<li><code>super()</code> chain A → B → C adding letters → "ABC"</li>
+<li>(3, 2) + (3,) → ValueError; (3, 2) + (2,) → (3, 2); (3, 1) + (1, 4) → (3, 4)</li>
+<li><code>np.diff</code> has length n − 1; <code>np.diff(np.ones(100))</code> → (99,), all 0</li>
+<li>two shape-(3,) arrays multiplied → shape (3,), element-wise</li>
+<li>ClassifierMixin gives <code>score</code>; <code>len</code> has no loop inside, <code>sum</code>, <code>min</code>, <code>index</code> do</li>
+</ol>
+<h3 id="s11-3">11.3 Code you should be able to write from memory</h3>
+<ol>
+<li><code>newton_sqrt</code> and <code>iterate</code> (1.1)</li>
+<li><code>predict</code> and <code>update</code> (2.1)</li>
+<li><code>unit_mass</code>, <code>count_parts</code>, generator <code>parts</code> (3.2–3.3)</li>
+<li>pre-order, post-order, <code>depth</code>, <code>ancestors</code> (3.4)</li>
+<li>SimpleDict: <code>_bucket</code>, <code>__setitem__</code>, <code>__getitem__</code>, <code>__contains__</code>, <code>_grow</code> (4.5)</li>
+<li><code>bfs</code> and <code>path_to</code>, plus <code>successors</code> and <code>moves</code> (5.2–5.3)</li>
+<li><code>dijkstra</code> (5.6)</li>
+<li><code>edit_table</code>, <code>edits</code>, <code>levenshtein_row</code>, <code>dtw</code> (6.5–6.7)</li>
+<li><code>can_broadcast</code>, <code>as_proportions</code> (7.4–7.5)</li>
+<li>the KNN class and an <code>itertools.product</code> loop (8.3–8.4)</li>
+</ol>
+<h3 id="s11-4">11.4 On the day</h3>
+<ul>
+<li>Read all 21 questions first; start with the ones you are sure of.</li>
+<li>For 5-mark questions, write 4–5 bullet points, one mark each. Define your symbols.</li>
+<li>For code, write one sentence about the data structure and the idea first. Pseudocode is fine.</li>
+<li>Keep 10 minutes to check: is n defined? Did you answer both parts of each 2-mark question? Are any multiple-choice answers blank?</li>
+</ul></body></html>
