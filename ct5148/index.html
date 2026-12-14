@@ -39,6 +39,11 @@ textarea{width:100%;min-height:110px;padding:9px;font-size:16px;margin:8px 0}
 .nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .nav button{min-width:96px}
 footer{margin-top:16px;font-size:13px;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+details.sync{margin-top:14px;border-top:1px solid #ddd;padding-top:10px;font-size:15px}
+details.sync summary{cursor:pointer;font-weight:600}
+details.sync .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#syncMsg{color:#2e6b3a;font-size:14px;min-height:1em}
+#syncBox{width:100%;min-height:70px;font:12px/1.3 Menlo,Consolas,monospace;display:none}
 @media (max-width:560px){body{padding:12px 10px;font-size:16px}.card{padding:14px}.q{font-size:17px}select,button{font-size:14px;padding:6px 8px}}
 </style>
 </head>
@@ -75,6 +80,26 @@ footer{margin-top:16px;font-size:13px;color:#666;display:flex;justify-content:sp
   <button id="bDone">Mastered</button>
   <button id="bNext">Next →</button>
 </div>
+
+<details class="sync" id="syncPanel">
+  <summary>Move progress to another device</summary>
+  <p>Progress (mastered, review list, answers you picked or typed) is stored in this browser only. To continue on another device:</p>
+  <ol>
+    <li><b>Sync link</b>: copy or share the link, then open it on the other device (AirDrop, Notes, iMessage…). It asks before importing.</li>
+    <li><b>File</b>: download a file here, then use “Import file” on the other device.</li>
+  </ol>
+  <p class="small">Importing merges: nothing is deleted; where both devices have a record for the same question, the imported one wins.</p>
+  <div class="row">
+    <button id="bLink">Copy sync link</button>
+    <button id="bShare" hidden>Share link…</button>
+    <button id="bExport">Download file</button>
+    <button id="bImport">Import file</button>
+    <input type="file" id="fileIn" accept=".json,application/json" hidden>
+  </div>
+  <textarea id="syncBox" readonly></textarea>
+  <div id="syncMsg"></div>
+  <p class="zh">中文：记录只存在这个浏览器里。换设备时，复制“同步链接”在另一台设备上打开，或者导出文件再导入。导入是合并，不会删除已有记录。</p>
+</details>
 
 <footer>
   <span>Progress is saved in this browser only.</span>
@@ -199,7 +224,67 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight" && !$("bNext").disabled) $("bNext").click();
   if (e.key === "ArrowLeft" && !$("bPrev").disabled) $("bPrev").click();
 });
-fillSelects(); render();
+// ---------- moving progress between devices ----------
+const PKEYS = ["mastered", "review", "picked", "text", "shown"];
+function snapshot() { const o = {v: 1, app: "ct5148"}; PKEYS.forEach(k => o[k] = st[k] || {}); return o; }
+function b64url(bytes) { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function unb64url(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; const s = atob(t); return Uint8Array.from(s, c => c.charCodeAt(0)); }
+async function pipe(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
+async function encode(obj) {
+  const raw = new TextEncoder().encode(JSON.stringify(obj));
+  if (window.CompressionStream) return "z" + b64url(await pipe(raw, new CompressionStream("deflate-raw")));
+  return "j" + b64url(raw);
+}
+async function decode(code) {
+  let bytes = unb64url(code.slice(1));
+  if (code[0] === "z") bytes = await pipe(bytes, new DecompressionStream("deflate-raw"));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function merge(inc) {
+  if (!inc || inc.app !== "ct5148") throw new Error("This is not CT5148 progress.");
+  ["mastered", "review", "picked", "shown"].forEach(k => st[k] = Object.assign({}, st[k], inc[k] || {}));
+  for (const [id, t] of Object.entries(inc.text || {})) if (t && t.trim()) st.text[id] = t;
+  for (const id of Object.keys(st.mastered)) delete st.review[id];
+  save(); render();
+  return `Imported. Now ${Object.keys(st.mastered).length} mastered, ${Object.keys(st.review).length} to review.`;
+}
+const msg = t => { $("syncMsg").textContent = t; };
+async function syncLink() { return location.origin + location.pathname + "#sync=" + await encode(snapshot()); }
+$("bLink").onclick = async () => {
+  const url = await syncLink();
+  try { await navigator.clipboard.writeText(url); msg("Link copied (" + url.length + " characters). Open it on the other device."); }
+  catch (e) { const b = $("syncBox"); b.style.display = "block"; b.value = url; b.select(); msg("Copy the link from the box above."); }
+};
+if (navigator.share) {
+  $("bShare").hidden = false;
+  $("bShare").onclick = async () => { try { await navigator.share({title: "CT5148 progress", url: await syncLink()}); } catch (e) {} };
+}
+$("bExport").onclick = () => {
+  const blob = new Blob([JSON.stringify(snapshot())], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "ct5148-progress-" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); msg("File downloaded.");
+};
+$("bImport").onclick = () => $("fileIn").click();
+$("fileIn").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { msg(merge(JSON.parse(await f.text()))); } catch (err) { msg("Could not import: " + err.message); }
+  e.target.value = "";
+};
+async function importFromHash() {
+  if (!location.hash.startsWith("#sync=")) return;
+  const code = location.hash.slice(6);
+  history.replaceState(null, "", location.pathname + location.search);
+  try {
+    const inc = await decode(code);
+    const n = Object.keys(inc.mastered || {}).length, r = Object.keys(inc.review || {}).length;
+    if (confirm(`Import CT5148 progress from this link? (${n} mastered, ${r} to review; your existing progress is kept)`)) {
+      $("syncPanel").open = true; msg(merge(inc));
+    }
+  } catch (err) { alert("This sync link could not be read: " + err.message); }
+}
+
+fillSelects(); render(); importFromHash();
 </script>
 </body>
 </html>
