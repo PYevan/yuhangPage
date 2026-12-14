@@ -113,6 +113,13 @@ export function Footer() {
           <p className="mt-1 text-xs">{footer.privacy}</p>
         </div>
         <div className="flex items-center gap-1">
+          <a
+            href="/ct5170/"
+            rel="nofollow"
+            className="mr-2 inline-flex h-9 items-center rounded-full border border-line px-3 font-mono text-xs transition hover:bg-fg/5 hover:text-fg"
+          >
+            CT5170
+          </a>
           {[
             { label: "LinkedIn", href: profile.links.linkedin, Icon: LinkedInIcon },
             { label: "Instagram", href: profile.links.instagram, Icon: InstagramIcon },
