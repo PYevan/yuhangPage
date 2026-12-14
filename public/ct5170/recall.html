@@ -1,0 +1,834 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CT5170 · Concept recall</title><style>*{box-sizing:border-box}body{margin:0 auto;max-width:820px;padding:20px 16px 60px;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC",sans-serif;color:#111}
+.top{font-size:14px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:8px}.top a{color:#111}
+h1{font-size:24px}h2{font-size:20px;border-bottom:1px solid #999;padding-bottom:3px;margin-top:36px;scroll-margin-top:12px}
+pre{font:14px/1.45 Menlo,Consolas,monospace}table{font-size:15px;display:block;overflow-x:auto}.zh{font-size:15px}
+.totop{position:fixed;right:14px;bottom:14px;background:#fff;border:1px solid #bbb;border-radius:4px;padding:4px 9px;font-size:14px;color:#111;text-decoration:none}code{font-family:Menlo,Consolas,monospace;font-size:.86em;background:#f2f2f2;padding:0 3px;border-radius:3px}
+pre{background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:8px 10px;overflow-x:auto}
+pre code{background:none;padding:0;font-size:inherit}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:3px 7px;text-align:left;vertical-align:top}th{background:#f0f0f0;font-weight:600}
+.zh{color:#555}hr{border:none;border-top:1px solid #ccc}
+.toc{border:1px solid #ccc;border-radius:4px;padding:8px 14px;margin:14px 0}.toc ul{margin:4px 0;padding-left:0;list-style:none}.toc a{color:#111}</style></head><body id="top"><div class="top"><a href="./">← Exam practice</a></div><h1 id="ct5170-concept-recall-sheet">CT5170 Concept Recall Sheet</h1>
+<p>Read this once, then test yourself with the 概念背诵 cards on the quiz page. It covers the concept questions only, with no long calculations. It is based on the W1–W12 slides and the 2022/23 sample paper.</p>
+<ul>
+<li><strong>★</strong> = likely long question (asked in the sample paper, or a learning objective of that week).</li>
+<li><strong>[1]</strong> = about one mark. A model answer with four [1]s is worth about 4 marks.</li>
+</ul>
+<nav class="toc"><b>Contents</b><ul><li><a href="#0-the-exam-and-your-plan">0. The exam and your plan</a></li><li><a href="#1-week-1-what-machine-learning-is">1. Week 1: What machine learning is</a></li><li><a href="#2-weeks-23-decision-trees">2. Weeks 2–3: Decision trees</a></li><li><a href="#3-weeks-45-knn-and-similarity-your-core-topic">3. Weeks 4–5: kNN and similarity (your core topic)</a></li><li><a href="#4-week-6-clustering-expected-in-place-of-reinforcement-learning">4. Week 6: Clustering (expected in place of reinforcement learning)</a></li><li><a href="#5-week-7-evaluating-models">5. Week 7: Evaluating models</a></li><li><a href="#6-weeks-89-linear-regression-and-features">6. Weeks 8–9: Linear regression and features</a></li><li><a href="#7-week-10-linear-classifiers">7. Week 10: Linear classifiers</a></li><li><a href="#8-weeks-1112-probability-and-bayes-words-only-for-mcqs-and-short-parts">8. Weeks 11–12: Probability and Bayes (words only, for MCQs and short parts)</a></li><li><a href="#9-differentiate-table-one-line-each">9. Differentiate table (one line each)</a></li><li><a href="#10-mcq-facts-all-true-the-trap-is-in-brackets">10. MCQ facts (all true; the trap is in brackets)</a></li><li><a href="#11-last-look-30-sentences-to-say-aloud">11. Last look: 30 sentences to say aloud</a></li></ul></nav>
+<h2 id="0-the-exam-and-your-plan">0. The exam and your plan</h2>
+<p><strong>Format of the 2022/23 sample paper (2 hours):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What</th>
+<th>Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>16 MCQs, <strong>compulsory</strong>. No negative marking, so answer every one.</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Q2–Q5</td>
+<td>answer <strong>any 3 of these 4</strong></td>
+<td>3 × 18</td>
+</tr>
+</tbody>
+</table>
+<p>In the sample, Q2–Q4 asked you to explain, compare and define. Q5 was the calculation (information gain and a decision tree).</p>
+<p class="zh">中文：不是“五题选三”：Q1 选择题必做，Q2–Q5 四选三。放弃计算题，Q2、Q3、Q4 就三道都得做，没有退路。</p>
+<p><strong>What this means for you:</strong></p>
+<ol>
+<li>If you skip the calculation question, you must answer <strong>all three</strong> other long questions. So you need every concept topic, not only kNN.</li>
+<li>This year's paper may not follow the sample. The lecturer's Naive Bayes spreadsheet has a sheet called <strong>"ExamQuestion"</strong>, so the calculation may be Naive Bayes this time.</li>
+<li>A classmate reported, from the lecturer's online session on 26 Nov, that <strong>clustering replaces reinforcement learning</strong> this year. This is not on the slides. The sample's RL questions (MCQ 1.7–1.10, Q4a, Q4b) are not taught, so expect clustering in those places (section 4).</li>
+<li>Small sums can appear inside concept questions: a distance, a normalised value, an accuracy. The easy ones are in sections 3 and 5.</li>
+<li>The calculation question has word marks too. In the sample Q5, "write and explain the formula" (4 marks) and "comment on the data" (3) needed no arithmetic, and "describe step by step how you would calculate" (8) starts with steps you can write in words (section 2). Keep it as your backup if one of the other three questions looks bad.</li>
+<li>The sample had 2 Bayes MCQs (1.14, 1.15). Learn the Bayes facts in section 8 even though you skip the Bayes sums.</li>
+</ol>
+<p><strong>How to write a long answer:</strong></p>
+<ul>
+<li>1 mark ≈ 1 clear point. For a 4-mark question, write 4 separate points.</li>
+<li>"Explain in detail": numbered steps, then a small labelled diagram.</li>
+<li>"Compare" or "Differentiate": a small table, or "A …, whereas B …", with 2–3 points.</li>
+<li>Use the slide words (they are in <strong>bold</strong> in this sheet).</li>
+</ul>
+<hr />
+<h2 id="1-week-1-what-machine-learning-is">1. Week 1: What machine learning is</h2>
+<p><strong>★ What is machine learning?</strong></p>
+<ul>
+<li><strong>Samuel (1959):</strong> the "field of study that gives computers the ability to learn <strong>without being explicitly programmed</strong>". Sample MCQ 1.1 uses these exact words.</li>
+<li><strong>Mitchell (1997):</strong> a program learns from <strong>experience E</strong>, for a <strong>task T</strong> and a <strong>performance measure P</strong>, if its performance at T, measured by P, improves with E. Example: checkers. T = playing checkers, P = percentage of games won, E = games played.</li>
+<li>Trap: "extracting interesting or useful knowledge from large, unstructured data sets" is the definition of <strong>data mining</strong>, not ML.</li>
+</ul>
+<p><strong>Categories of ML (by the feedback the learner gets):</strong></p>
+<ul>
+<li><strong>Supervised:</strong> the training data has inputs <strong>and</strong> the target (labels).</li>
+<li><strong>Unsupervised:</strong> inputs only, no labels. The learner finds structure.</li>
+<li><strong>Semi-supervised:</strong> only a small part of the data has labels.</li>
+<li><strong>Reinforcement:</strong> the feedback is a <strong>reward</strong>.</li>
+</ul>
+<p><strong>Task types, with a technique for each:</strong> classification (decision trees), regression (linear regression, kNN), clustering (k-means), relationship discovery (association rules, Bayesian networks), reinforcement learning (Q-learning).</p>
+<p><strong>Data mining process (CRISP-DM), 6 steps:</strong> problem definition → data exploration → data preparation → modelling → evaluation → deployment.</p>
+<p><strong>Other facts:</strong></p>
+<ul>
+<li>AI ⊃ ML ⊃ deep learning.</li>
+<li>Big Data: the 3 Vs are volume, velocity and variety.</li>
+<li>No algorithm can fix bad data: wrong labels, or data that does not cover all categories (sample MCQ 1.11 = <strong>No</strong>).</li>
+</ul>
+<hr />
+<h2 id="2-weeks-23-decision-trees">2. Weeks 2–3: Decision trees</h2>
+<p><strong>★ Differentiate supervised and unsupervised learning (sample Q2d i, 4 marks)</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Supervised</th>
+<th>Unsupervised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>inputs <strong>and</strong> labels (x, y)</td>
+<td>inputs only (x)</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>learn a function that <strong>predicts</strong> the target for new cases</td>
+<td>find <strong>structure or groups</strong> in the data</td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td>classification, regression</td>
+<td>clustering, relationship discovery</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>compare predictions with the true labels</td>
+<td>harder, because there are no labels</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>decision tree that predicts "play tennis"</td>
+<td>k-means that groups patients</td>
+</tr>
+</tbody>
+</table>
+<p>Model answer: "Supervised learning uses labelled training data, where each case has inputs and the correct output [1]. It learns a function to predict the label of new cases, as in classification and regression [1]. Unsupervised learning has only inputs, with no labels [1]. It finds structure in the data, for example clusters, and is harder to evaluate because there is no ground truth [1]."</p>
+<p><strong>Words for a training set:</strong> each row is a <strong>training case</strong>. The features are the <strong>independent variables</strong>. The target (label, class) is the <strong>dependent variable</strong>. An ID column is <strong>not</strong> used for learning. The learner searches for a <strong>hypothesis h</strong> that approximates the true function f, and h should <strong>generalise</strong> to new cases. Learning from examples only can be wrong: the <strong>black swan</strong> problem (after seeing only white swans, we conclude "all swans are white").</p>
+<p><strong>What a decision tree is:</strong> each <strong>internal node tests a feature</strong>, each <strong>branch</strong> is a value of that feature, and each <strong>leaf</strong> gives a class. To classify a case, start at the root and follow the matching branches down to a leaf. Features with more discriminating power go higher in the tree.</p>
+<p><strong>★ Briefly explain how to calculate entropy (sample Q2a, 2 marks)</strong></p>
+<p>"Entropy measures the <strong>impurity</strong> (uncertainty) of a set of examples: <strong>Ent(S) = −Σ pᵢ log₂ pᵢ</strong>, where pᵢ is the proportion of class i in S [1]. It is 0 when all examples have the same class, and it is largest (1 bit for two classes) when the classes are equally mixed [1]."</p>
+<p class="zh">中文：熵 = 混乱程度。全是一类 = 0；两类各一半 = 1。</p>
+<p><strong>★ Write and explain the formula for information gain (sample Q5a, 4 marks)</strong></p>
+<p><strong>Gain(S, A) = Ent(S) − Σᵥ (|Sᵥ| / |S|) × Ent(Sᵥ)</strong></p>
+<ul>
+<li>S is the whole set, and Ent(S) is its entropy before the split [1].</li>
+<li>Sᵥ is the subset where feature A has value v, and |Sᵥ| / |S| is its share of the cases [1].</li>
+<li>The sum is the <strong>weighted average entropy after</strong> splitting on A [1].</li>
+<li>So information gain is the <strong>reduction in entropy</strong> from the split. ID3 puts the feature with the <strong>highest</strong> gain at the node [1].</li>
+</ul>
+<p>MCQ traps: gain is a <strong>reduction</strong> in entropy, not "proportional to a gain in entropy" (MCQ 1.2 = <strong>No</strong>). The root uses the <strong>highest</strong> gain, not the lowest (MCQ 1.3 = <strong>No</strong>).</p>
+<p><strong>Describe step by step how to calculate the information gain of each feature (sample Q5b, words only)</strong></p>
+<ol>
+<li>Name the <strong>dependent variable</strong> (the target, e.g. Decision) and the <strong>independent variables</strong> (the features). The ID is not used.</li>
+<li>Count the classes in the whole set and compute Ent(S).</li>
+<li>For one feature, split the cases by each of its values. Count the classes in each subset and compute each subset's entropy.</li>
+<li>Take the weighted average of these entropies (weight = subset size / total).</li>
+<li>Gain = Ent(S) − weighted average.</li>
+<li>Repeat for every feature. The feature with the highest gain becomes the root.</li>
+<li>Repeat on each branch with the remaining features, until a subset is pure or no features are left (then use the majority class).</li>
+</ol>
+<p><strong>★ Describe the ID3 algorithm (a W2–W3 learning objective)</strong></p>
+<ol>
+<li>If there are no examples, return a default class.</li>
+<li>If all examples have the same class, return that class as a leaf.</li>
+<li>If no features are left, return the majority class.</li>
+<li>Otherwise, choose the feature with the <strong>highest information gain</strong> as the node.</li>
+<li>For each value of that feature, take the matching examples and <strong>call ID3 recursively</strong> on them, without that feature.</li>
+</ol>
+<p><strong>★ Why does overfitting happen, and how can pruning help? (sample Q2b, 4 marks)</strong></p>
+<p>"Overfitting happens when the model learns <strong>spurious patterns or noise</strong> in the training data instead of the real relationship [1]. Causes are noise, sampling variance, too few examples, or a hypothesis that is too complex, such as a very deep tree with tiny leaves [1]. The model then <strong>generalises poorly</strong>: high accuracy on the training data, low accuracy on new data [1]. Pruning removes branches that do not improve accuracy on unseen (validation) data. The tree becomes simpler, so it fits less noise and generalises better, even though it may no longer fit every training case [1]."</p>
+<p><strong>★ What are the two approaches to pruning? (sample Q2c, 4 marks)</strong></p>
+<ul>
+<li><strong>Pre-pruning:</strong> stop growing the tree early [1]. For example: stop when a node has fewer than a set number of examples, limit the depth, or split only if the gain is above a threshold or passes a χ² test [1].</li>
+<li><strong>Post-pruning:</strong> grow the full tree, then remove subtrees [1]. For example, <strong>reduced error pruning</strong>: remove a subtree if that does not increase the error on a <strong>validation set</strong> [1].</li>
+</ul>
+<p class="zh">中文：预剪枝 = 提前停止生长；后剪枝 = 先长满，再剪掉没用的分支。</p>
+<p><strong>Underfitting vs overfitting:</strong></p>
+<ul>
+<li><strong>Underfitting:</strong> the hypothesis is too <strong>simple</strong>. Sign: poor performance <strong>even on the training data</strong>.</li>
+<li><strong>Overfitting:</strong> the hypothesis is too <strong>complex</strong> and fits noise. Sign: much better on the training data than on new data.</li>
+<li>More complexity means a better fit to the training data, but a higher risk of <strong>overfitting</strong> (MCQ 1.4).</li>
+</ul>
+<p><strong>Other tree facts:</strong></p>
+<ul>
+<li><strong>Continuous features:</strong> choose a threshold T and test A &gt; T. Try the midpoints where the class changes, and keep the one with the highest gain.</li>
+<li><strong>Bias of information gain:</strong> it favours features with many values (an ID is the extreme case). <strong>Gain ratio</strong> corrects this. <strong>Gini index</strong> = 1 − Σ pᵢ² is another impurity measure.</li>
+<li><strong>Ockham's razor:</strong> prefer the <strong>simplest hypothesis</strong> that is consistent with the data.</li>
+<li><strong>Choice of hypothesis language:</strong> if it is too limited, it cannot match the true function, so the model <strong>underfits</strong>. If it is very expressive, the search is huge and costly, and you need a lot of data to avoid <strong>overfitting</strong>. We never know the true function, so we prefer fairly simple languages.</li>
+<li><strong>Noise:</strong> wrong or imprecise feature values or labels.</li>
+<li><strong>Missing values:</strong> use the most common value at that node, or spread the case over all values by their frequency (C4.5).</li>
+<li><strong>Why trees are popular:</strong> easy, fast (greedy, no backtracking), the output is easy to understand (important in medicine and finance), and they handle noise and irrelevant features.</li>
+<li><strong>Limits:</strong> some functions need a huge tree (parity); one split cannot compare two features; and trees are <strong>unstable</strong> (a small change in the data can give a very different tree).</li>
+<li><strong>Related algorithms:</strong> 1R (a tree with one rule), decision stump, decision lists, C4.5 (handles missing values and pruning, and turns trees into rules), C5.0, PART; software: Weka.</li>
+</ul>
+<p><strong>Is the data representative? (sample Q5d, 3 marks)</strong></p>
+<p>"I disagree. The data has only 13 days from one place and one climate, so it does not represent all weathers and countries [1]. The tree learned from it says that some sunny days are good for play, but in a Gulf or Asian country people may avoid playing in sunny weather, so its decisions there would be wrong [1]. A model can only be trusted on data from the <strong>same distribution</strong> as its training data, so we would need to collect data from that region [1]. The data is also small and noisy: the Temp and Humidity values are swapped in some rows and the spelling is mixed (normal / Normal), so even in its own setting the tree is unreliable."</p>
+<hr />
+<h2 id="3-weeks-45-knn-and-similarity-your-core-topic">3. Weeks 4–5: kNN and similarity (your core topic)</h2>
+<p><strong>The idea (instance-based or similarity-based learning):</strong> each example is a <strong>point in feature space</strong>. If two cases are <strong>close</strong> in feature space, they should have <strong>similar target values</strong>. So we predict a new case from the most similar stored cases. It is related to <strong>case-based reasoning</strong>.</p>
+<p><strong>The four axioms of a distance metric:</strong></p>
+<ol>
+<li><strong>Non-negativity:</strong> d(a, b) ≥ 0.</li>
+<li><strong>Identity:</strong> d(a, b) = 0 only if a = b.</li>
+<li><strong>Symmetry:</strong> d(a, b) = d(b, a).</li>
+<li><strong>Triangle inequality:</strong> d(a, b) ≤ d(a, c) + d(c, b).</li>
+</ol>
+<p><strong>★ Compare Euclidean, Manhattan and Minkowski distance (sample Q3a, 6 marks)</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Euclidean</th>
+<th>Manhattan</th>
+<th>Minkowski</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formula</td>
+<td>√Σ (aᵢ − bᵢ)²</td>
+<td>Σ |aᵢ − bᵢ|</td>
+<td>(Σ |aᵢ − bᵢ|ᵖ)^(1/p)</td>
+</tr>
+<tr>
+<td>Meaning</td>
+<td>length of the <strong>straight line</strong></td>
+<td><strong>"taxicab"</strong> distance: sum of the absolute differences</td>
+<td>a <strong>general family</strong></td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>most common; squaring makes big differences count more</td>
+<td><strong>cheaper</strong>: no squares, no square root</td>
+<td>p = 1 gives Manhattan, p = 2 gives Euclidean</td>
+</tr>
+</tbody>
+</table>
+<p>Model answer:</p>
+<ul>
+<li>Euclidean distance is the square root of the sum of squared differences, the straight-line distance [1].</li>
+<li>Manhattan distance is the sum of the absolute differences, the "taxicab" distance [1].</li>
+<li>Minkowski distance generalises both: p = 1 is Manhattan and p = 2 is Euclidean, so it defines infinitely many metrics [1].</li>
+<li>Euclidean and Manhattan are the most commonly used [1].</li>
+<li>Manhattan is cheaper to compute, because it needs no squares and no square root. So it is a good choice for very large datasets when computing power is limited [1].</li>
+<li>No metric is always best. Try several and pick the one that suits the data. Normalise the features first [1].</li>
+</ul>
+<p>Small sum (slide example): a = [5.00, 2.50], b = [2.75, 7.50]. The differences are 2.25 and 5.00.
+Euclidean = √(2.25² + 5²) = √30.06 = <strong>5.483</strong>. Manhattan = 2.25 + 5.00 = <strong>7.25</strong>.</p>
+<p><strong>★ Explain in detail the nearest neighbour algorithm (sample Q3b, 7 marks)</strong></p>
+<ol>
+<li>There is <strong>no real training phase</strong>: just <strong>store</strong> all the training cases (lazy learning) [1].</li>
+<li>Choose a <strong>distance metric</strong>, e.g. Euclidean, and <strong>normalise</strong> the features [1].</li>
+<li>For a query case, <strong>compute its distance to every stored case</strong> [1].</li>
+<li><strong>1-NN:</strong> find the nearest case and give the query <strong>its label</strong> (its class, or its value for regression) [1].</li>
+<li><strong>kNN:</strong> take the k nearest cases. For classification they <strong>vote</strong> (majority class). For regression, <strong>average</strong> their target values [1].</li>
+<li>The 1-NN decision boundary is a <strong>Voronoi tessellation</strong>: each training case owns the region of points closer to it than to any other case [1].</li>
+<li>The main problem of 1-NN is <strong>noise</strong>: one wrong case gives wrong predictions around it. Using k &gt; 1 reduces this. All the cost is at prediction time [1].</li>
+</ol>
+<p>Diagram to draw: points of two classes, the query "?", and a circle around its 3 nearest points. Two are "Yes" and one is "No", so the prediction is "Yes".</p>
+<p class="zh">中文：最近邻：存下所有训练样本 → 算新样本到每个样本的距离 → 取最近的 k 个 → 分类投票，回归取平均。</p>
+<p><strong>★ What value should you choose for k, and why? (sample Q3c, 5 marks)</strong></p>
+<ul>
+<li><strong>At least 3</strong> if you are not using 1-NN, and often <strong>5 to 21</strong> [1].</li>
+<li>It is <strong>application dependent</strong>: try several values and pick the best one on validation data, using <strong>cross-validation</strong> [1].</li>
+<li><strong>Too small</strong> a k <strong>overfits</strong> when the data is noisy: one noisy neighbour decides the answer [1].</li>
+<li><strong>Too large</strong> a k <strong>underfits</strong>. In <strong>imbalanced</strong> data the majority class tends to win [1].</li>
+<li>Increasing k has a <strong>smoothing</strong> effect on the decision boundary. Use an <strong>odd</strong> k for two classes to avoid tied votes (even k is fine for regression, where there is no vote). k hardly changes the cost, because most of the work is computing the distances [1].</li>
+</ul>
+<p><strong>Distance-weighted kNN:</strong> each neighbour gets a weight, the inverse of its distance, so closer neighbours count more in the vote or the average. Then it is reasonable to use <strong>all</strong> training cases as neighbours.</p>
+<p><strong>kNN for regression:</strong> the prediction is the <strong>average</strong> of the k neighbours' targets, or a <strong>weighted average</strong> with weights 1 / distance². Choose k by testing a range of values and picking the one with the <strong>lowest RMSE</strong>, using cross-validation.</p>
+<p><strong>★ Why normalise the data, and how?</strong></p>
+<ul>
+<li>If one feature has range 0–10 and another 0–1000, the second <strong>dominates</strong> the distance [1].</li>
+<li>Rescale every feature on its own [1]:<ul>
+<li><strong>Z-normalisation:</strong> x′ = (x − mean) / standard deviation. This gives mean 0 and standard deviation 1.</li>
+<li><strong>Min-max (0–1, range) normalisation:</strong> x′ = (x − min) / (max − min). This gives values from 0 to 1.</li>
+</ul>
+</li>
+<li>Small sum: with min = 2 and max = 8, the value 5 becomes (5 − 2) / 6 = <strong>0.5</strong>.</li>
+<li>Scale a query with the <strong>same</strong> values (mean, StDev, min, max) as the training data.</li>
+</ul>
+<p><strong>Other similarity measures:</strong></p>
+<ul>
+<li>A <strong>similarity index</strong> is high when two cases are similar. A <strong>distance</strong> is low when they are similar.</li>
+<li><strong>Cosine similarity</strong> = a·b / (|a| |b|), the cosine of the angle between the two vectors. 1 = same direction (most similar), 0 = at 90° (least similar). The range is 0 to 1 if all values are non-negative, and −1 to 1 otherwise. It is <strong>scale-invariant</strong>: good when the shape matters but the size does not.</li>
+<li><strong>Hamming distance</strong> (discrete features): the number of features whose values differ. "Stephen" vs "Stefann" = 3.</li>
+<li><strong>Russell-Rao</strong> (binary features): counts <strong>co-presences</strong> (both 1). Example: which products two web-store users both clicked.</li>
+<li><strong>Sokal-Michener</strong> (binary features): counts co-presences <strong>and co-absences</strong> (both 0). Example: in medicine, the symptoms that both patients do <strong>not</strong> have also matter.</li>
+<li><strong>Choosing a metric:</strong> the data type limits the choice. Pick one that reflects important differences and downplays irrelevant ones. You can design your own, but it should obey the four axioms ("A contains B" is a good reason to break symmetry).</li>
+</ul>
+<p><strong>★ What is the curse of dimensionality, and how do we deal with it?</strong></p>
+<ul>
+<li>With many features, <strong>all features count equally</strong> in the distance, even irrelevant ones, so predictions get worse [1].</li>
+<li>In high dimensions the data is <strong>sparse</strong> and <strong>every point is far away</strong>. Example: with N = 1,000,000 cases in d = 100 dimensions, a neighbourhood holding 10 points spans about <strong>89%</strong> of each dimension (with d = 2, only 0.3%) [1].</li>
+<li>Solution 1: give each dimension a <strong>weight</strong>, and optimise the weights to reduce the error [1].</li>
+<li>Solution 2: give some dimensions weight 0, which is <strong>feature subset selection</strong> [1].</li>
+<li>It affects <strong>any</strong> algorithm that treats all features equally, not just kNN. Decision trees partly avoid it.</li>
+</ul>
+<p class="zh">中文：维度灾难：特征太多 → 无关特征也算进距离 + 所有点都离得很远。办法：加权或选特征。</p>
+<p><strong>★ The four types of features (sample Q2d ii and iii, 2 + 2 marks)</strong></p>
+<ul>
+<li><strong>Predictive:</strong> gives useful information for predicting the target.</li>
+<li><strong>Interacting:</strong> useful <strong>only together with</strong> other features.</li>
+<li><strong>Redundant:</strong> <strong>strongly correlated</strong> with another feature, so it adds nothing new.</li>
+<li><strong>Irrelevant:</strong> gives <strong>no</strong> useful information about the target.</li>
+</ul>
+<p>Model answers:</p>
+<ul>
+<li>Predictive vs interacting: "A predictive feature is useful for predicting the target <strong>on its own</strong> [1], whereas an interacting feature is useful <strong>only in combination</strong> with other features [1]."</li>
+<li>Redundant vs irrelevant: "A redundant feature does carry information, but it is <strong>strongly correlated with another feature</strong>, so it adds nothing new [1]. An irrelevant feature carries <strong>no</strong> information about the target [1]."</li>
+<li>A good feature selection method finds the <strong>smallest subset</strong> of features that keeps the prediction performance.</li>
+</ul>
+<p><strong>Two feature selection approaches (W5):</strong></p>
+<ul>
+<li><strong>Rank and prune:</strong> rank the features by predictive power with a <strong>filter</strong> (e.g. information gain) and keep the top X%. It is fast, but it judges each feature <strong>alone</strong>, so it misses interacting features.</li>
+<li><strong>Search for feature subsets:</strong> trying all subsets is too expensive, so use <strong>greedy local search</strong>: start with no features and add them one at a time while performance improves.</li>
+</ul>
+<p><strong>★ Differentiate lazy and eager learning</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lazy (1-NN, kNN, case-based reasoning)</th>
+<th>Eager (decision tree, neural network)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td><strong>no global model</strong>; just store the data</td>
+<td>builds a <strong>global model</strong> that summarises the data</td>
+</tr>
+<tr>
+<td>When the work is done</td>
+<td>at <strong>prediction</strong> time</td>
+<td>at <strong>training</strong> time</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>fast training, <strong>slow prediction</strong></td>
+<td>slow training, <strong>fast prediction</strong></td>
+</tr>
+<tr>
+<td>Other</td>
+<td>many <strong>local</strong> approximations, so it can represent more complex functions; copes with concept drift</td>
+<td>the model itself can be informative</td>
+</tr>
+</tbody>
+</table>
+<p>Model answer: "An eager learner builds a global model from the training data and then uses it for prediction, like compiling a program [1]. It is slow to train but quick to predict, and the model itself can be informative [1]. A lazy learner builds no global model and waits until a query arrives [1]. It makes many local approximations, so it can represent more complex functions, but prediction is slow [1]."</p>
+<p><strong>Other nearest-neighbour variants:</strong></p>
+<ul>
+<li><strong>Condensed kNN:</strong> prediction time grows with the number of cases and features, so delete stored cases that are far from the decision boundary. This speeds up prediction.</li>
+<li><strong>Radius-based NN:</strong> use all neighbours within a radius r instead of k neighbours. Choose r carefully and normalise. A case with no neighbours in r can get a default class, which helps to flag outliers.</li>
+</ul>
+<p><strong>★ When should you use kNN? Give an application.</strong></p>
+<ul>
+<li>Use it when there are <strong>plenty of training cases</strong> and a <strong>moderate number of features</strong> (e.g. fewer than 20).</li>
+<li>Benefits: easy to implement; few parameters (k and the similarity measure); easy to justify a decision ("these cases were most similar"); handles complex concepts, because the classes need not be linearly separable; no information is lost by summarising.</li>
+<li>Drawbacks: hurt by <strong>irrelevant</strong> or <strong>many</strong> features; <strong>slow</strong> at prediction.</li>
+<li>Application (slide example): decide whether a college athlete should be drafted. The features are speed and agility, and the target is draft yes/no. Normalise both features, compute the distance from the new athlete to all 20 stored athletes, take the k nearest (k chosen by cross-validation) and use the majority vote. For regression, the house-price example predicts a price as the price of the most similar house (1-NN) or the average of the k most similar houses.</li>
+</ul>
+<p><strong>kNN MCQ facts:</strong></p>
+<ul>
+<li>Increasing k makes the decision boundary <strong>smoother</strong> (MCQ 1.5).</li>
+<li>"To reduce noise, use only one neighbour" is <strong>False</strong> (MCQ 1.6). One neighbour is the <strong>most</strong> sensitive to noise.</li>
+<li>kNN boundaries are <strong>not</strong> always linear.</li>
+<li>Minkowski with p = 2 is <strong>Euclidean</strong>. With p = 1 it is Manhattan.</li>
+<li>kNN is a <strong>lazy</strong> learner. A decision tree is an <strong>eager</strong> learner.</li>
+</ul>
+<hr />
+<h2 id="4-week-6-clustering-expected-in-place-of-reinforcement-learning">4. Week 6: Clustering (expected in place of reinforcement learning)</h2>
+<p><strong>★ What is unsupervised learning, and why use it?</strong></p>
+<ul>
+<li>The system learns the <strong>structure or distribution</strong> of the data <strong>without labelled examples</strong>. The training set has x only, no y.</li>
+<li>Why: labelling data is <strong>time-consuming, expensive and sometimes impractical</strong>, but unlabelled data is huge. Examples: social network data, market segmentation, intrusion detection, malware and spam detection.</li>
+<li>It can <strong>discover hidden patterns</strong> that are not obvious.</li>
+<li>Other uses: dimensionality reduction (data compression), exploring data, learning without human bias, generative modelling.</li>
+</ul>
+<p><strong>Clustering</strong> finds natural groups, so that items in the <strong>same group are more similar</strong> to each other than to items in other groups.
+Four types: <strong>partition-based</strong> (K-means), <strong>hierarchical</strong>, <strong>density-based</strong> (DBSCAN), <strong>model-based</strong> (Gaussian mixture models).</p>
+<p><strong>★ What is K-means? Give its formal definition and algorithm (like sample Q4a, 5 marks)</strong></p>
+<ul>
+<li><strong>Definition:</strong> K-means partitions n data points into <strong>K clusters</strong> so that the <strong>sum of the squared distances</strong> between each point and its cluster <strong>centroid</strong> is <strong>minimised</strong> [1].</li>
+<li><strong>Objective:</strong> SSE = Σᵢ Σ over x in Cᵢ ‖x − μᵢ‖², where Cᵢ is cluster i and μᵢ is its centroid, the <strong>mean</strong> of its points. This is the within-cluster variance, also called <strong>inertia</strong> [1].</li>
+<li><strong>Algorithm:</strong><ol>
+<li>Choose K and pick K initial centroids, randomly or with a heuristic [1].</li>
+<li><strong>Assignment step:</strong> assign each point to the <strong>nearest centroid</strong> (Euclidean distance) [1].</li>
+<li><strong>Update step:</strong> move each centroid to the <strong>mean</strong> of its points.</li>
+<li><strong>Repeat</strong> steps 2 and 3 until the centroids stop changing, or a maximum number of iterations is reached [1].</li>
+</ol>
+</li>
+<li>A centroid that gets no points is usually removed.</li>
+</ul>
+<p class="zh">中文：K-means 两步循环：分配到最近的中心 → 中心移到组内均值，直到不再变化。</p>
+<p><strong>★ Pros and cons of K-means</strong></p>
+<ul>
+<li>Pros: <strong>simple</strong> and efficient for small and medium datasets; <strong>fast convergence</strong>, especially with a good initialisation.</li>
+<li>Cons: <strong>sensitive to the initial centroids</strong>; assumes clusters are <strong>spherical and of similar size</strong>; struggles with <strong>noise and outliers</strong>; <strong>K must be chosen in advance</strong>.</li>
+<li>It works well when clusters are <strong>compact and well separated</strong> (e.g. healthy / pre-diabetic / heart-risk patients by blood sugar and cholesterol). It struggles when clusters <strong>overlap</strong>, because each point must go to exactly one centroid.</li>
+</ul>
+<p><strong>★ Random initialisation: what goes wrong and how to fix it</strong></p>
+<ul>
+<li>A bad start can give slow convergence, empty clusters, or a <strong>local optimum</strong> (poor clusters).</li>
+<li>Fix 1: <strong>run K-means many times</strong> (e.g. 100) with different random starts and keep the result with the <strong>lowest SSE</strong>.</li>
+<li>Fix 2: smarter starts: <strong>K-means++</strong> (pick initial centroids far apart) or <strong>maximin</strong> initialisation.</li>
+</ul>
+<p><strong>★ How do you choose K? (the elbow method)</strong></p>
+<ul>
+<li>Options: domain knowledge, visualisation, or the <strong>elbow method</strong>.</li>
+<li>Elbow method: run K-means for K = 1 to 10, compute the <strong>inertia (SSE)</strong> for each K, and plot SSE against K. Choose the K at the <strong>"elbow"</strong>, where adding more clusters gives only a small further drop.</li>
+<li>Limits: there may be <strong>no clear elbow</strong>, <strong>several elbows</strong>, or only a gradual decrease. Silhouette analysis can help.</li>
+</ul>
+<pre><code>SSE |\
+    | \
+    |  \__
+    |     \___________   &lt;- elbow at K = 3
+    +---------------------- K
+       1  2  3  4  5  6
+</code></pre>
+<p><strong>How K-means copes with noise:</strong> badly. Every point must join a cluster, squared distances let outliers pull centroids a lot, and K is fixed. Fixes: remove outliers and normalise first; robust variants (<strong>K-medoids</strong>, trimmed K-means); or other algorithms (<strong>DBSCAN</strong>, Gaussian mixtures).</p>
+<p><strong>★ Explain hierarchical clustering</strong></p>
+<ul>
+<li>It builds a <strong>hierarchy</strong> of clusters.</li>
+<li><strong>Agglomerative (bottom-up):</strong> start with each point as its own cluster and repeatedly <strong>merge</strong> the two closest clusters.</li>
+<li><strong>Divisive (top-down):</strong> start with all points in one cluster and repeatedly <strong>split</strong>.</li>
+<li>A <strong>dendrogram</strong> shows the merges. The height of a join is the distance at which the two clusters merged. <strong>Cut</strong> it with a horizontal line: the number of vertical lines it crosses is the number of clusters.</li>
+<li><strong>No need to choose K in advance.</strong> It suits small and medium datasets. It is sensitive to noise and outliers, but it gives a visual picture of how the data relate.</li>
+</ul>
+<pre><code>height
+  6 |       ________
+    |   ___|___     |      cut at 5 -&gt; 2 clusters {A,B,C,D} and {E}
+  3 |  |       |    |      cut at 2 -&gt; 3 clusters {A,B}, {C,D}, {E}
+  1 |  |_     _|    |
+    |  | |   | |    |
+       A B   C D    E
+</code></pre>
+<p><strong>K-means vs hierarchical:</strong> K-means needs K first and uses centroids. Hierarchical needs no K and gives a dendrogram. The slides say both suit small and medium datasets, and both are sensitive to noise and outliers.</p>
+<p><strong>★ How can clustering be evaluated?</strong> It is hard, because there are usually <strong>no ground-truth labels</strong>.</p>
+<ul>
+<li><strong>Internal measures</strong> (no labels needed):<ul>
+<li><strong>Silhouette score</strong>, from −1 to 1. Near 1: the point fits its own cluster well and is far from others. Near 0: it is on a boundary. Negative: it is probably in the wrong cluster.</li>
+<li><strong>Inertia (SSE)</strong>: lower is better, but it always falls as K rises, so use it with the elbow method.</li>
+<li><strong>Dunn index</strong>: the smallest distance between clusters divided by the largest distance within a cluster. Higher is better.</li>
+</ul>
+</li>
+<li><strong>External measures</strong> (true labels needed): the <strong>Rand index</strong>, the agreement between the clusters and the true labels.</li>
+<li><strong>Visual inspection</strong> for 2D or 3D data.</li>
+</ul>
+<p><strong>Scale before clustering:</strong> K-means and hierarchical clustering use distances, so a feature with a large range would dominate. Scale first (e.g. z-score).</p>
+<p><strong>★ Explain these clustering terms (like sample Q4b, 2 marks each)</strong></p>
+<ul>
+<li><strong>Cluster:</strong> a group of points that are more similar to each other than to points in other groups.</li>
+<li><strong>Centroid:</strong> the centre of a cluster, the <strong>mean</strong> of its points. K-means moves it at every update step.</li>
+<li><strong>SSE / inertia:</strong> the sum of squared distances from each point to its own centroid. Lower means tighter clusters.</li>
+<li><strong>Silhouette score:</strong> how well a point fits its own cluster compared with the nearest other cluster, from −1 to 1.</li>
+<li><strong>Elbow method:</strong> plot SSE against K and choose the K where the curve bends.</li>
+<li><strong>Dendrogram:</strong> the tree of merges in hierarchical clustering. Cutting it at a height gives the clusters.</li>
+</ul>
+<p><strong>Clustering MCQ facts:</strong> clustering is <strong>unsupervised</strong>; K-means needs K in advance; it minimises SSE; SSE always <strong>falls</strong> as K rises; hierarchical clustering does <strong>not</strong> need K; agglomerative = <strong>bottom-up</strong>; silhouette runs from <strong>−1 to 1</strong>; the Rand index needs <strong>true labels</strong>. ID3, the perceptron and Naive Bayes are <strong>supervised</strong>, so they are not clustering methods.</p>
+<hr />
+<h2 id="5-week-7-evaluating-models">5. Week 7: Evaluating models</h2>
+<p><strong>Why measure performance:</strong> to know how well the model will work on <strong>future data</strong>, and to compare algorithms. No algorithm is best on every problem (Wolpert's <strong>No Free Lunch</strong> theorem). All evaluation <strong>assumes the available data represents future data</strong>.</p>
+<p><strong>Basic measures:</strong></p>
+<ul>
+<li><strong>Accuracy</strong> = correct predictions / total = (TP + TN) / total. <strong>Error rate</strong> = 1 − accuracy.</li>
+<li><strong>Baseline:</strong> always predict the <strong>majority class</strong> (e.g. 9 of 14 are "yes", so 64.3%). A useful model must beat it.</li>
+<li><strong>Confusion matrix:</strong> a table of <strong>actual vs predicted</strong> class counts. The diagonal holds the correct predictions, and the other cells show <strong>which classes get confused</strong>. It tells you more than accuracy, especially with many classes or when some errors cost more (multiply by a <strong>cost matrix</strong>). Check which side is "Actual"; the slides use both layouts.</li>
+<li><strong>TPR</strong> (true positive rate) = TP / (TP + FN): the share of real positives that were found.</li>
+<li><strong>FPR</strong> (false positive rate) = FP / (FP + TN): the share of real negatives wrongly called positive.</li>
+<li>Small sum: TP = 40, FN = 10, FP = 5, TN = 45. Accuracy = 85/100 = <strong>0.85</strong>, TPR = 40/50 = <strong>0.8</strong>, FPR = 5/50 = <strong>0.1</strong>.</li>
+<li><strong>Regression:</strong> <strong>RMSE</strong> = square each error, take the mean, then the square root. It punishes large errors more. Also mean absolute error and maximum absolute error.</li>
+</ul>
+<p><strong>★ Explain training, validation and test sets</strong></p>
+<ul>
+<li>Performance on the training data is too optimistic, because the model has seen it [1].</li>
+<li><strong>Training set:</strong> used to build the models [1].</li>
+<li><strong>Validation set:</strong> used to compare models and choose the algorithm and its <strong>parameter settings</strong> [1].</li>
+<li><strong>Test (hold-out) set:</strong> kept "in a locked drawer" and used <strong>once at the end</strong> for an unbiased estimate, which you report [1].</li>
+<li>After choosing, build the final model on training + validation data, then test it on the test set.</li>
+</ul>
+<p><strong>★ What is cross-validation, and why do we need it? (sample Q4c, 4 marks, with a diagram)</strong></p>
+<ul>
+<li>It estimates how well a model will do on new data when <strong>data is scarce</strong>, so every case can be used for both training and testing [1].</li>
+<li>Split the data into <strong>N folds</strong> of about equal size (often N = 10). <strong>Stratified</strong> CV keeps a similar class distribution in every fold [1].</li>
+<li>For each fold i: <strong>test on fold i and train on the other N − 1 folds</strong>. Then average the N results [1].</li>
+<li>Every case is tested <strong>once</strong> and used for training <strong>N − 1 times</strong>, never both in the same round. N models are built (10-fold CV = <strong>10 models</strong>, even with 10,000 cases; MCQ 1.12). The final model is trained on all the data, and the CV score estimates its performance; it should still be checked once on a held-out test set [1].</li>
+</ul>
+<pre><code>5-fold CV (T = test fold, the rest = training)
+Round 1: [ T ][   ][   ][   ][   ]
+Round 2: [   ][ T ][   ][   ][   ]
+Round 3: [   ][   ][ T ][   ][   ]   -&gt; 5 models, average the 5 scores
+Round 4: [   ][   ][   ][ T ][   ]
+Round 5: [   ][   ][   ][   ][ T ]
+</code></pre>
+<p>Variations: <strong>repeated</strong> CV (shuffle and run again, then average); <strong>leave-one-out</strong> CV (the number of folds = the number of cases; not as good statistically, but used when the dataset is small).</p>
+<p class="zh">中文：交叉验证：分 N 折，每折轮流当测试集，其余训练，N 个结果取平均。分层 = 每折类别比例相同。</p>
+<p><strong>Learning curve:</strong> train on X% of the data, test on the rest, for X from small to 100%, and plot performance against training-set size. It helps to compare methods and see how much data is enough.</p>
+<p><strong>★ What is a ROC curve, and when can you use it?</strong></p>
+<ul>
+<li>It is for a <strong>two-class</strong> classifier that outputs a <strong>probability or confidence score</strong>. Each threshold gives a different classifier (MCQ 1.13).</li>
+<li>It plots <strong>TPR (y-axis) against FPR (x-axis)</strong> for every threshold.</li>
+<li>The ideal point is the <strong>top-left corner</strong> (TPR = 1, FPR = 0). A curve that is above another everywhere <strong>dominates</strong> it.</li>
+<li><strong>AUROC</strong>, the area under the curve, gives one number for all thresholds.</li>
+<li>It compares classifiers <strong>independently of misclassification costs</strong>. A model that outputs only a class gives one point, not a curve.</li>
+</ul>
+<p><strong>Is classifier A really better than B? Use a paired t-test.</strong></p>
+<ul>
+<li><strong>Null hypothesis:</strong> there is no difference between A and B.</li>
+<li>"Paired" means A and B are tested on the <strong>same</strong> train/test splits.</li>
+<li>If |t| &gt; the critical t value (e.g. at 95% confidence), reject the null hypothesis.</li>
+<li>Caveat: with re-sampling or CV the results are not independent, which risks a <strong>Type I error</strong> (finding a difference that is not real), so use a corrected test. Also test on <strong>several datasets</strong>: with only a few, you can "prove" whatever you like.</li>
+</ul>
+<p><strong>A systematic procedure:</strong> lock away a hold-out set first. On the rest, choose the pre-processing, algorithm and settings, and test them with repeated cross-validation. Repeat until you find a good combination. Only then test once on the hold-out set. Try <strong>simpler</strong> algorithms and settings first (Ockham), and remember that pre-processing can help or harm.</p>
+<p><strong>Four ways to improve a model (easiest first):</strong> adjust the algorithm's parameters; try a different algorithm; use better pre-processing; improve the training data.</p>
+<p><strong>A good training set</strong> has the correct answer (<strong>ground truth</strong>) for each case and <strong>covers the full range</strong> of situations where the model will be used.</p>
+<hr />
+<h2 id="6-weeks-89-linear-regression-and-features">6. Weeks 8–9: Linear regression and features</h2>
+<p><strong>Linear regression</strong> predicts a <strong>number</strong> as a weighted sum of the features: h(x) = θ₀ + θ₁x₁ + … + θₘxₘ. θ₀ is the intercept. A weight of 0 means the feature has no effect. The weights are found by <strong>least squares</strong>, which minimises the squared error.</p>
+<p><strong>Cost function:</strong> J(θ) = 1/(2N) Σ (h(x) − y)², the mean squared error (halved). For linear regression J is <strong>convex</strong>, so it has a <strong>single minimum</strong>.</p>
+<p><strong>★ Two ways to find the weights:</strong></p>
+<ul>
+<li><strong>Closed-form solution</strong> (the normal equation, θ = (XᵀX)⁻¹Xᵀy): exact, not iterative, but it inverts an m × m matrix, about <strong>O(m³)</strong>, so it is slow with many features.</li>
+<li><strong>Gradient descent:</strong> iterative and general. It scales better to many features (e.g. more than 1000) and works for many other problems.</li>
+</ul>
+<p><strong>★ Gradient descent:</strong></p>
+<ol>
+<li>Start with some θ (e.g. all 0).</li>
+<li>Repeat until convergence: update <strong>every</strong> θⱼ at the same time: θⱼ ← θⱼ − α × ∂J/∂θⱼ, where ∂J/∂θⱼ = (1/N) Σ (h(x) − y) xⱼ.</li>
+<li>α is the <strong>learning rate</strong>. The cost should fall on every step. If it rises, α is <strong>too large</strong>. If progress is very slow, increase α.</li>
+</ol>
+<p><strong>★ Batch vs stochastic gradient descent:</strong></p>
+<ul>
+<li><strong>Batch GD</strong> uses <strong>all</strong> training cases for each update.</li>
+<li><strong>SGD</strong> uses <strong>one random case</strong> for each update. It <strong>can be faster</strong> (MCQ 1.16 = <strong>True</strong>), but convergence is not guaranteed. It suits <strong>online learning</strong>, where data keeps arriving.</li>
+</ul>
+<p><strong>Feature scaling:</strong> gradient descent uses one learning rate for all features, so it converges faster when all features have similar ranges.</p>
+<p><strong>Polynomial regression:</strong> create new features such as x₁², x₂², x₁x₂, then run <strong>ordinary linear regression</strong> on them. The model is non-linear in the original features. The number of features grows fast, so the risk of overfitting rises and more data is needed.</p>
+<p><strong>★ Bias and variance</strong></p>
+<ul>
+<li><strong>Bias</strong> errors come from wrong assumptions. <strong>High bias → underfitting.</strong></li>
+<li><strong>Variance</strong> errors come from too much sensitivity to small changes in the training data. <strong>High variance → overfitting.</strong></li>
+<li>Linear regression: simple, so <strong>high bias, low variance</strong>. Polynomial regression: complex, so <strong>low bias, high variance</strong>.</li>
+<li>This "bias" is a statistical term, not human bias in the data.</li>
+</ul>
+<p><strong>★ Regularisation</strong></p>
+<ul>
+<li>Many features raise the risk of overfitting, so add a <strong>penalty for complexity</strong> to the cost: cost = error + <strong>λ</strong> × complexity (e.g. λ Σ θⱼ²). This keeps the weights <strong>small</strong>.</li>
+<li>λ controls the trade-off (bias vs variance). λ = 0 means no regularisation. A very large λ pushes all weights to 0 and <strong>underfits</strong>.</li>
+<li>θ₀ is <strong>not</strong> regularised.</li>
+<li>q = 1 (Σ |θⱼ|) gives <strong>sparse</strong> models with many weights exactly 0. q = 2 (Σ θⱼ²) makes the maths simpler.</li>
+</ul>
+<p><strong>When linear regression fails:</strong> when there are <strong>fewer cases than features</strong>. Fixes: regularisation, feature selection, or PCA.</p>
+<p><strong>PCA (principal component analysis):</strong> finds new axes ordered by how much of the <strong>variance</strong> they explain. Keep the top few and drop the rest. The new features are uncorrelated. Limit: PCA is <strong>blind to the labels</strong>, so the direction of most variance may not matter for the prediction.</p>
+<p><strong>When to use linear regression:</strong> when there are more training cases than features. It is fast and easy to understand, with a low risk of overfitting in low dimensions. It is not good for complex decision surfaces.</p>
+<p><strong>Feature engineering:</strong> feature extraction, feature transformation (e.g. PCA) and feature subset selection. It is often the key to success and needs domain knowledge. Slide example: to say whether two cities are "drivable", the <strong>distance</strong> between them works much better than their raw latitudes and longitudes.</p>
+<p><strong>★ Filter vs wrapper feature selection</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Filter</th>
+<th>Wrapper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How features are judged</td>
+<td><strong>without</strong> the learning algorithm (e.g. a statistical test, information gain)</td>
+<td><strong>by running the learning algorithm</strong> on each candidate subset</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>cheap</td>
+<td>expensive</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>not tuned to the final algorithm</td>
+<td>features suited to that algorithm</td>
+</tr>
+</tbody>
+</table>
+<p>Feature selection is hard because features cannot be judged alone (some help only together), and N features give 2ᴺ subsets, so we use heuristic search (e.g. greedy search, a genetic algorithm).</p>
+<hr />
+<h2 id="7-week-10-linear-classifiers">7. Week 10: Linear classifiers</h2>
+<p><strong>Why linear regression with a threshold is a poor classifier:</strong> we could code the classes as −1 and 1, fit a line, and threshold at 0. But the line is fitted <strong>without knowing there are only two outputs</strong>, so points far from the boundary pull the line and cause errors. The fix is to put the threshold <strong>inside</strong> the model: a <strong>hard</strong> threshold gives the <strong>perceptron</strong>, and a <strong>soft</strong> threshold gives <strong>logistic regression</strong>.</p>
+<p><strong>Perceptron:</strong> compute θ · x, then a hard threshold: class 1 if θ · x ≥ 0, otherwise the other class (−1 or 0).</p>
+<ul>
+<li>Learning rule, one case at a time: θⱼ ← θⱼ + α (y − h(x)) xⱼ. If the prediction is <strong>correct, the weights do not change</strong>.</li>
+<li>α should <strong>decay</strong> over time (about α₀ / t).</li>
+<li>It is <strong>guaranteed to converge if the data is linearly separable</strong> (with α decayed as above). If the data is not separable, it does not settle. Many separating lines are possible, and it finds one of them (not the maximum-margin line).</li>
+</ul>
+<p><strong>★ Logistic regression:</strong> h(x) = g(θ · x), where the <strong>sigmoid</strong> g(z) = 1 / (1 + e⁻ᶻ) gives an output between 0 and 1, read as the <strong>probability that y = 1</strong>. g(0) = 0.5. The cost is <strong>log loss</strong>, J(θ) = −(1/N) Σ [y log h + (1 − y) log(1 − h)]: it is near 0 when the prediction is right and goes to infinity when it is confidently wrong. It is trained with standard gradient descent, and its gradient looks the same as for linear regression. Despite the name, it is a <strong>classification</strong> method.</p>
+<p><strong>★ Similarities and differences between logistic and linear regression (sample Q4d, 3 marks)</strong></p>
+<p>"<strong>Similar:</strong> both use a weighted sum θ · x of the inputs, and both are trained with gradient descent, with gradient formulas that look the same [1]. <strong>Different:</strong> linear regression predicts a <strong>continuous number</strong> and minimises the <strong>squared error</strong> [1], whereas logistic regression passes θ · x through a <strong>sigmoid</strong> to give a <strong>probability between 0 and 1</strong>, minimises <strong>log loss</strong>, and is used for <strong>classification</strong> [1]."</p>
+<p><strong>Perceptron vs logistic regression:</strong> both find a straight-line (hyperplane) boundary and assume the classes are roughly linearly separable. The perceptron outputs only a class and needs its own update rule. Logistic regression outputs a <strong>probability</strong> (showing uncertainty near the boundary), uses standard gradient descent, and behaves better when the data is <strong>not</strong> linearly separable. SVMs address the limits of linear classifiers, and logistic regression leads to neural networks.</p>
+<hr />
+<h2 id="8-weeks-1112-probability-and-bayes-words-only-for-mcqs-and-short-parts">8. Weeks 11–12: Probability and Bayes (words only, for MCQs and short parts)</h2>
+<p><strong>Why handle uncertainty:</strong> knowledge is <strong>incomplete</strong> (missing facts, inaccurate measurements) and the world is too complex to model fully. A purely logical answer is either risky or too weak to be useful ("I will catch my flight if there is no accident and no rain and …"). Probability expresses a <strong>degree of belief</strong> given the evidence.</p>
+<p><strong>Axioms and rules of probability (W11 objective):</strong></p>
+<ul>
+<li>Axioms: 0 ≤ P(a) ≤ 1; P(true) = 1 and P(false) = 0; P(a ∨ b) = P(a) + P(b) − P(a ∧ b).</li>
+<li>Product rule: P(a ∧ b) = P(a | b) P(b), so P(a | b) = P(a ∧ b) / P(b).</li>
+<li>Total probability: P(b) = Σᵢ P(b | aᵢ) P(aᵢ).</li>
+</ul>
+<p><strong>★ Prior vs posterior probability:</strong></p>
+<ul>
+<li><strong>Prior</strong> (unconditional) P(a): the belief <strong>before</strong> new evidence. Example: P(Anna is absent) = 0.02.</li>
+<li><strong>Posterior</strong> (conditional) P(a | b): the belief <strong>after</strong> evidence b. Example: P(Anna is absent | no trains) = 0.8.</li>
+</ul>
+<p><strong>Independence vs conditional independence:</strong></p>
+<ul>
+<li><strong>Independent:</strong> knowing A tells us nothing about B: P(A ∧ B) = P(A) P(B).</li>
+<li><strong>Conditionally independent given X:</strong> once X is known, A tells us nothing more about B: P(A ∧ B | X) = P(A | X) P(B | X). Example: Anna and Bob both take the train. If Anna is absent, Bob is more likely absent too, but once we know whether the trains are running, they are independent. X is the <strong>common cause</strong>.</li>
+</ul>
+<p><strong>Bayes' rule:</strong> P(cause | effect) = P(effect | cause) × P(cause) / P(effect). We use it to reason from an <strong>observed effect</strong> (a positive test) to an <strong>unobserved cause</strong> (the disease). Causal probabilities like P(sore throat | flu) are more <strong>robust</strong>: in a flu outbreak only P(flu) changes.</p>
+<p><strong>Bayes with normalisation:</strong> P(Y | X) = α P(X | Y) P(Y). Compute P(X | y) P(y) for every value y, then divide by their sum, so you never need P(X) itself. Naive Bayes works this way. The prior matters a lot: a 99%-accurate test for a disease that 1 in 1000 people have gives P(disease | positive) of only about 9%.</p>
+<p><strong>★ Naive Bayes classifier:</strong></p>
+<ul>
+<li>Structure: one <strong>class node</strong> with an arrow to every feature node.</li>
+<li><strong>"Naive" assumption: the features are conditionally independent of each other, given the class.</strong> This makes the sums simple, but it may not be true.</li>
+<li>Training: estimate P(class) and P(feature value | class) by <strong>counting</strong> frequencies in the data.</li>
+<li>Classifying: for each class, multiply P(class) by P(value | class) for every feature, then <strong>normalise</strong> and pick the class with the highest probability.</li>
+<li>Its three assumptions: all features are relevant; they are conditionally independent given the class; the class is the root cause. Relaxed versions: <strong>Selective NB</strong> (uses a subset of features), <strong>TAN</strong> (each feature may have one more parent among the features), <strong>BAN</strong> (any network among the features).</li>
+</ul>
+<p><strong>★ Laplace smoothing:</strong> if a feature value never appears with a class in the training data, its probability is <strong>0</strong>, and the whole product becomes 0 whatever the other features say. Laplace smoothing adds m "virtual" counts (usually m = 1): P(x | c) = (count(x and c) + m) / (count(c) + m × number of values of X). So there are <strong>no zero probabilities</strong> (MCQ 1.15 = <strong>True</strong>).</p>
+<p><strong>Naive Bayes spam filter:</strong> a <strong>bag of words</strong>, so each word is a feature and word order is ignored. Compare P(spam) × Π P(word | spam) with P(ham) × Π P(word | ham), then normalise.</p>
+<p><strong>★ Bayesian network:</strong></p>
+<ul>
+<li>A <strong>directed acyclic graph</strong> (DAG): one node per variable. An arrow X → Y means X <strong>directly influences</strong> Y.</li>
+<li>Each node has a <strong>conditional probability table (CPT)</strong>: P(node | its parents).</li>
+<li>The full joint probability = the <strong>product</strong> of each node's P(node | parents).</li>
+<li>It is <strong>compact</strong>: a Boolean node with k parents needs 2ᵏ numbers, so n nodes need about n × 2ᵏ numbers. This grows <strong>linearly with n</strong>, while the full joint needs 2ⁿ − 1. The burglary alarm network needs <strong>10 numbers instead of 31</strong>.</li>
+</ul>
+<p><strong>★ Common cause (sample MCQ 1.14):</strong> in A ← S → B, <strong>A and B are conditionally independent given S</strong>. Without knowing S, A does tell us something about B. In the sample, the one true statement was "A is conditionally independent of B given S"; the other three were false.</p>
+<p><strong>Other BN facts:</strong></p>
+<ul>
+<li><strong>Markov blanket</strong> of a node: its parents, its children and its children's other parents. Nothing outside it affects the node.</li>
+<li><strong>Building a BN by hand:</strong> add the <strong>root causes first</strong>, then the variables they influence. A bad order (effects first) gives a more complicated network.</li>
+<li><strong>Learning a BN from data:</strong> learning the structure is <strong>NP-hard</strong>, so use a quality score (e.g. MDL) with a search heuristic (e.g. hill-climbing). Then estimate the CPTs by counting, as in Naive Bayes.</li>
+<li>A BN can be used for <strong>classification</strong> (only the class node's Markov blanket matters) and for <strong>data exploration</strong> (the slide says "absence of arc: no correlation", i.e. no direct dependence).</li>
+</ul>
+<hr />
+<h2 id="9-differentiate-table-one-line-each">9. Differentiate table (one line each)</h2>
+<table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Key difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supervised vs unsupervised</td>
+<td>labels, predict vs no labels, find structure</td>
+</tr>
+<tr>
+<td>Classification vs regression</td>
+<td>predicts a category vs a number</td>
+</tr>
+<tr>
+<td>Overfitting vs underfitting</td>
+<td>too complex, train ≫ test vs too simple, poor even on training</td>
+</tr>
+<tr>
+<td>Pre-pruning vs post-pruning</td>
+<td>stop growing early vs grow fully, then cut</td>
+</tr>
+<tr>
+<td>Euclidean vs Manhattan</td>
+<td>straight line, squares vs sum of absolute differences, cheaper</td>
+</tr>
+<tr>
+<td>Distance vs similarity index</td>
+<td>small = similar vs large = similar</td>
+</tr>
+<tr>
+<td>Russell-Rao vs Sokal-Michener</td>
+<td>co-presences vs co-presences and co-absences</td>
+</tr>
+<tr>
+<td>Z-score vs min-max</td>
+<td>mean 0, StDev 1 vs range 0 to 1</td>
+</tr>
+<tr>
+<td>Predictive vs interacting feature</td>
+<td>useful alone vs useful only together</td>
+</tr>
+<tr>
+<td>Redundant vs irrelevant feature</td>
+<td>duplicates another feature vs no information</td>
+</tr>
+<tr>
+<td>Lazy vs eager</td>
+<td>no model, work at prediction vs global model, work at training</td>
+</tr>
+<tr>
+<td>1-NN vs kNN</td>
+<td>one neighbour, noise-sensitive vs vote of k, smoother</td>
+</tr>
+<tr>
+<td>Filter vs wrapper</td>
+<td>judged without the learner, cheap vs uses the learner, expensive</td>
+</tr>
+<tr>
+<td>K-means vs hierarchical</td>
+<td>K first, centroids vs no K, dendrogram</td>
+</tr>
+<tr>
+<td>Agglomerative vs divisive</td>
+<td>bottom-up merge vs top-down split</td>
+</tr>
+<tr>
+<td>Internal vs external cluster measures</td>
+<td>no labels (silhouette, SSE, Dunn) vs labels (Rand index)</td>
+</tr>
+<tr>
+<td>Training vs validation vs test</td>
+<td>build vs choose settings vs report once</td>
+</tr>
+<tr>
+<td>Cross-validation vs hold-out</td>
+<td>every case tested once vs one fixed split</td>
+</tr>
+<tr>
+<td>TPR vs FPR</td>
+<td>real positives found vs real negatives wrongly flagged</td>
+</tr>
+<tr>
+<td>Batch GD vs SGD</td>
+<td>all cases per update vs one random case</td>
+</tr>
+<tr>
+<td>Closed form vs gradient descent</td>
+<td>exact, O(m³) vs iterative, scales to many features</td>
+</tr>
+<tr>
+<td>Bias vs variance</td>
+<td>wrong assumptions, underfit vs too sensitive, overfit</td>
+</tr>
+<tr>
+<td>L1 vs L2 regularisation</td>
+<td>sparse weights vs simpler maths</td>
+</tr>
+<tr>
+<td>Linear vs logistic regression</td>
+<td>number, squared error vs probability, log loss, classification</td>
+</tr>
+<tr>
+<td>Perceptron vs logistic regression</td>
+<td>hard threshold, class only vs sigmoid, probability</td>
+</tr>
+<tr>
+<td>Prior vs posterior</td>
+<td>before vs after the evidence</td>
+</tr>
+<tr>
+<td>Independence vs conditional independence</td>
+<td>always vs once the third variable is known</td>
+</tr>
+<tr>
+<td>Naive Bayes vs Bayesian network</td>
+<td>fixed star shape vs any DAG of dependencies</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-mcq-facts-all-true-the-trap-is-in-brackets">10. MCQ facts (all true; the trap is in brackets)</h2>
+<ol>
+<li>ML = "ability to learn without being explicitly programmed" (the other option is data mining).</li>
+<li>Information gain is the <strong>reduction</strong> in entropy.</li>
+<li>The root uses the <strong>highest</strong> information gain.</li>
+<li>Entropy is 0 for a pure set and 1 for a 50/50 two-class set.</li>
+<li>Information gain favours features with many values.</li>
+<li>More complexity → higher risk of <strong>overfitting</strong>.</li>
+<li>Pre-pruning stops early (post-pruning cuts afterwards).</li>
+<li>Increasing k makes the kNN boundary <strong>smoother</strong>.</li>
+<li>One neighbour is the <strong>most</strong> sensitive to noise.</li>
+<li>Manhattan is cheaper to compute than Euclidean.</li>
+<li>Minkowski p = 1 is Manhattan, p = 2 is Euclidean.</li>
+<li>A metric must be symmetric.</li>
+<li>For cosine similarity, higher = <strong>more</strong> similar.</li>
+<li>Z-score gives mean 0 and StDev 1 (min-max gives 0 to 1).</li>
+<li>Without normalisation, large-range features dominate the distance.</li>
+<li>The curse of dimensionality affects any algorithm that treats all features equally (not only kNN).</li>
+<li>kNN is lazy; decision trees are eager.</li>
+<li>No algorithm can fix wrongly labelled or unrepresentative data.</li>
+<li>K-means needs K in advance; hierarchical clustering does not.</li>
+<li>Agglomerative clustering is bottom-up.</li>
+<li>Silhouette runs from −1 to 1.</li>
+<li>SSE (inertia) always decreases as K increases.</li>
+<li>The Rand index needs true labels.</li>
+<li>Accuracy = (TP + TN) / total; TPR = TP / (TP + FN).</li>
+<li>The test set is used once at the end (not for tuning).</li>
+<li>10-fold CV builds 10 models, whatever the dataset size.</li>
+<li>In CV each case is tested exactly once.</li>
+<li>ROC needs a classifier that outputs a <strong>confidence score</strong>; its axes are TPR (y) and FPR (x).</li>
+<li>The ideal ROC point is the top-left corner.</li>
+<li>A paired t-test uses the same splits for both algorithms.</li>
+<li>No Free Lunch: no algorithm is best on all problems.</li>
+<li>Linear regression's cost is convex (one minimum).</li>
+<li>If the cost rises during gradient descent, α is too large.</li>
+<li>SGD can converge faster than batch GD (but it is not guaranteed).</li>
+<li>High bias → underfitting; high variance → overfitting.</li>
+<li>A very large λ → underfitting; θ₀ is not regularised.</li>
+<li>PCA ignores the labels.</li>
+<li>Wrappers are more expensive than filters.</li>
+<li>The perceptron is guaranteed to converge if the data is linearly separable (not on any data).</li>
+<li>Logistic regression is a <strong>classification</strong> method; sigmoid(0) = 0.5.</li>
+<li>Prior = before the evidence; posterior = after.</li>
+<li>Naive Bayes assumes the features are conditionally independent <strong>given the class</strong>.</li>
+<li>Laplace smoothing raises zero probabilities to small positive values.</li>
+<li>A Bayesian network has no cycles (a DAG).</li>
+<li>In A ← S → B, A and B are independent <strong>given S</strong>.</li>
+</ol>
+<hr />
+<h2 id="11-last-look-30-sentences-to-say-aloud">11. Last look: 30 sentences to say aloud</h2>
+<ol>
+<li>ML gives computers the ability to learn without being explicitly programmed; it improves performance P on task T with experience E.</li>
+<li>Supervised learning uses labels to predict; unsupervised learning finds structure without labels.</li>
+<li>CRISP-DM: problem definition, data exploration, data preparation, modelling, evaluation, deployment.</li>
+<li>Entropy = −Σ p log₂ p measures impurity: 0 = pure, 1 = 50/50.</li>
+<li>Information gain = entropy before − weighted entropy after; the highest gain goes at the node.</li>
+<li>ID3 picks the best feature, splits, and repeats on each branch until the subsets are pure.</li>
+<li>Overfitting = learning noise (train ≫ test); underfitting = too simple (poor even on training).</li>
+<li>Pre-pruning stops early; post-pruning cuts afterwards using a validation set.</li>
+<li>Predictive features help alone; interacting features help only together.</li>
+<li>Redundant features copy another feature; irrelevant features carry no information.</li>
+<li>A distance metric obeys non-negativity, identity, symmetry and the triangle inequality.</li>
+<li>Euclidean = straight line; Manhattan = sum of absolute differences, cheaper; Minkowski generalises both.</li>
+<li>kNN: store the data, compute the distance to every case, take the k nearest, vote or average.</li>
+<li>The 1-NN boundary is a Voronoi tessellation; 1-NN is sensitive to noise.</li>
+<li>Choose k: at least 3, often 5–21, odd for two classes, best value by cross-validation.</li>
+<li>Small k overfits; large k is smoother but underfits and favours the majority class.</li>
+<li>Normalise first (z-score or min-max), or large-range features dominate the distance.</li>
+<li>Curse of dimensionality: everything is far away and irrelevant features count equally; fix it with weights or feature selection.</li>
+<li>Lazy learners do the work at prediction time; eager learners build a model at training time.</li>
+<li>Use kNN with plenty of cases and fewer than about 20 features.</li>
+<li>K-means: assign to the nearest centroid, move centroids to the mean, repeat; it minimises SSE.</li>
+<li>Run K-means many times or use K-means++, because a random start can give a local optimum.</li>
+<li>Choose K with the elbow method: plot SSE against K and pick the bend.</li>
+<li>Hierarchical clustering builds a dendrogram and needs no K.</li>
+<li>Training builds, validation chooses, test reports once.</li>
+<li>Cross-validation: N folds, each tested once, N models, results averaged; stratified keeps the class mix.</li>
+<li>ROC plots TPR against FPR over all thresholds; top-left is ideal; it needs confidence scores.</li>
+<li>High bias → underfitting; high variance → overfitting; regularisation adds λ × complexity to the cost.</li>
+<li>Logistic regression puts a sigmoid on θ · x to give a probability, so it is used for classification.</li>
+<li>Naive Bayes assumes conditional independence given the class; Laplace smoothing removes zero probabilities.</li>
+</ol><a class="totop" href="#top">↑ Top</a></body></html>
