@@ -30,6 +30,19 @@ function navigate(url: string, state: unknown = null) {
   window.dispatchEvent(new Event(NAV_EVENT));
 }
 
+/** Set while leaving an article for a section, so closing lands there instead of on its card. */
+let landOn: string | null = null;
+
+/** Scroll to a section of the page, closing an open article first. */
+export function goToSection(id: string) {
+  if (!slugFromUrl()) {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  landOn = id;
+  navigate(`/${window.location.search}#${id}`);
+}
+
 /**
  * View-transition name shared by an article's card and its open page, so one grows into the other.
  * It sits on one element at a time: the card, or the open page.
@@ -180,11 +193,16 @@ function Reader() {
     const sync = () => {
       const prev = shown.current;
       const next = slugFromUrl();
+      const section = landOn;
+      landOn = null;
       if (next === prev) return;
       shown.current = next;
       const render = () => {
         flushSync(() => setSlug(next));
-        if (prev && !next) {
+        if (!prev || next) return;
+        if (section) {
+          document.getElementById(section)?.scrollIntoView({ behavior: "instant" });
+        } else {
           cardFor(prev)?.querySelector("a")?.focus({ preventScroll: true });
           revealCard(prev);
         }
@@ -196,7 +214,8 @@ function Reader() {
       const transition = document.startViewTransition(() => {
         name(null);
         render();
-        name(next ? page.current : cardFor(prev));
+        // Bound for another section, the card is out of sight: fade the page out rather than shrink it.
+        name(next ? page.current : section ? null : cardFor(prev));
       });
       active = transition;
       const done = () => {

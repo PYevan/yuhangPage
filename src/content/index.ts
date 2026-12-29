@@ -24,6 +24,21 @@ export function useContent(): Content {
   return useLang() === "zh" ? zh : en;
 }
 
+/** Keep the address in step with the language, so a copied or reloaded link shows the same one. */
+function writeLangToUrl(lang: Lang) {
+  const url = new URL(window.location.href);
+  if (lang === "zh") url.searchParams.set("lang", "zh");
+  else url.searchParams.delete("lang");
+  // Keep history.state: an open article relies on it to go Back (Writing.tsx).
+  window.history.replaceState(window.history.state, "", url);
+}
+
+// Back and Forward can restore an address that names the language since switched away from.
+window.addEventListener("popstate", () => {
+  const param = new URLSearchParams(window.location.search).get("lang");
+  if (param && param !== read()) writeLangToUrl(read());
+});
+
 /** Switch language, remember it, and keep it in the URL (?lang=zh) so the link can be shared. */
 export function setLang(lang: Lang) {
   const apply = () => {
@@ -33,10 +48,7 @@ export function setLang(lang: Lang) {
     } catch {
       /* private mode: still switches, just isn't remembered */
     }
-    const url = new URL(window.location.href);
-    if (lang === "zh") url.searchParams.set("lang", "zh");
-    else url.searchParams.delete("lang");
-    window.history.replaceState(null, "", url);
+    writeLangToUrl(lang);
   };
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

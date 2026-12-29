@@ -25,7 +25,8 @@ export default function App() {
 
   // The browser tries to jump to #section before React has rendered it; do it once we have.
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    // Section ids are plain ASCII, so no decoding (which throws on a malformed address like /#%).
+    const id = window.location.hash.slice(1);
     if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
   }, []);
 

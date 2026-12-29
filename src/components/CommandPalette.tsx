@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Copy, CornerDownLeft, Download, Hash, Languages, Mail, Moon, Search } from "lucide-react";
+import { ArrowUpRight, Check, Copy, CornerDownLeft, Download, Hash, Languages, Mail, Moon, Search } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { profile, toggleLang, useContent } from "../content";
@@ -7,6 +7,7 @@ import { useInert } from "../hooks/useInert";
 import { toggleTheme } from "../hooks/useTheme";
 import { useCopyEmail } from "./Contact";
 import { LinkedInIcon } from "./ui/BrandIcons";
+import { goToSection } from "./Writing";
 
 type Group = "goto" | "actions" | "links";
 
@@ -23,13 +24,29 @@ type Props = { open: boolean; onClose: () => void };
 
 /** ⌘K / Ctrl+K menu for jumping around the page and quick actions. */
 export function CommandPalette({ open, onClose }: Props) {
-  const { nav, palette } = useContent();
+  const { contact, nav, palette } = useContent();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const listRef = useRef<HTMLUListElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
-  const { copy } = useCopyEmail();
+  const { copied, copy } = useCopyEmail();
+  const closeTimer = useRef<number | undefined>(undefined);
+  // Closing or reopening the menu drops a pending close.
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [open]);
+
+  // Escape closes the menu only. Listening during capture means an article or slide underneath never sees it.
+  useEffect(() => {
+    if (!open) return;
+    const onEscape = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      e.stopPropagation();
+      onClose();
+    };
+    window.addEventListener("keydown", onEscape, true);
+    return () => window.removeEventListener("keydown", onEscape, true);
+  }, [open, onClose]);
 
   // Called before the focus effect below, so on close the page is usable again before focus returns to it.
   useInert(open);
@@ -50,7 +67,7 @@ export function CommandPalette({ open, onClose }: Props) {
           group: "goto",
           label: n.label,
           Icon: Hash,
-          run: () => document.getElementById(n.id)?.scrollIntoView({ behavior: "smooth" }),
+          run: () => goToSection(n.id),
         }),
       ),
       { id: "copy", group: "actions", label: palette.copyEmail, hint: profile.email, Icon: Copy, run: copy },
@@ -82,6 +99,13 @@ export function CommandPalette({ open, onClose }: Props) {
 
   const execute = (a: Action | undefined) => {
     if (!a) return;
+    // Copying leaves the menu up for a moment, so the confirmation can be seen.
+    if (a.id === "copy") {
+      a.run();
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = window.setTimeout(onClose, 900);
+      return;
+    }
     onClose();
     // Let the dialog close before scrolling or opening a tab.
     window.setTimeout(a.run, 60);
@@ -97,9 +121,6 @@ export function CommandPalette({ open, onClose }: Props) {
     } else if (e.key === "Enter") {
       e.preventDefault();
       execute(results[index]);
-    } else if (e.key === "Escape") {
-      e.preventDefault();
-      onClose();
     }
   };
 
@@ -148,6 +169,8 @@ export function CommandPalette({ open, onClose }: Props) {
                 const header = a.group !== lastGroup ? palette.groups[a.group] : null;
                 lastGroup = a.group;
                 const selected = i === index;
+                const done = a.id === "copy" && copied;
+                const Icon = done ? Check : a.Icon;
                 return (
                   <li key={a.id} role="presentation">
                     {header && <p className="px-3 pt-3 pb-1.5 font-mono text-[10px] tracking-widest text-subtle uppercase">{header}</p>}
@@ -162,8 +185,8 @@ export function CommandPalette({ open, onClose }: Props) {
                         selected ? "bg-fg/[0.07] text-fg" : "text-muted"
                       }`}
                     >
-                      <a.Icon className={`size-4 ${selected ? "text-accent" : ""}`} />
-                      <span className="flex-1">{a.label}</span>
+                      <Icon className={`size-4 ${selected ? "text-accent" : ""}`} />
+                      <span className="flex-1">{done ? contact.copied : a.label}</span>
                       {a.hint && <span className="font-mono text-xs text-subtle">{a.hint}</span>}
                       {selected &&
                         (a.group === "links" ? (
@@ -181,6 +204,9 @@ export function CommandPalette({ open, onClose }: Props) {
               <span>{palette.navigate}</span>
               <span>{palette.select}</span>
               <span className="ml-auto">yuhang.lian</span>
+              <span className="sr-only" aria-live="polite">
+                {copied ? contact.copiedAnnounce : ""}
+              </span>
             </div>
           </motion.div>
         </div>

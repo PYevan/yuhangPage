@@ -95,9 +95,15 @@ export function DotGrid({ className = "" }: { className?: string }) {
       pointer.tx = pointer.ty = -9999;
     };
 
-    const visibility = new IntersectionObserver(([entry]) => (entry?.isIntersecting ? start() : stop()));
+    let onScreen = false;
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = !!entry?.isIntersecting;
+      if (onScreen) start();
+      else stop();
+    });
     const sizeObserver = new ResizeObserver(resize);
-    const onVisibility = () => (document.hidden ? stop() : start());
+    // Coming back to the tab only restarts the loop if the canvas is still on screen.
+    const onVisibility = () => (document.hidden || !onScreen ? stop() : start());
 
     resize();
     visibility.observe(canvas);
