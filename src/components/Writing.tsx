@@ -5,6 +5,7 @@ import { createPortal, flushSync } from "react-dom";
 import { useContent, type Block, type Post } from "../content";
 import { POST_META } from "../content/posts";
 import { useInert } from "../hooks/useInert";
+import { PostVisual } from "./PostVisual";
 import { useSlideView } from "./SlideView";
 import { Reveal } from "./ui/Reveal";
 import { Section } from "./ui/Section";
@@ -59,8 +60,18 @@ function revealCard(slug: string) {
   if (bottom < 0 || top > window.innerHeight) card.scrollIntoView({ block: "center" });
 }
 
+/** The element only if some of it is on screen: the view transition morphs from or to what can be seen. */
+const onScreen = (el: HTMLElement | null) => {
+  if (!el) return null;
+  const { top, bottom } = el.getBoundingClientRect();
+  return bottom > 0 && top < window.innerHeight ? el : null;
+};
+
+/** The link the open article was opened from, so closing it returns there. */
+let openedFrom: { slug: string; link: HTMLElement } | null = null;
+
 /** A plain click opens the article in place; a modified click (new tab, new window) keeps the browser default. */
-function openArticle(e: MouseEvent<HTMLAnchorElement>, slug: string) {
+export function openArticle(e: MouseEvent<HTMLAnchorElement>, slug: string) {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   const url = articleHref(slug) + window.location.search;
@@ -69,6 +80,7 @@ function openArticle(e: MouseEvent<HTMLAnchorElement>, slug: string) {
     window.history.replaceState(window.history.state, "", url);
     window.dispatchEvent(new Event(NAV_EVENT));
   } else {
+    openedFrom = { slug, link: e.currentTarget };
     navigate(url, { openedInSite: true });
   }
 }
@@ -76,24 +88,31 @@ function openArticle(e: MouseEvent<HTMLAnchorElement>, slug: string) {
 export function Writing() {
   const { writing } = useContent();
   return (
-    <Section id="writing" index="04" eyebrow={writing.eyebrow} title={writing.title} intro={writing.intro}>
+    <Section id="writing" index="03" eyebrow={writing.eyebrow} title={writing.title} intro={writing.intro}>
       <div className="grid gap-4 md:grid-cols-2">
         {writing.posts.map((post, i) => (
           <Reveal key={post.slug} delay={i * 0.06}>
-            <SpotlightCard data-post-card={post.slug} className="group h-full">
-              <a href={articleHref(post.slug)} onClick={(e) => openArticle(e, post.slug)} className="flex h-full flex-col p-6">
-                <p className="font-mono text-xs tracking-wide text-accent uppercase">{post.tag}</p>
-                <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance">{post.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-pretty text-muted">{post.summary}</p>
-                <p className="mt-auto flex items-center justify-between pt-6 font-mono text-xs text-subtle">
-                  <span>
-                    {writing.date(POST_META[post.slug].date)} · {writing.minutes(post.minutes)}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-fg">
-                    {writing.read}
-                    <ArrowUpRight className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </p>
+            <SpotlightCard data-post-card={post.slug} className="group h-full overflow-hidden">
+              <a
+                href={articleHref(post.slug)}
+                onClick={(e) => openArticle(e, post.slug)}
+                className="flex h-full flex-col focus-visible:-outline-offset-2"
+              >
+                <PostVisual slug={post.slug} />
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="font-mono text-xs tracking-wide text-accent uppercase">{post.tag}</p>
+                  <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance">{post.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-pretty text-muted">{post.summary}</p>
+                  <p className="mt-auto flex items-center justify-between pt-6 font-mono text-xs text-subtle">
+                    <span>
+                      {writing.date(POST_META[post.slug].date)} · {writing.minutes(post.minutes)}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-fg">
+                      {writing.read}
+                      <ArrowUpRight className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </p>
+                </div>
               </a>
             </SpotlightCard>
           </Reveal>
@@ -202,6 +221,10 @@ function Reader() {
         if (!prev || next) return;
         if (section) {
           document.getElementById(section)?.scrollIntoView({ behavior: "instant" });
+        } else if (openedFrom?.slug === prev && openedFrom.link.isConnected) {
+          openedFrom.link.focus({ preventScroll: true });
+          // Switching language while reading moves things; don't leave the link out of sight.
+          if (!onScreen(openedFrom.link)) openedFrom.link.scrollIntoView({ block: "center", behavior: "instant" });
         } else {
           cardFor(prev)?.querySelector("a")?.focus({ preventScroll: true });
           revealCard(prev);
@@ -210,12 +233,12 @@ function Reader() {
       if (!morph) return render();
 
       // Opening: card, then page. Closing: page, then card. Article to article: page to page.
-      name(prev ? page.current : cardFor(next));
+      name(prev ? page.current : onScreen(cardFor(next)));
       const transition = document.startViewTransition(() => {
         name(null);
         render();
         // Bound for another section, the card is out of sight: fade the page out rather than shrink it.
-        name(next ? page.current : section ? null : cardFor(prev));
+        name(next ? page.current : section ? null : onScreen(cardFor(prev)));
       });
       active = transition;
       const done = () => {

@@ -6,7 +6,6 @@ import { Contact, Footer } from "./components/Contact";
 import { Hero } from "./components/Hero";
 import { Journey } from "./components/Journey";
 import { Nav } from "./components/Nav";
-import { Projects } from "./components/Projects";
 import { Stats } from "./components/Stats";
 import { Work } from "./components/Work";
 import { Writing } from "./components/Writing";
@@ -56,7 +55,6 @@ export default function App() {
         <Stats />
         <About />
         <Work />
-        <Projects />
         <Writing />
         <Journey />
         <Contact />

@@ -21,7 +21,6 @@ export const zh: Content = {
     items: [
       { id: "about", label: "关于" },
       { id: "work", label: "工作" },
-      { id: "projects", label: "项目" },
       { id: "writing", label: "文章" },
       { id: "journey", label: "经历" },
       { id: "contact", label: "联系" },
@@ -81,11 +80,10 @@ export const zh: Content = {
     ],
   },
   skills: [
-    { group: "AI", items: ["Claude Agent SDK", "Claude Code", "Anthropic API", "MCP"] },
-    { group: "语言", items: ["Scala", "Python", "Java", "SQL", "TypeScript"] },
-    { group: "后端", items: ["REST APIs", "Tapir", "Pekko HTTP", "Kafka", "AWS SQS", "EventBridge"] },
-    { group: "身份认证", items: ["Auth0", "OAuth2", "SAML SSO", "SCIM 2.0", "Entra ID", "Okta"] },
-    { group: "云与基础设施", items: ["AWS (EKS, RDS, DynamoDB)", "Redis", "Terraform", "Kubernetes", "Datadog"] },
+    { group: "AI", items: ["Claude Agent SDK", "Claude Code", "MCP"] },
+    { group: "语言", items: ["Scala", "Python", "Java", "TypeScript"] },
+    { group: "身份认证", items: ["Auth0", "OAuth2", "SAML SSO", "SCIM 2.0"] },
+    { group: "基础设施", items: ["AWS", "Kafka", "Kubernetes", "Terraform", "Datadog"] },
   ],
   work: {
     eyebrow: "工作",
@@ -96,81 +94,70 @@ export const zh: Content = {
         <Nb>用户账号这一块。</Nb>
       </>
     ),
-    jobs: [
-      {
-        company: "Nitro Software",
-        role: "软件工程师 · 身份与账号服务",
-        period: "2025 年 1 月 — 至今",
-        location: "爱尔兰都柏林",
-        summary: "负责 Nitro PDF 和电子签名产品背后的登录、SSO、用户同步和多区域账号服务。",
-        highlights: [
-          {
-            lead: "主导 SCIM 用户同步",
-            text: "从方案设计到 2026 年 6 月正式上线（Entra ID、Okta），并给全体工程师做了技术分享。",
-          },
-          {
-            lead: "收尾 Auth0 迁移",
-            text: "定下 2026 年内完成的目标，11 月如期做完：迁移约 49.8 万用户，清理孤儿记录，每个在用的用户都核对了一遍。",
-          },
-          {
-            lead: "多区域数据驻留",
-            text: "把登录扩展到北美区域，并开发了在区域之间迁移客户账号的工具。",
-          },
-          {
-            lead: "只读 AI Agent",
-            text: "用 Claude Code + MCP 搭建：值班时帮我起草回复的助手，以及每周巡检幽灵用户和 SCIM 配置错误。",
-          },
-          {
-            lead: "升级工单、Code Review 和文档",
-            text: "处理了 50 多个升级工单，在团队的各个仓库做 Code Review，还写了支持团队和客户都在用的配置指南和 FAQ。",
-          },
-        ],
-        stack: ["Scala", "Tapir", "Pekko HTTP", "Auth0", "SCIM 2.0", "Kafka", "AWS", "Kubernetes", "Terraform", "Datadog"],
-      },
-    ],
-  },
-  projects: {
-    eyebrow: "项目",
-    title: (
-      <>
-        <Nb>从协议到 Agent，</Nb>
-        <Nb>我做过的几件事。</Nb>
-      </>
-    ),
-    intro: "都是我在 Nitro 主导或亲手搭的：从身份认证基础设施，到替它值班的 AI Agent。",
+    intro: "负责 Nitro PDF 和电子签名产品背后的登录、SSO、用户同步和多区域账号服务。",
+    company: "Nitro Software",
+    role: "软件工程师 · 身份与账号服务",
+    period: "2025 年 1 月 — 至今",
+    location: "爱尔兰都柏林",
     kinds: {
       scim: "身份认证 · 主导",
+      migration: "迁移 · 收尾",
       agents: "AI Agent · 自建",
       regions: "基础设施",
     },
     viewSlide: "架构图",
-    items: [
+    projects: [
       {
         id: "scim",
         title: "SCIM 用户同步",
         tagline: "从设计到全面上线，2026 年 6 月",
         description:
-          "企业客户在 Entra ID 或 Okta 里管理自己的 Nitro 用户：变更通过 SCIM 2.0 经 Auth0 进来，再由事件管道（EventBridge → SQS → Scala）完成创建、更新、停用和恢复。配置指南和支持团队用的 FAQ 也是我写的。",
-        stack: ["Scala", "Pekko", "Auth0", "EventBridge", "SQS", "Entra ID", "Okta"],
+          "企业客户在 Entra ID 或 Okta 里管理自己的 Nitro 用户：变更通过 SCIM 2.0 经 Auth0 进来，再由事件管道（EventBridge → SQS → Scala）完成创建、更新、停用和恢复。配置指南和支持团队用的 FAQ 也是我写的，还给全体工程师做了技术分享。",
+        stack: ["Scala", "Auth0", "EventBridge", "SQS"],
         slide: architectureSlide,
+      },
+      {
+        id: "migration",
+        title: "Auth0 迁移",
+        tagline: "定下 2026 年内完成，11 月如期做完",
+        description:
+          "迁移约 49.8 万用户，清理约 240 万条孤儿记录，再拿全部 124 万在用用户逐一到最新的 Auth0 导出里查找，证明一个都没落下。",
+        stack: ["Auth0", "Checkpoint pagination", "Dry run"],
       },
       {
         id: "agents",
         title: "替我盯生产的 Agent",
         tagline: "定时运行 · 只读 · 回复都由人来发",
         description:
-          "三个用 Claude Code 和 MCP 定时运行的 Agent：每 15 分钟起草一次回复的值班助手，以及每周一巡检新增幽灵用户和跳过 SCIM 配置步骤的客户。我还给团队的 Slack Agent（accounts-bot）加了 admin-search 工具和 SCIM 排查规则。",
-        stack: ["Claude Code", "MCP", "Slack", "Datadog", "Auth0", "Python"],
+          "每 15 分钟起草一次回复的值班助手，以及每周一巡检幽灵用户和跳过 SCIM 配置步骤的客户。我还给团队的 Slack Agent 加了 admin-search 工具和 SCIM 排查规则。",
+        stack: ["Claude Code", "MCP", "Slack", "Datadog"],
       },
       {
         id: "regions",
         title: "区域数据驻留",
         tagline: "会话、偏好设置、账号迁移",
         description:
-          "把登录扩展到北美区域：会话放在 Redis Global Datastore 上，偏好设置用 DynamoDB 全局表。之后又做了跨区域迁移客户账号的接口、脚本和操作手册，第一个客户账号 2026 年 8 月迁了过去。",
-        stack: ["Scala", "ElastiCache Redis", "DynamoDB", "Kubernetes"],
+          "把登录扩展到北美区域，之后做了跨区域迁移客户账号的接口、脚本和操作手册。第一个客户账号 2026 年 8 月迁了过去。",
+        stack: ["Scala", "Redis", "DynamoDB", "Kubernetes"],
       },
     ],
+    also: "团队里的其他工作：处理 50 多个升级工单、在各仓库做 Code Review，以及写支持团队和客户在用的指南。",
+    demo: {
+      heading: "亲手试试：一个 “False” 引发的血案",
+      flag: "微软的修复开关",
+      send: "停用用户",
+      again: "再发一次",
+      queue: "队列",
+      user: "Nitro 用户",
+      active: "启用中",
+      deactivated: "已停用",
+      dropped: "值被丢弃",
+      idle: "有人离职了，停用这个账号。",
+      sending: "请求发送中…",
+      broken: "Auth0 只接受真正的布尔值，字符串 “False” 还没到我们的代码就被丢掉了。用户仍是启用状态，也没有任何提示。打开开关再试。",
+      fixed: "SCIM URL 带上这个开关后，Entra 发出标准请求，一路通过，用户被停用。",
+      story: "看完整经过",
+    },
   },
   writing: {
     eyebrow: "文章与分享",
@@ -209,6 +196,7 @@ export const zh: Content = {
   journey: {
     eyebrow: "经历",
     title: "湖北 → 江苏 → 都柏林。",
+    places: ["湖北", "江苏", "都柏林"],
     intro: "市场营销出身，后来迷上了计算机，来爱尔兰读了计算机硕士，毕业后留下来写代码。",
     steps: [
       {

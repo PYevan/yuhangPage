@@ -21,7 +21,6 @@ export const en: Content = {
     items: [
       { id: "about", label: "About" },
       { id: "work", label: "Work" },
-      { id: "projects", label: "Projects" },
       { id: "writing", label: "Writing" },
       { id: "journey", label: "Journey" },
       { id: "contact", label: "Contact" },
@@ -72,86 +71,78 @@ export const en: Content = {
     ],
   },
   skills: [
-    { group: "AI", items: ["Claude Agent SDK", "Claude Code", "Anthropic API", "MCP"] },
-    { group: "Languages", items: ["Scala", "Python", "Java", "SQL", "TypeScript"] },
-    { group: "Backend", items: ["REST APIs", "Tapir", "Pekko HTTP", "Kafka", "AWS SQS", "EventBridge"] },
-    { group: "Identity", items: ["Auth0", "OAuth2", "SAML SSO", "SCIM 2.0", "Entra ID", "Okta"] },
-    { group: "Cloud", items: ["AWS (EKS, RDS, DynamoDB)", "Redis", "Terraform", "Kubernetes", "Datadog"] },
+    { group: "AI", items: ["Claude Agent SDK", "Claude Code", "MCP"] },
+    { group: "Languages", items: ["Scala", "Python", "Java", "TypeScript"] },
+    { group: "Identity", items: ["Auth0", "OAuth2", "SAML SSO", "SCIM 2.0"] },
+    { group: "Infrastructure", items: ["AWS", "Kafka", "Kubernetes", "Terraform", "Datadog"] },
   ],
   work: {
     eyebrow: "Work",
     title: "I keep sign-in and user accounts working at Nitro.",
-    jobs: [
-      {
-        company: "Nitro Software",
-        role: "Software Engineer, Identity & Account Services",
-        period: "Jan 2025 — Present",
-        location: "Dublin, Ireland",
-        summary:
-          "Backend services for sign-in, SSO, user provisioning and multi-region accounts behind Nitro's PDF and e-signature products.",
-        highlights: [
-          {
-            lead: "Led SCIM provisioning",
-            text: "Led it from design to general availability (Entra ID, Okta) in June 2026, then gave the tech talk to all of Engineering.",
-          },
-          {
-            lead: "Finished the Auth0 migration",
-            text: "Set the 2026 deadline and met it in November: ~498K users moved, orphaned records cleaned up, and every live user checked.",
-          },
-          {
-            lead: "Multi-region data residency",
-            text: "Brought sign-in to the North America region, plus a tool that moves a customer account between regions.",
-          },
-          {
-            lead: "Read-only AI agents",
-            text: "Built with Claude Code and MCP: a support-rota assistant that drafts answers, and weekly audits for ghost users and SCIM setup errors.",
-          },
-          {
-            lead: "Escalations, code review and guides",
-            text: "Handled 50+ escalations, reviewed pull requests across the team's repositories, and wrote the setup guides and Q&A that Support and customers work from.",
-          },
-        ],
-        stack: ["Scala", "Tapir", "Pekko HTTP", "Auth0", "SCIM 2.0", "Kafka", "AWS", "Kubernetes", "Terraform", "Datadog"],
-      },
-    ],
-  },
-  projects: {
-    eyebrow: "Projects",
-    title: "Things I've built, from protocols to agents.",
-    intro: "Work I led or built at Nitro, from identity infrastructure to the AI agents that keep an eye on it.",
+    intro: "Backend services for sign-in, SSO, user provisioning and multi-region accounts behind Nitro's PDF and e-signature products.",
+    company: "Nitro Software",
+    role: "Software Engineer, Identity & Account Services",
+    period: "Jan 2025 — Present",
+    location: "Dublin, Ireland",
     kinds: {
       scim: "Identity · Led",
+      migration: "Migration · Finished",
       agents: "AI agents · Built",
       regions: "Infrastructure",
     },
     viewSlide: "Architecture slide",
-    items: [
+    projects: [
       {
         id: "scim",
         title: "SCIM provisioning",
         tagline: "From design to general availability, June 2026",
         description:
-          "Enterprise customers manage their Nitro users from Entra ID or Okta: changes arrive over SCIM 2.0 through Auth0, and an event pipeline (EventBridge → SQS → Scala) creates, updates, deactivates and reactivates them. I also wrote the setup guides and the Q&A Support works from.",
-        stack: ["Scala", "Pekko", "Auth0", "EventBridge", "SQS", "Entra ID", "Okta"],
+          "Enterprise customers manage their Nitro users from Entra ID or Okta: changes arrive over SCIM 2.0 through Auth0, and an event pipeline (EventBridge → SQS → Scala) creates, updates, deactivates and reactivates them. I also wrote the setup guides and the Q&A Support works from, and gave the tech talk to all of Engineering.",
+        stack: ["Scala", "Auth0", "EventBridge", "SQS"],
         slide: architectureSlide,
+      },
+      {
+        id: "migration",
+        title: "Auth0 migration",
+        tagline: "I set a 2026 deadline and met it in November",
+        description:
+          "Moved ~498K users, cleaned up ~2.4M orphaned records, then looked up every one of the 1.24M live users in a fresh Auth0 export to prove none was left behind.",
+        stack: ["Auth0", "Checkpoint pagination", "Dry runs"],
       },
       {
         id: "agents",
         title: "Agents that watch production",
         tagline: "Scheduled, read-only, a human sends every answer",
         description:
-          "Three scheduled agents on Claude Code and MCP: a support-rota assistant that drafts replies every 15 minutes, and Monday audits for new ghost users and skipped SCIM setup steps. I also added an admin-search tool and SCIM triage rules to accounts-bot, the team's Slack agent.",
-        stack: ["Claude Code", "MCP", "Slack", "Datadog", "Auth0", "Python"],
+          "A support-rota assistant that drafts replies every 15 minutes, and Monday audits for ghost users and skipped SCIM setup steps. I also added an admin-search tool and SCIM triage rules to the team's Slack agent.",
+        stack: ["Claude Code", "MCP", "Slack", "Datadog"],
       },
       {
         id: "regions",
         title: "Regional data residency",
         tagline: "Sessions, preferences and account moves",
         description:
-          "Brought sign-in to the North America region, with sessions on a Redis Global Datastore and preferences on a DynamoDB global table. Then built the endpoint, script and runbook that move a customer account between regions; the first moved in August 2026.",
-        stack: ["Scala", "ElastiCache Redis", "DynamoDB", "Kubernetes"],
+          "Brought sign-in to the North America region, then built the endpoint, script and runbook that move a customer account between regions. The first moved in August 2026.",
+        stack: ["Scala", "Redis", "DynamoDB", "Kubernetes"],
       },
     ],
+    also: "Also on the team: 50+ customer escalations, code review across the repositories, and the guides that Support and customers work from.",
+    demo: {
+      heading: "Try the bug: the day Entra said “False”",
+      flag: "Microsoft’s fix flag",
+      send: "Deactivate user",
+      again: "Send again",
+      queue: "Queue",
+      user: "Nitro user",
+      active: "Active",
+      deactivated: "Deactivated",
+      dropped: "value dropped",
+      idle: "Someone has left the company. Deactivate them.",
+      sending: "Sending the request…",
+      broken: "Auth0 only accepts a real boolean, so it drops the string “False” before our code sees it. The user stays active and nothing says so. Now turn the flag on.",
+      fixed: "With the flag on the SCIM URL, Entra sends a standard request. It goes all the way through and the user is deactivated.",
+      story: "Read the story",
+    },
   },
   writing: {
     eyebrow: "Writing & talks",
@@ -183,6 +174,7 @@ export const en: Content = {
     eyebrow: "Journey",
     title: "Hubei\u00a0→ Jiangsu\u00a0→ Dublin.",
     intro: "A marketing graduate who fell for computer science, moved to Ireland to study it, and stayed to build things.",
+    places: ["Hubei", "Jiangsu", "Dublin"],
     steps: [
       {
         period: "2026 — now",

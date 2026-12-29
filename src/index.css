@@ -12,6 +12,7 @@
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-accent-3: var(--accent-3);
+  --color-warn: var(--warn);
 
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, "PingFang SC", "Microsoft YaHei", monospace;
@@ -27,6 +28,7 @@
   --accent: #047857;
   --accent-2: #0284c7;
   --accent-3: #7c3aed;
+  --warn: #b45309;
   --dot: 0 0 0;
   --glow: 5 150 105;
   color-scheme: light;
@@ -42,6 +44,7 @@
   --accent: #6ee7b7;
   --accent-2: #38bdf8;
   --accent-3: #a78bfa;
+  --warn: #fbbf24;
   --dot: 255 255 255;
   --glow: 110 231 183;
   color-scheme: dark;

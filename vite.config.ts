@@ -66,9 +66,10 @@ function articleHtml(html: string, slug: PostSlug) {
   const page = swaps.reduce((h, [pattern, value]) => swap(h, pattern, value), html);
   if (page.split("</head>").length !== 2) throw new Error("article-pages: expected one </head>");
   if (page.split('<div id="root"></div>').length !== 2) throw new Error('article-pages: expected one <div id="root"></div>');
+  // Functions, so a "$" in an article is not read as a replacement pattern.
   return page
-    .replace("</head>", `  ${articleJsonLd(slug, url, image)}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${staticArticle(slug)}</div>`);
+    .replace("</head>", () => `  ${articleJsonLd(slug, url, image)}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${staticArticle(slug)}</div>`);
 }
 
 const monthYear = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });

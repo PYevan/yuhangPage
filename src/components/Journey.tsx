@@ -1,6 +1,7 @@
 import { motion, useReducedMotion, useScroll } from "motion/react";
 import { useRef } from "react";
 import { useContent } from "../content";
+import { JourneyMap } from "./JourneyMap";
 import { Reveal } from "./ui/Reveal";
 import { Section } from "./ui/Section";
 
@@ -11,7 +12,7 @@ export function Journey() {
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 60%"] });
 
   return (
-    <Section id="journey" index="05" eyebrow={journey.eyebrow} title={journey.title} intro={journey.intro} split>
+    <Section id="journey" index="04" eyebrow={journey.eyebrow} title={journey.title} intro={journey.intro} split aside={<JourneyMap />}>
       <ol ref={listRef} className="relative ml-2 sm:ml-4">
         {/* Rail, filled in as you scroll */}
         <div aria-hidden="true" className="absolute top-2 bottom-2 left-0 w-px bg-line" />

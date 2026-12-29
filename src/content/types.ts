@@ -3,23 +3,12 @@ import type { PostSlug } from "./posts";
 
 export type Lang = "en" | "zh";
 
-export type SectionId = "about" | "work" | "projects" | "writing" | "journey" | "contact";
+export type SectionId = "about" | "work" | "writing" | "journey" | "contact";
 
 export type Stat = { value: number; decimals?: number; prefix?: string; suffix: string; label: string };
 
-export type Experience = {
-  company: string;
-  role: string;
-  period: string;
-  location: string;
-  summary: string;
-  /** A short bold lead that can be skimmed on its own, then the detail. */
-  highlights: { lead: string; text: string }[];
-  stack: string[];
-};
-
 /** `id` also picks the card's illustration and its size in the grid. */
-export type ProjectId = "scim" | "agents" | "regions";
+export type ProjectId = "scim" | "migration" | "agents" | "regions";
 
 export type Project = {
   id: ProjectId;
@@ -43,6 +32,24 @@ export type Slide = { file: string; label: string; alt: string };
 export type Talk = { date: string; title: string; venue: string; summary: string; notes?: PostSlug; slides?: Slide[] };
 
 export type JourneyStep = { period: string; title: string; place: string; text: string };
+
+/** Words for the replay of the Entra "False" bug on the SCIM card (ScimDemo.tsx). */
+export type ScimDemoText = {
+  heading: string;
+  flag: string;
+  send: string;
+  again: string;
+  queue: string;
+  user: string;
+  active: string;
+  deactivated: string;
+  dropped: string;
+  idle: string;
+  sending: string;
+  broken: string;
+  fixed: string;
+  story: string;
+};
 
 type SectionHead = { eyebrow: string; title: ReactNode; intro?: string };
 
@@ -79,12 +86,18 @@ export type Content = {
     paragraphs: string[];
   };
   skills: { group: string; items: string[] }[];
-  work: SectionHead & { jobs: Experience[] };
-  projects: SectionHead & {
+  work: SectionHead & {
+    company: string;
+    role: string;
+    period: string;
+    location: string;
     kinds: Record<ProjectId, string>;
     /** Label of the button on a card's illustration that opens its slide. */
     viewSlide: string;
-    items: Project[];
+    projects: Project[];
+    /** One line for the work that has no card. */
+    also: string;
+    demo: ScimDemoText;
   };
   writing: SectionHead & {
     read: string;
@@ -100,7 +113,11 @@ export type Content = {
     closeSlide: string;
     talks: Talk[];
   };
-  journey: SectionHead & { steps: JourneyStep[] };
+  journey: SectionHead & {
+    /** The three places on the route map, in the order they were lived in. */
+    places: [string, string, string];
+    steps: JourneyStep[];
+  };
   contact: SectionHead & { copy: string; copied: string; copiedAnnounce: string; cv: { label: string; note: string } };
   footer: { builtWith: string; privacy: string };
   palette: {

@@ -40,8 +40,10 @@ export function CommandPalette({ open, onClose }: Props) {
     if (!open) return;
     const onEscape = (e: globalThis.KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      e.preventDefault();
       e.stopPropagation();
+      // While Chinese input is composing, Escape cancels the text, not the menu.
+      if (e.isComposing) return;
+      e.preventDefault();
       onClose();
     };
     window.addEventListener("keydown", onEscape, true);
@@ -112,6 +114,8 @@ export function CommandPalette({ open, onClose }: Props) {
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
+    // Enter and the arrows belong to the input method while it is composing.
+    if (e.nativeEvent.isComposing) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setIndex((i) => (i + 1) % Math.max(results.length, 1));

@@ -14,6 +14,7 @@ Live at **https://yuhang.me**
 ## Features
 
 - Interactive dot-field hero (canvas) that reacts to the cursor and pauses when off-screen
+- A playable replay of a real SCIM bug (Entra ID sending "False" as a string) on the SCIM project card
 - A replayed agent session: my support-rota agent picking up a new question, checking logs and the setup guide, and drafting a reply
 - Articles at `/writing/<slug>/`, each a real page with its own share image (`npm run og`) and structured data, plus `rss.xml` and `sitemap.xml` written at build time
 - Talk slides that open full size (images in `public/talks/`)

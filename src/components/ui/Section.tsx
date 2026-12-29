@@ -11,10 +11,12 @@ type Props = {
   split?: boolean;
   /** Hairline above the section; off where something above already draws one. */
   divider?: boolean;
+  /** In the split layout, shown under the heading in the sticky column. */
+  aside?: ReactNode;
   children: ReactNode;
 };
 
-export function Section({ id, index, eyebrow, title, intro, split = false, divider = true, children }: Props) {
+export function Section({ id, index, eyebrow, title, intro, split = false, divider = true, aside, children }: Props) {
   const head = (
     <Reveal>
       <p className="font-mono text-xs tracking-widest text-subtle uppercase">
@@ -36,7 +38,10 @@ export function Section({ id, index, eyebrow, title, intro, split = false, divid
       )}
       {split ? (
         <div className="md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
-          <div className="md:sticky md:top-28 md:self-start">{head}</div>
+          <div className="md:sticky md:top-28 md:self-start">
+            {head}
+            {aside}
+          </div>
           <div className="mt-14 md:mt-3">{children}</div>
         </div>
       ) : (

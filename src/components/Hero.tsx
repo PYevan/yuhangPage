@@ -46,7 +46,7 @@ export function Hero() {
           <motion.h1
             {...item(0.08)}
             className={`mt-6 leading-[1.05] font-semibold tracking-tight text-balance ${
-              lang === "zh" ? "text-[2rem] sm:text-5xl lg:text-[3.1rem]" : "text-[2.6rem] sm:text-6xl lg:text-[4.25rem]"
+              lang === "zh" ? "text-[2rem] sm:text-5xl lg:text-[3.1rem]" : "text-[2.6rem] sm:text-6xl lg:text-[3.4rem] xl:text-[4.25rem]"
             }`}
           >
             {hero.title}
@@ -58,7 +58,7 @@ export function Hero() {
 
           <motion.div {...item(0.24)} className="mt-9 flex flex-wrap items-center gap-3">
             <a
-              href="#projects"
+              href="#work"
               className="group inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:opacity-90"
             >
               {hero.ctaWork}
